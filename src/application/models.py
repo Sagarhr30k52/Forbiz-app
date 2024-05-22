@@ -42,7 +42,7 @@ class Application(CreateUpdateModel):
 
 class ApplicationImages(CreateUpdateModel):
     feature_image = models.ImageField(
-        upload_to="application/images/<application_name>"
+        upload_to="application/images/<application_name>"  # TODO: Update this
     )
     order = models.PositiveIntegerField()
     application = models.ForeignKey(Application, on_delete=models.CASCADE)
