@@ -12,15 +12,22 @@ class Category(CreateUpdateModel):
     logo = models.ImageField(upload_to="category/", blank=True, null=True)
     name = models.CharField(max_length=20, unique=True)
     description = models.CharField(max_length=500, blank=True, null=True)
+    is_active = models.BooleanField(default=False)
 
 
 class Type(CreateUpdateModel):
     logo = models.ImageField(upload_to="type/", blank=True, null=True)
     name = models.CharField(max_length=20, unique=True)
     description = models.CharField(max_length=500, blank=True, null=True)
+    is_active = models.BooleanField(default=False)
 
 
 class Application(CreateUpdateModel):
+    class ApplicationStatus(models.TextChoices):
+        DRAFT = "draft", "Draft"
+        ACTIVE = "active", "ACTIVE"
+        ARCHIVE = "archive", "ARCHIVE"
+
     uuid = models.UUIDField()
     name = models.CharField(max_length=50)
     logo = models.ImageField(
@@ -38,6 +45,11 @@ class Application(CreateUpdateModel):
     application_level = models.PositiveIntegerField()
     users_count = models.CharField(max_length=50, blank=True, null=True)
     owner = models.ForeignKey(User, on_delete=models.CASCADE)
+    status = models.CharField(
+        max_length=12,
+        choices=ApplicationStatus.choices,
+        default=ApplicationStatus.DRAFT,
+    )
 
 
 class ApplicationImages(CreateUpdateModel):
@@ -54,7 +66,9 @@ class Store(CreateUpdateModel):
 
 
 class SimilarApplication(CreateUpdateModel):
-    main_app = models.ForeignKey(Application, on_delete=models.CASCADE)
+    main_app = models.ForeignKey(
+        Application, related_name="similar_apps_for", on_delete=models.CASCADE
+    )
     similar = models.ForeignKey(Application, on_delete=models.CASCADE)
 
     class Meta:
