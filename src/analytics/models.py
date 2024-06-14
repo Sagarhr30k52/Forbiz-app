@@ -1,4 +1,5 @@
-from django.contrib.auth.models import User
+# from django.contrib.auth.models import User
+from django.conf import settings
 from django.db import models
 
 from application.models import Application, Store
@@ -47,6 +48,9 @@ class StoreAnalytics(AnalyticsModel):
 
 class ApplicationView(CreateUpdateModel):
     view_by = models.ForeignKey(
-        User, on_delete=models.SET_NULL, null=True, blank=True
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
     )
     ip = models.GenericIPAddressField(null=True, blank=True)

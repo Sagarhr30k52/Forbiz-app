@@ -1,4 +1,5 @@
-from django.contrib.auth.models import User
+# from django.contrib.auth.models import User
+from django.conf import settings
 from django.db import models
 
 from base.models import CreateUpdateModel
@@ -44,7 +45,9 @@ class Application(CreateUpdateModel):
     )
     application_level = models.PositiveIntegerField()
     users_count = models.CharField(max_length=50, blank=True, null=True)
-    owner = models.ForeignKey(User, on_delete=models.CASCADE)
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE
+    )
     status = models.CharField(
         max_length=12,
         choices=ApplicationStatus.choices,
@@ -61,7 +64,9 @@ class ApplicationImages(CreateUpdateModel):
 
 
 class Store(CreateUpdateModel):
-    owner = models.ForeignKey(User, on_delete=models.CASCADE)
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE
+    )
     application = models.ForeignKey(Application, on_delete=models.CASCADE)
 
 
