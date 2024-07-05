@@ -1,9 +1,10 @@
 <template>
    <q-layout>
   <LandingNavbar></LandingNavbar>
-  <LandingHero></LandingHero>
+  <LandingProducts></LandingProducts>
+  <!-- <LandingHero></LandingHero>
   <LandingMideSection></LandingMideSection>
- 
+  -->
     <slot> </slot>
   
   <LandingFooter></LandingFooter>
