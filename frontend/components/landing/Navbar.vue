@@ -1,30 +1,26 @@
 <template>
-  <q-container class="">
+  <q-container>
     <q-toolbar class="bg-black text-white q-layout row justify-between">
       <q-btn flat round dense icon="assignment_ind" />
       <q-container>
         <q-btn-dropdown stretch flat label="Products">
           <q-list>
-            <q-item-label header></q-item-label>
             <q-item
-              v-for="(dropItems, index) in dropItems" 
+              v-for="(productDropDownItem, index) in productDropDownItems"
               :key="`x.${index}`"
               clickable
               v-close-popup
               tabindex="0"
             >
               <q-item-section>
-                <q-item-label>{{dropItems?.description}}</q-item-label>
+                <q-item-label>{{
+                  productDropDownItem?.description
+                }}</q-item-label>
               </q-item-section>
             </q-item>
           </q-list>
         </q-btn-dropdown>
-        <q-btn>Most Popular </q-btn>
-        <q-btn>SALE! </q-btn>
-        <q-btn>New</q-btn>
-        <q-btn>Small store </q-btn>
-        <q-btn>Services</q-btn>
-        <q-btn>Be Partner</q-btn>
+        <q-btn v-for="nav in navLinks" :key="nav.link">{{ nav.label }}</q-btn>
       </q-container>
       <q-container class="">
         <!-- <q-icon name="account_circle" class="q-mr-md" /> -->
@@ -41,26 +37,37 @@
   </q-container>
 </template>
 
-<script>
-import { ref } from "vue";
+<script setup>
+const productDropDownItems = ref([
+  { name: "1", description: "Shop By Category" },
+  { name: "2", description: "Animal & pet supplies" },
+  { name: "3", description: "Baby & Child" },
+  { name: "4", description: "Beauty" },
+  { name: "5", description: "Conscious brands" },
+  { name: "6", description: "Electronics" },
+  { name: "7", description: "Fashion and apparel" },
+  { name: "8", description: "Home" },
+  { name: "9", description: "Sports and outdoor" },
+  { name: "10", description: "Luxuary" },
+]);
 
-export default {
-  setup() {
-    const dropItems = ref([
-      { name: "1", description: "Shop By Category" },
-      { name: "2", description: "Animal & pet supplies" },
-      { name: "3", description: "Baby & Child" },
-      { name: "4", description: "Beauty" },
-      { name: "5", description: "Conscious brands" },
-      { name: "6", description: "Electronics" },
-      { name: "7", description: "Fashion and apparel" },
-      { name: "8", description: "Home" },
-      { name: "9", description: "Sports and outdoor" },
-      { name: "10", description: "Luxuary" },
-    ]);
-    return { dropItems };
+const navLinks = [
+  {
+    link: "#most-popular",
+    label: "Most Popular",
+    icon: "",
   },
-};
+  {
+    link: "#services",
+    label: "Services",
+    icon: "",
+  },
+  {
+    link: "#partner",
+    label: "Be Partner",
+    icon: "",
+  },
+];
 </script>
 
 <style scoped>

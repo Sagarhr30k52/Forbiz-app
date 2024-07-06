@@ -1,6 +1,6 @@
 <template>
-  <q-card style="padding: 10px 20px;margin-top: 20px;">
-    <q-label style="font-size: 20px;font-weight: 600;">Featured Stored</q-label>
+  <q-card style="padding: 10px 20px; margin-top: 20px">
+    <q-label style="font-size: 20px; font-weight: 600">Featured Stored</q-label>
     <q-card class="card-container">
       <q-card
         v-for="(card, index) in cards"

@@ -2,7 +2,7 @@
   <div
     :style="{
       backgroundImage: `url('https://static.tradingview.com/static/bundles/alex-look-768.49e6f0bc631d271f0ec5.webp')`,
-      height: '43rem',
+      height: '90vh',
       backgroundPosition: 'center',
       backgroundSize: 'cover',
       width: '100%',

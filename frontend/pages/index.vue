@@ -1,9 +1,8 @@
 <template>
   <q-page-container>
     <q-page>
-      <!-- <LandingHero></LandingHero>
-  <LandingMideSection></LandingMideSection>
-  -->
+      <landing-hero></landing-hero>
+      <landing-product-carousel></landing-product-carousel>
     </q-page>
   </q-page-container>
 </template>

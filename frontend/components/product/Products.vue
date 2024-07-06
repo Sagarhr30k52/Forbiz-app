@@ -40,20 +40,21 @@
             <span>4.8 *</span>
             <q-icon name="arrow_back" />
           </div>
-          <q-separator color="orange" vertical  />
+          <q-separator color="orange" vertical />
           <div>
             <span>3k+</span>
           </div>
-          <q-separator  color="orange" vertical  />
+          <q-separator color="orange" vertical />
           <div>
             <span>MMO</span>
           </div>
-          <q-separator color="orange" vertical/>
+          <q-separator color="orange" vertical />
         </div>
       </q-card-section>
       <!-- <q-separator color="orange" vertical/> -->
       <q-card-actions> </q-card-actions>
     </q-card>
+
     <q-card
       class="my-card text-white shadow-24 rounded-borders"
       style="
@@ -127,60 +128,53 @@
           <a style="font-size: 16px; font-weight: 800">Similar apps </a>
           <p style="margin-top: 16px; margin-left: 5px">136</p>
         </div>
-     
+
         <div style="display: flex; row-gap: 3px">
-            <img
-              src="https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fforest%2Flogo.jpeg&w=1920&q=30"
-              spinner-color="white"
-              class="rounded-borders"
-              style="height: 60px; max-width: 60px"
-            />
-            <div
-              style="display: flex; flex-direction: column; margin-left: 10px"
+          <img
+            src="https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fforest%2Flogo.jpeg&w=1920&q=30"
+            spinner-color="white"
+            class="rounded-borders"
+            style="height: 60px; max-width: 60px"
+          />
+          <div style="display: flex; flex-direction: column; margin-left: 10px">
+            <a style="font-size: 17px; font-weight: 600"
+              >Stay focused while working</a
             >
-              <a style="font-size: 17px; font-weight: 600">Stay focused while working</a>
-              <a style="margin: 8px 0px">5.3*</a>
-         
-            </div>
+            <a style="margin: 8px 0px">5.3*</a>
           </div>
-          <div style="display: flex; row-gap: 3px">
-            <img
-              src="https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fremember-the-milk%2Flogo.jpeg&w=1920&q=30"
-              spinner-color="white"
-              class="rounded-borders"
-              style="height: 60px; max-width: 60px"
-            />
-            <div
-              style="display: flex; flex-direction: column; margin-left: 10px"
+        </div>
+        <div style="display: flex; row-gap: 3px">
+          <img
+            src="https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fremember-the-milk%2Flogo.jpeg&w=1920&q=30"
+            spinner-color="white"
+            class="rounded-borders"
+            style="height: 60px; max-width: 60px"
+          />
+          <div style="display: flex; flex-direction: column; margin-left: 10px">
+            <a style="font-size: 17px; font-weight: 600"
+              >Imporove daily task completion</a
             >
-              <a style="font-size: 17px; font-weight: 600">Imporove daily task completion</a>
-              <a style="margin: 8px 0px">4.2*</a>
-     
-            </div>
+            <a style="margin: 8px 0px">4.2*</a>
           </div>
-          <div style="display: flex; row-gap: 3px">
-            <img
-              src="https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fepic-win%2Flogo.jpeg&w=1920&q=30"
-              spinner-color="white"
-              class="rounded-borders"
-              style="height: 60px; max-width: 60px"
-            />
-            <div
-              style="display: flex; flex-direction: column; margin-left: 10px"
-            >
-              <a style="font-size: 17px; font-weight: 600">complete daily task</a>
-              <a style="margin: 8px 0px">3.7*</a>
-          
-            </div>
+        </div>
+        <div style="display: flex; row-gap: 3px">
+          <img
+            src="https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fepic-win%2Flogo.jpeg&w=1920&q=30"
+            spinner-color="white"
+            class="rounded-borders"
+            style="height: 60px; max-width: 60px"
+          />
+          <div style="display: flex; flex-direction: column; margin-left: 10px">
+            <a style="font-size: 17px; font-weight: 600">complete daily task</a>
+            <a style="margin: 8px 0px">3.7*</a>
           </div>
+        </div>
       </q-card-section>
     </q-card>
   </div>
 </template>
 
-<script>
-export default {};
-</script>
+<script setup></script>
 
 <style scoped>
 .review-container {
