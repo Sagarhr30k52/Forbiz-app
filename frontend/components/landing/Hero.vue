@@ -1,5 +1,5 @@
 <template>
-  <div
+  <!-- <div
     :style="{
       backgroundImage: `url('https://static.tradingview.com/static/bundles/alex-look-768.49e6f0bc631d271f0ec5.webp')`,
       height: '100vh',
@@ -16,6 +16,74 @@
     <div class="container">
       <input type="search" placeholder="Search Market here" />
     </div>
+  </div> -->
+  <div>
+    <q-carousel animated v-model="slide" arrows navigation infinite>
+      <q-carousel-slide
+        :name="1"
+        img-src="https://cdn.quasar.dev/img/mountains.jpg"
+      >
+        <div class="container">
+          <p style="font-size: 60px; font-weight: 900">
+            {{ texts[currentTextIndex].title1 }}
+          </p>
+          <p style="font-size: 60px; font-weight: 900">
+            {{ texts[currentTextIndex].title2 }}
+          </p>
+          <p style="font-size: 17px; font-weight: 600; width: 24rem">
+            {{ texts[currentTextIndex].description }}
+          </p>
+        </div>
+      </q-carousel-slide>
+      <q-carousel-slide
+        :name="2"
+        img-src="https://cdn.quasar.dev/img/parallax1.jpg"
+      >
+        <div class="container">
+          <p style="font-size: 60px; font-weight: 900">
+            {{ texts[currentTextIndex].title1 }}
+          </p>
+          <p style="font-size: 60px; font-weight: 900">
+            {{ texts[currentTextIndex].title2 }}
+          </p>
+          <p style="font-size: 17px; font-weight: 600; width: 24rem">
+            {{ texts[currentTextIndex].description }}
+          </p>
+        </div>
+      </q-carousel-slide>
+      <q-carousel-slide
+        :name="3"
+        img-src="https://cdn.quasar.dev/img/parallax2.jpg"
+      >
+        <div class="container">
+          <p style="font-size: 60px; font-weight: 900">
+            {{ texts[currentTextIndex].title1 }}
+          </p>
+          <p style="font-size: 60px; font-weight: 900">
+            {{ texts[currentTextIndex].title2 }}
+          </p>
+          <p style="font-size: 17px; font-weight: 600; width: 24rem">
+            {{ texts[currentTextIndex].description }}
+          </p>
+        </div>
+      </q-carousel-slide>
+      <q-carousel-slide
+        :name="4"
+        img-src="https://cdn.quasar.dev/img/quasar.jpg"
+      >
+        <div class="container">
+          <p style="font-size: 60px; font-weight: 900">
+            {{ texts[currentTextIndex].title1 }}
+          </p>
+          <p style="font-size: 60px; font-weight: 900">
+            {{ texts[currentTextIndex].title2 }}
+          </p>
+          <p style="font-size: 17px; font-weight: 600; width: 24rem">
+            {{ texts[currentTextIndex].description }}
+          </p>
+        </div>
+      </q-carousel-slide>
+    </q-carousel>
   </div>
 </template>
 
@@ -24,6 +92,7 @@ export default {
   name: "NavBar",
   data() {
     return {
+      slide: 1,
       texts: [
         {
           title1: "Look first",
@@ -65,7 +134,7 @@ export default {
 
 <style lang="css">
 .container {
-  padding:1px 40px;
+  padding: 1px 40px;
   color: white;
 }
 
