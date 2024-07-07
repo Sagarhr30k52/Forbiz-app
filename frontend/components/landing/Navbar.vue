@@ -3,7 +3,7 @@
     <q-toolbar class="bg-black text-white q-layout row justify-between">
       <q-btn flat round dense icon="assignment_ind" />
       <q-container>
-        <q-btn-dropdown stretch flat label="Products">
+        <q-btn-dropdown stretch flat label="All Category">
           <q-list>
             <q-item
               v-for="(productDropDownItem, index) in productDropDownItems"
