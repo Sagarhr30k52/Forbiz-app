@@ -27,10 +27,16 @@
               </div>
             </div>
             <div>
-              <q-btn style="display: flex; flex-direction: column">
+              <q-btn
+                style="color: white; background-color: #ff7ac6"
+                icon-right="arrow_forward"
+                label="HABITSGARDEN.COM"
+              >
+              </q-btn>
+              <!-- <q-btn style="display: flex; flex-direction: column">
                 <p>habitsgarden.com</p>
                 <p>Go to app</p>
-              </q-btn>
+              </q-btn> -->
             </div>
           </div>
           <div
@@ -38,6 +44,7 @@
               display: flex;
               justify-content: space-between;
               margin-top: 3rem;
+              padding: 0px 100px;
             "
           >
             <div>
@@ -59,50 +66,29 @@
         <q-card-actions> </q-card-actions>
       </q-card>
       <q-card
-      class="my-card text-white shadow-24 rounded-borders"
-      style="background: #21222c; width: 96%;margin-top: 20px"
-    >
-      <q-card-section class="q-pa-md">
-        <div class="row">
-          <div class="col">
-            <div>
-              <img
-                style="height: 100%; max-width: 100%"
-                src="https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fhabits-garden%2Fscreenshot1.jpeg&w=1920&q=30"
-                alt="alt"
-              />
+        class="my-card text-white shadow-24 rounded-borders"
+        style="background: #21222c; width: 96%; margin-top: 20px"
+      >
+        <q-card-section class="q-pa-md">
+          <div class="row">
+            <div class="col">
+              <div>
+                <img
+                  style="height: 100%; max-width: 100%"
+                  src="https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fhabits-garden%2Fscreenshot1.jpeg&w=1920&q=30"
+                  alt="alt"
+                />
+              </div>
             </div>
-          </div>
-          <div class="col">
-            <div>
-              <img
-                style="height: 100%; max-width: 100%"
-                src="https://gamifylist.com/images/apps/habits-garden/screenshot2.jpeg"
-                alt="alt"
-              />
+            <div class="col">
+              <div>
+                <img
+                  style="height: 100%; max-width: 100%"
+                  src="https://gamifylist.com/images/apps/habits-garden/screenshot2.jpeg"
+                  alt="alt"
+                />
+              </div>
             </div>
-          </div>
-        </div>
-        <div>
-          <div
-            style="
-              display: flex;
-              align-items: center;
-              flex-direction: row;
-              margin-left: 10px;
-              margin-bottom: 5px;
-            "
-          >
-            <a style="font-size: 16px; font-weight: 800">About this app</a>
-          </div>
-          <div>
-            <p style="color: #817e80">
-              Complete daily quests to get gems and use them to grow a wonderful
-              garden. As your consistency grows, you unlock unique flowers. Play
-              with your friends on compete against users for the leaderboards.
-              Working out, writing, meditation, learning a language... Habits
-              Garden makes your new habit fun and easy!
-            </p>
           </div>
           <div>
             <div
@@ -114,96 +100,139 @@
                 margin-bottom: 5px;
               "
             >
-              <a style="font-size: 16px; font-weight: 800">Game type</a>
+              <a style="font-size: 16px; font-weight: 800">About this app</a>
             </div>
             <div>
               <p style="color: #817e80">
-                Habits Garden gamification type is
-                <a style="font-size: 16px; font-weight: 800; color: white"
-                  >MMO</a
-                >
-                level
-                <a style="font-size: 16px; font-weight: 800; color: white">3</a
-                >.
+                Complete daily quests to get gems and use them to grow a
+                wonderful garden. As your consistency grows, you unlock unique
+                flowers. Play with your friends on compete against users for the
+                leaderboards. Working out, writing, meditation, learning a
+                language... Habits Garden makes your new habit fun and easy!
               </p>
-              <div class="q-pa-md">
-                <q-linear-progress
-                  rounded
-                  size="20px"
-                  :value="progress"
-                  color="warning"
-                  class="q-mt-sm"
-                />
+            </div>
+            <div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  flex-direction: row;
+                  margin-left: 10px;
+                  margin-bottom: 5px;
+                "
+              >
+                <a style="font-size: 16px; font-weight: 800">Game type</a>
+              </div>
+              <div>
+                <p style="color: #817e80">
+                  Habits Garden gamification type is
+                  <a
+                    style="
+                      font-size: 16px;
+                      font-weight: 800;
+                      color: white;
+                      border-bottom: 1px dotted yellow;
+                      text-decoration: none;
+                    "
+                    >MMO</a
+                  >
+                  level
+                  <a
+                    style="
+                      font-size: 16px;
+                      font-weight: 800;
+                      color: white;
+                      border-bottom: 1px dotted yellow;
+                      text-decoration: none;
+                    "
+                    >3</a
+                  >.
+                </p>
+                <!-- <div class="q-pa-md">
+                  <q-badge color="secondary">
+                    Model: {{ value }} (-20 to 20, step 4)
+                  </q-badge>
+
+                  <q-slider
+                    v-model="value"
+                    :min="-20"
+                    :max="20"
+                    :step="4"
+                    label
+                    :label-value="value + 'px'"
+                    label-always
+                    color="purple"
+                  />
+                </div> -->
               </div>
             </div>
           </div>
-        </div>
-        <div>
-          <div class="container">
-            <div class="flex-container">
-              <div class="icon-container">
-                <q-icon name="attach_money"></q-icon>
+          <div>
+            <div class="container">
+              <div class="flex-container">
+                <div class="icon-container">
+                  <q-icon name="attach_money"></q-icon>
+                </div>
+                <div class="content">
+                  <a
+                    href="#"
+                    style="
+                      font-size: 16px;
+                      font-weight: 800;
+                      text-decoration: none;
+                      color: white;
+                    "
+                    >Paid app</a
+                  >
+                  <p style="color: #817e80">
+                    Some features require a subscription. Start at $9
+                  </p>
+                </div>
               </div>
-              <div class="content">
-                <a
-                  href="#"
-                  style="
-                    font-size: 16px;
-                    font-weight: 800;
-                    text-decoration: none;
-                    color: white;
-                  "
-                  >Paid app</a
-                >
-                <p style="color: #817e80">
-                  Some features require a subscription. Start at $9
-                </p>
+              <div class="flex-container">
+                <div class="icon-container">
+                  <q-icon name="smartphone"></q-icon>
+                </div>
+                <div class="content">
+                  <a
+                    href="#"
+                    style="
+                      font-size: 16px;
+                      font-weight: 800;
+                      text-decoration: none;
+                      color: white;
+                    "
+                    >Laptop, Mobile</a
+                  >
+                  <p style="color: #817e80">
+                    Some features require a subscription. Start at $9
+                  </p>
+                </div>
               </div>
-            </div>
-            <div class="flex-container">
-              <div class="icon-container">
-                <q-icon name="smartphone"></q-icon>
-              </div>
-              <div class="content">
-                <a
-                  href="#"
-                  style="
-                    font-size: 16px;
-                    font-weight: 800;
-                    text-decoration: none;
-                    color: white;
-                  "
-                  >Laptop, Mobile</a
-                >
-                <p style="color: #817e80">
-                  Some features require a subscription. Start at $9
-                </p>
-              </div>
-            </div>
-            <div class="flex-container">
-              <div class="icon-container">
-                <q-icon name="cake"></q-icon>
-              </div>
-              <div class="content">
-                <a
-                  href="#"
-                  style="
-                    font-size: 16px;
-                    font-weight: 800;
-                    text-decoration: none;
-                    color: white;
-                  "
-                  >2022
-                </a>
-                <p style="color: #817e80">
-                  Some features require a subscription. Start at $9
-                </p>
+              <div class="flex-container">
+                <div class="icon-container">
+                  <q-icon name="cake"></q-icon>
+                </div>
+                <div class="content">
+                  <a
+                    href="#"
+                    style="
+                      font-size: 16px;
+                      font-weight: 800;
+                      text-decoration: none;
+                      color: white;
+                    "
+                    >2022
+                  </a>
+                  <p style="color: #817e80">
+                    Some features require a subscription. Start at $9
+                  </p>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </q-card-section>
-    </q-card>
+        </q-card-section>
+      </q-card>
     </div>
 
     <!-- second grid will be showm here -->
@@ -265,7 +294,12 @@
       </q-card>
       <q-card
         class="my-card text-white shadow-24 rounded-borders"
-        style="background: #21222c; width: 20rem; margin-left: 3rem;margin-top:25px"
+        style="
+          background: #21222c;
+          width: 20rem;
+          margin-left: 3rem;
+          margin-top: 25px;
+        "
       >
         <q-card-section class="q-pa-md">
           <div
@@ -332,126 +366,131 @@
         </q-card-section>
       </q-card>
       <q-card
-      class="my-card text-white shadow-24 rounded-borders"
-      style="background: #21222c; width: 20rem; margin-left: 3rem;margin-top:20px;margin-bottom: 20px"
-    >
-      <q-card-section class="q-pa-md">
-        <div
-          style="
-            display: flex;
-            align-items: center;
-            flex-direction: row;
-            margin-left: 10px;
-            margin-bottom: 5px;
-          "
-        >
-          <a style="font-size: 16px; font-weight: 800">What is your goal? </a>
-          <!-- <p style="margin-top: 16px; margin-left: 5px">136</p> -->
-        </div>
-        <div class="row">
-          <a class="col goalContainer"
-            ><div class="goalSubContainer">
-              <div>
-                <img
-                  style="height: 35px; max-width: 35px"
-                  src="https://gamifylist.com/_next/image?url=%2Fimages%2Fgoals%2Feducational.png&w=1920&q=30"
-                  alt="img1"
-                />
-              </div>
-              <q-label>Educati...</q-label>
-            </div></a
+        class="my-card text-white shadow-24 rounded-borders"
+        style="
+          background: #21222c;
+          width: 20rem;
+          margin-left: 3rem;
+          margin-top: 20px;
+          margin-bottom: 20px;
+        "
+      >
+        <q-card-section class="q-pa-md">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              flex-direction: row;
+              margin-left: 10px;
+              margin-bottom: 5px;
+            "
           >
-          <a class="col goalContainer"
-            ><div class="goalSubContainer">
-              <div>
-                <img
-                  style="height: 35px; max-width: 35px"
-                  src="https://gamifylist.com/_next/image?url=%2Fimages%2Fgoals%2Fself.png&w=1920&q=30"
-                  alt="img1"
-                />
-              </div>
-              <q-label>Educati...</q-label>
-            </div></a
-          >
-          <a class="col goalContainer"
-            ><div class="goalSubContainer">
-              <div>
-                <img
-                  style="height: 35px; max-width: 35px"
-                  src="https://gamifylist.com/_next/image?url=%2Fimages%2Fgoals%2Fhealth.png&w=1920&q=30"
-                  alt="img1"
-                />
-              </div>
-              <q-label>Educati...</q-label>
-            </div></a
-          >
-          <a class="col goalContainer"
-            ><div class="goalSubContainer">
-              <div>
-                <img
-                  style="height: 35px; max-width: 35px"
-                  src="https://gamifylist.com/_next/image?url=%2Fimages%2Fgoals%2Fcareer.png&w=1920&q=30"
-                  alt="img1"
-                />
-              </div>
-              <q-label>Educati...</q-label>
-            </div></a
-          >
-        </div>
-        <div class="row">
-          <a class="col goalContainer"
-            ><div class="goalSubContainer">
-              <div>
-                <img
-                  style="height: 35px; max-width: 35px"
-                  src="https://gamifylist.com/_next/image?url=%2Fimages%2Fgoals%2Feducational.png&w=1920&q=30"
-                  alt="img1"
-                />
-              </div>
-              <q-label>Educati...</q-label>
-            </div></a
-          >
-          <a class="col goalContainer"
-            ><div class="goalSubContainer">
-              <div>
-                <img
-                  style="height: 35px; max-width: 35px"
-                  src="https://gamifylist.com/_next/image?url=%2Fimages%2Fgoals%2Feducational.png&w=1920&q=30"
-                  alt="img1"
-                />
-              </div>
-              <q-label>Educati...</q-label>
-            </div></a
-          >
-          <a class="col goalContainer"
-            ><div class="goalSubContainer">
-              <div>
-                <img
-                  style="height: 35px; max-width: 35px"
-                  src="https://gamifylist.com/_next/image?url=%2Fimages%2Fgoals%2Feducational.png&w=1920&q=30"
-                  alt="img1"
-                />
-              </div>
-              <q-label>Educati...</q-label>
-            </div></a
-          >
-          <a class="col goalContainer"
-            ><div class="goalSubContainer">
-              <div>
-                <img
-                  style="height: 35px; max-width: 35px"
-                  src="https://gamifylist.com/_next/image?url=%2Fimages%2Fgoals%2Feducational.png&w=1920&q=30"
-                  alt="img1"
-                />
-              </div>
-              <q-label>Educati...</q-label>
-            </div></a
-          >
-        </div>
-        <div style="display: flex; row-gap: 3px"></div>
-      </q-card-section>
-    </q-card>
-   
+            <a style="font-size: 16px; font-weight: 800">What is your goal? </a>
+            <!-- <p style="margin-top: 16px; margin-left: 5px">136</p> -->
+          </div>
+          <div class="row">
+            <a class="col goalContainer"
+              ><div class="goalSubContainer">
+                <div>
+                  <img
+                    style="height: 35px; max-width: 35px"
+                    src="https://gamifylist.com/_next/image?url=%2Fimages%2Fgoals%2Feducational.png&w=1920&q=30"
+                    alt="img1"
+                  />
+                </div>
+                <q-label>Educati...</q-label>
+              </div></a
+            >
+            <a class="col goalContainer"
+              ><div class="goalSubContainer">
+                <div>
+                  <img
+                    style="height: 35px; max-width: 35px"
+                    src="https://gamifylist.com/_next/image?url=%2Fimages%2Fgoals%2Fself.png&w=1920&q=30"
+                    alt="img1"
+                  />
+                </div>
+                <q-label>Educati...</q-label>
+              </div></a
+            >
+            <a class="col goalContainer"
+              ><div class="goalSubContainer">
+                <div>
+                  <img
+                    style="height: 35px; max-width: 35px"
+                    src="https://gamifylist.com/_next/image?url=%2Fimages%2Fgoals%2Fhealth.png&w=1920&q=30"
+                    alt="img1"
+                  />
+                </div>
+                <q-label>Educati...</q-label>
+              </div></a
+            >
+            <a class="col goalContainer"
+              ><div class="goalSubContainer">
+                <div>
+                  <img
+                    style="height: 35px; max-width: 35px"
+                    src="https://gamifylist.com/_next/image?url=%2Fimages%2Fgoals%2Fcareer.png&w=1920&q=30"
+                    alt="img1"
+                  />
+                </div>
+                <q-label>Educati...</q-label>
+              </div></a
+            >
+          </div>
+          <div class="row">
+            <a class="col goalContainer"
+              ><div class="goalSubContainer">
+                <div>
+                  <img
+                    style="height: 35px; max-width: 35px"
+                    src="https://gamifylist.com/_next/image?url=%2Fimages%2Fgoals%2Feducational.png&w=1920&q=30"
+                    alt="img1"
+                  />
+                </div>
+                <q-label>Educati...</q-label>
+              </div></a
+            >
+            <a class="col goalContainer"
+              ><div class="goalSubContainer">
+                <div>
+                  <img
+                    style="height: 35px; max-width: 35px"
+                    src="https://gamifylist.com/_next/image?url=%2Fimages%2Fgoals%2Feducational.png&w=1920&q=30"
+                    alt="img1"
+                  />
+                </div>
+                <q-label>Educati...</q-label>
+              </div></a
+            >
+            <a class="col goalContainer"
+              ><div class="goalSubContainer">
+                <div>
+                  <img
+                    style="height: 35px; max-width: 35px"
+                    src="https://gamifylist.com/_next/image?url=%2Fimages%2Fgoals%2Feducational.png&w=1920&q=30"
+                    alt="img1"
+                  />
+                </div>
+                <q-label>Educati...</q-label>
+              </div></a
+            >
+            <a class="col goalContainer"
+              ><div class="goalSubContainer">
+                <div>
+                  <img
+                    style="height: 35px; max-width: 35px"
+                    src="https://gamifylist.com/_next/image?url=%2Fimages%2Fgoals%2Feducational.png&w=1920&q=30"
+                    alt="img1"
+                  />
+                </div>
+                <q-label>Educati...</q-label>
+              </div></a
+            >
+          </div>
+          <div style="display: flex; row-gap: 3px"></div>
+        </q-card-section>
+      </q-card>
     </div>
   </div>
 </template>
@@ -498,7 +537,7 @@
 
 .icon-container {
   background-color: #757171;
-  padding: 15px 15px;
+  padding: 20px 2 0px;
   border-radius: 10px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   margin-right: 10px;

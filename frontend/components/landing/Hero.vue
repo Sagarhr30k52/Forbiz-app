@@ -25,13 +25,13 @@
       >
         <div class="container">
           <p style="font-size: 60px; font-weight: 900">
-            {{ texts[currentTextIndex].title1 }}
+            Look first
           </p>
           <p style="font-size: 60px; font-weight: 900">
-            {{ texts[currentTextIndex].title2 }}
+            Then leap
           </p>
           <p style="font-size: 17px; font-weight: 600; width: 24rem">
-            {{ texts[currentTextIndex].description }}
+            Explore the world of trading with our comprehensive tools and insights.
           </p>
         </div>
       </q-carousel-slide>
@@ -41,13 +41,13 @@
       >
         <div class="container">
           <p style="font-size: 60px; font-weight: 900">
-            {{ texts[currentTextIndex].title1 }}
+            Look before
           </p>
           <p style="font-size: 60px; font-weight: 900">
-            {{ texts[currentTextIndex].title2 }}
+            Leap boldly
           </p>
           <p style="font-size: 17px; font-weight: 600; width: 24rem">
-            {{ texts[currentTextIndex].description }}
+            Join a community of traders who are changing the way we approach financial markets.
           </p>
         </div>
       </q-carousel-slide>
@@ -73,13 +73,13 @@
       >
         <div class="container">
           <p style="font-size: 60px; font-weight: 900">
-            {{ texts[currentTextIndex].title1 }}
+            Then text
           </p>
           <p style="font-size: 60px; font-weight: 900">
-            {{ texts[currentTextIndex].title2 }}
+            Then boldly 
           </p>
           <p style="font-size: 17px; font-weight: 600; width: 24rem">
-            {{ texts[currentTextIndex].description }}
+            Stay informed with real-time market updates and expert analysis
           </p>
         </div>
       </q-carousel-slide>

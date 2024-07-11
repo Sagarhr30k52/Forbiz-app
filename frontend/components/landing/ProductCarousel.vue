@@ -29,34 +29,34 @@ export default {
       {
         image:
           "https://assets.ajio.com/medias/sys_master/root/20230914/gi0z/65032977afa4cf41f5e52e20/-473Wx593H-469490414-navyblue-MODEL.jpg",
-        altText: "look fantastick",
+        altText: "look fantastic",
       },
       {
         image:
           "https://assets.ajio.com/medias/sys_master/root/20230914/gi0z/65032977afa4cf41f5e52e20/-473Wx593H-469490414-navyblue-MODEL.jpg",
-        altText: "look fantastick",
+        altText: "look fantastic",
       },
       {
         image:
           "https://assets.ajio.com/medias/sys_master/root/20230914/gi0z/65032977afa4cf41f5e52e20/-473Wx593H-469490414-navyblue-MODEL.jpg",
-        altText: "look fantastick",
+        altText: "look fantastical",
       },
       {
         image:
           "https://assets.ajio.com/medias/sys_master/root/20230914/gi0z/65032977afa4cf41f5e52e20/-473Wx593H-469490414-navyblue-MODEL.jpg",
-        altText: "look fantastick",
+        altText: "look fantasts",
       },
       {
         image:
           "https://assets.ajio.com/medias/sys_master/root/20230914/gi0z/65032977afa4cf41f5e52e20/-473Wx593H-469490414-navyblue-MODEL.jpg",
-        altText: "look fantastick",
+        altText: "look fantast",
         description:
-          "Combine Quasar with Nuxt.js to create high-performance, SSR-enabled applications seamlessly.",
+          "Combine Quasar with Next.js to create high-performance, SSR-enabled applications seamlessly.",
       },
       {
         image:
           "https://assets.ajio.com/medias/sys_master/root/20230914/gi0z/65032977afa4cf41f5e52e20/-473Wx593H-469490414-navyblue-MODEL.jpg",
-        altText: "look fantastick",
+        altText: "look fantasia",
       },
     ]);
 

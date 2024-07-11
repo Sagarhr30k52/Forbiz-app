@@ -25,13 +25,9 @@
       <q-container class="">
         <!-- <q-icon name="account_circle" class="q-mr-md" /> -->
         <q-icon name="account_circle" class="q-mr-md" />
-        <q-btn
-          color="grey-4 q-mr-md"
-          text-color="purple"
-          glossy
-          unelevated
-          label="Get started"
-        />
+        <q-btn color="teal">
+          <div style="font-weight: 600;padding:4px">Get started</div>
+        </q-btn>
       </q-container>
     </q-toolbar>
   </q-container>
