@@ -3,23 +3,23 @@
     <q-page style="background-color: #222">
       <common-container>
         <div class="q-mt-md">
-          <!-- <category-category></category-category> -->
           <div>
-            <div>
+            <div class="card-container">
               <q-label class="row q-mb-md">
-                <p style="font-size: 2.25rem; font-weight: 900">
+                <span style="font-size: 2.25rem; font-weight: 900">
                   243 gamification apps to
-                </p>
-                <p style="margin-left:10px;font-size: 2.25rem; font-weight: 900; color: #ffb86b">
+                </span>
+                <span style="margin-left:10px;font-size: 2.25rem; font-weight: 900; color: #ffb86b">
                   expand your knowledge
-                </p>
+                </span>
               </q-label>
             </div>
             <div class="card-container">
               <CategoryCard v-for="app in appData" :key="app.id" :app="app" />
             </div>
           </div>
-        </div> </common-container
+        </div>
+         </common-container
     ></q-page>
   </q-page-container>
 </template>
@@ -122,42 +122,15 @@ const appData = [
 <style>
 .card-container {
   display: flex;
-  overflow-x: auto;
   flex-wrap: wrap;
+  justify-content: space-between;
   margin-bottom: 40px;
 }
+
+@media only screen and (max-width: 985px) {
+  .card-container{
+     justify-content: center;
+     align-items: center;
+  }
+}
 </style>
-
-<!-- <script setup></script>
-
-<style>
-.card-container {
-  display: flex;
-  overflow-x: auto;
-  flex-wrap: nowrap;
-  padding: 10px;
-}
-
-.card {
-  /* margin-right: 20px; */
-  flex: 0 0 auto;
-  width: 350px;
-  background-color: #222;
-  border-radius: 5px;
-}
-.card:hover {
-  background-color: #111111;
-}
-
-.card:last-child {
-  margin-right: 0;
-}
-
-.card-image {
-  border-top-left-radius: 8px;
-  border-top-right-radius: 8px;
-  width: 100%;
-  object-fit: cover;
-  height: 200px;
-}
-</style> -->

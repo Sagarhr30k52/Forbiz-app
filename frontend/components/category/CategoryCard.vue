@@ -1,6 +1,5 @@
-<!-- AppCard.vue -->
 <template>
-    <q-card class="card" style="width: 350px; margin-right: 20px;margin-bottom: 30px;">
+    <q-card class="card" style="width: 350px;margin-bottom: 30px;">
       <q-card-section>
         <q-img
           :src="app.imageUrl"

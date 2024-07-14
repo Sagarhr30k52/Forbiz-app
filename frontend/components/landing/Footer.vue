@@ -1,22 +1,15 @@
 <template>
   <div style="background: black; color: white">
-    <!-- <q-layout
-      view="lHh lpr lFf"
-      container
-      style="height: 400px;background-color: black;"
-      class="shadow-2 rounded-borders"
-    > -->
     <q-footer
       style="
-        height: 400px;
+        height: auto;
         background-color: black;
         color: white;
-        display: flex;
-        justify-content: space-around;
         padding: 10px 10px;
       "
+      class="row"
     >
-      <div class="col" cols="3" style="color: black">
+      <div class="col col-xl-2 col-lg-2 col-md-4 col-sm-6" style="color: black">
         <q-item-label class="text-subtitle1 text-white font-weight-bold" header
           >Products</q-item-label
         >
@@ -32,7 +25,7 @@
         </div>
       </div>
 
-      <div class="col" cols="3">
+      <div class="col col-xl-3 col-lg-3 col-md-6 col-sm-6">
         <q-item-label class="text-subtitle1 text-white font-weight-bold" header
           >Products</q-item-label
         >
@@ -67,7 +60,7 @@
         </q-list>
       </div>
 
-      <div class="col" cols="3">
+      <div class="col col-xl-3 col-lg-3 col-md-6 col-sm-6">
         <q-item-label class="text-subtitle1 text-white font-weight-bold" header
           >Company</q-item-label
         >
@@ -95,18 +88,10 @@
         </q-list>
       </div>
 
-      <div class="col" cols="3">
+      <div class="col col-xl-3 col-lg-3 col-md-6 col-sm-6">
         <q-item-label class="text-subtitle1 text-white font-weight-bold" header
           >Community
         </q-item-label>
-        <!-- <q-item>
-          <q-item-section>
-            <q-icon name="fab fa-facebook-f" class="text-white q-mr-md" />
-            <q-icon name="fab fa-twitter" class="text-white q-mr-md" />
-            <q-icon name="fab fa-instagram" class="text-white q-mr-md" />
-            <q-icon name="fab fa-linkedin-in" class="text-white q-mr-md" />
-          </q-item-section>
-        </q-item> -->
         <q-list dense>
           <q-item clickable tag="div" @click="navigateTo('#')">
             <q-item-section>
@@ -130,18 +115,10 @@
           </q-item>
         </q-list>
       </div>
-      <div class="col" cols="3">
+      <div class="col col-xl-3 col-lg-3 col-md-6 col-sm-6">
         <q-item-label class="text-white text-subtitle1 font-weight-bold" header
           >For business</q-item-label
         >
-        <!-- <q-item>
-          <q-item-section>
-            <q-icon name="fab fa-facebook-f" class="text-white q-mr-md" />
-            <q-icon name="fab fa-twitter" class="text-white q-mr-md" />
-            <q-icon name="fab fa-instagram" class="text-white q-mr-md" />
-            <q-icon name="fab fa-linkedin-in" class="text-white q-mr-md" />
-          </q-item-section>
-        </q-item> -->
         <q-list dense>
           <q-item clickable tag="div" @click="navigateTo('#')">
             <q-item-section>

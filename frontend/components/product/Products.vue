@@ -1,6 +1,6 @@
 <template>
   <div class="row">
-    <div class="col col-md-8">
+    <div class="col col-md-8 col-sm-12 ">
       <q-card
         class="my-card text-white shadow-24 rounded-borders"
         style="background: #21222c; width: 44rem"
@@ -33,10 +33,6 @@
                 label="HABITSGARDEN.COM"
               >
               </q-btn>
-              <!-- <q-btn style="display: flex; flex-direction: column">
-                <p>habitsgarden.com</p>
-                <p>Go to app</p>
-              </q-btn> -->
             </div>
           </div>
           <div
@@ -67,7 +63,7 @@
       </q-card>
       <q-card
         class="my-card text-white shadow-24 rounded-borders"
-        style="background: #21222c; width: 96%; margin-top: 20px"
+       style="background: #21222c; width: 44rem;margin-top: 20px;"
       >
         <q-card-section class="q-pa-md">
           <div class="row">

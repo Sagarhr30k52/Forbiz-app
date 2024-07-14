@@ -1,8 +1,40 @@
 <template>
-  <q-container>
+  <div>
     <q-toolbar class="bg-black text-white q-layout row justify-between">
-      <q-btn flat round dense icon="assignment_ind" />
-      <q-container>
+      <div class="row">
+        <div class="lt-md" style="position: relative; z-index: 1">
+          <q-btn
+            @click="toggleDrawer"
+            class="q-mr-sm"
+            flat
+            round
+            dense
+            icon="menu"
+          />
+          <q-drawer
+            show-if-above
+            :width="200"
+            v-model="drawer"
+            :breakpoint="10000"
+            elevated
+            mini
+            class="bg-primary text-white"
+          >
+            <q-list>
+              <q-item
+                v-for="option in options"
+                :key="option.value"
+                clickable
+                v-ripple
+              >
+                <q-item-section>{{ option.label }}</q-item-section>
+              </q-item>
+            </q-list>
+          </q-drawer>
+        </div>
+        <div><q-btn flat round dense icon="assignment_ind" /></div>
+      </div>
+      <div class="gt-sm">
         <q-btn-dropdown stretch flat label="All Category">
           <q-list>
             <q-item
@@ -21,16 +53,24 @@
           </q-list>
         </q-btn-dropdown>
         <q-btn v-for="nav in navLinks" :key="nav.link">{{ nav.label }}</q-btn>
-      </q-container>
-      <q-container class="">
-        <!-- <q-icon name="account_circle" class="q-mr-md" /> -->
+      </div>
+      <q-container>
         <q-icon name="account_circle" class="q-mr-md" />
         <q-btn color="teal">
-          <div style="font-weight: 600;padding:4px">Get started</div>
+          <div style="font-weight: 600; padding: 4px">Get started</div>
         </q-btn>
       </q-container>
     </q-toolbar>
-  </q-container>
+    <!-- <div class="lt-md sidebar" :class="{ 'sidebar-open': sidebarOpen }">
+      <q-list>
+        <q-item v-for="(nav, index) in navLinks" :key="index" clickable @click="navigate(nav.link)">
+          <q-item-section>
+            <q-item-label>{{ nav.label }}</q-item-label>
+          </q-item-section>
+        </q-item>
+      </q-list>
+    </div> -->
+  </div>
 </template>
 
 <script setup>
@@ -64,14 +104,25 @@ const navLinks = [
     icon: "",
   },
 ];
+
+let sidebarOpen = ref(false);
+
+const drawer = ref(false);
+function toggleSidebar() {
+  sidebarOpen.value = !sidebarOpen.value;
+}
+
+const toggleDrawer = () => {
+  drawer.value = !drawer.value;
+};
 </script>
 
 <style scoped>
 .full-background {
-  height: 100vh; /* Set the height to 100% of the viewport height */
-  background-position: center; /* Center the background image */
-  background-size: cover; /* Cover the entire container with the background image */
-  width: 100%; /* Ensure the div spans the entire width of its container */
+  height: 100vh;
+  background-position: center;
+  background-size: cover;
+  width: 100%;
 }
 .bg-gr {
   background-image: url("https://static.tradingview.com/static/bundles/alex-look-768.49e6f0bc631d271f0ec5.webp");
@@ -79,5 +130,20 @@ const navLinks = [
   background-position: "center";
   background-size: "cover";
   width: "100%";
+}
+.sidebar {
+  width: 200px;
+  background-color: #fff;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  transform: translateX(-200px);
+  transition: transform 0.3s ease;
+}
+
+.sidebar-open {
+  transform: translateX(0);
 }
 </style>
