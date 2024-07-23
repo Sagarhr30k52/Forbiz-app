@@ -67,6 +67,7 @@
 .my-card {
   width: "100%";
   max-width: 55rem;
+  background: #323232;
 }
 .privacy {
   color: blue;
