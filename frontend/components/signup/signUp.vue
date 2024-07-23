@@ -1,5 +1,5 @@
 <template>
-  <div class="q-pa-lg">
+  <div class="q-pa-lg" style="padding: 33px 84px;">
     <q-card dark bordered class="my-card">
       <q-card-section>
         <div>
