@@ -25,7 +25,45 @@
           <p style="font-weight: 700; font-size: 20px; line-height: 24px">
             Continue with one of these:
           </p>
-          <button class="icon-text-button">
+          <div class="column">
+            <q-input
+              label-color="white"
+              standout="bg-teal text-white"
+              outlined
+              label="Username"
+              border-color="white"
+              style="margin-top: 10px"
+            />
+            <!-- v-model="form.username"
+              :error="errors.username"
+              @blur="validateUsername" -->
+
+            <q-input
+              outlined
+              label-color="white"
+              standout="bg-teal text-white"
+              label="Password"
+              type="password"
+              style="margin-top: 10px"
+            />
+            <!-- :error="errors.password"
+              v-model="form.password"
+              @blur="validatePassword" -->
+            <q-btn
+              style="margin-top: 10px"
+              @click="login"
+              label="Login"
+              color="primary"
+            />
+          </div>
+          <div class="row justify-evenly" style="margin-top: 20px;">
+            <img src="../../assets/facebook.png" style="height: 50px;width: 50px; cursor: pointer;" alt="">
+            <img src="../../assets/search.png" style="height: 50px;width: 50px;cursor: pointer;"  alt="">
+            <img src="../../assets/apple.png" style="height: 50px;width: 50px;cursor: pointer;"  alt="">
+            <img src="../../assets/reels.png" style="height: 50px;width: 50px;cursor: pointer;"  alt="">
+          </div>
+
+          <!-- <button class="icon-text-button">
             <span class="button-icon"> <q-icon name="account_circle" class="q-mr-md" /></span>
             <span class="button-text">Continue with Google</span>
           </button>
@@ -40,7 +78,7 @@
           <button class="icon-text-button">
             <span class="button-icon"> <q-icon name="account_circle" class="q-mr-md" /></span>
             <span class="button-text">Continue with Apple</span>
-          </button>
+          </button> -->
         </div>
       </q-card-section>
       <q-card-section class="q-pt-none">
@@ -78,7 +116,7 @@
   justify-content: center;
   align-items: center;
   height: 100vh;
-  margin: 10px  ;
+  margin: 10px;
   background-color: #d1caca;
 }
 
