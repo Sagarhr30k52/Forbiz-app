@@ -6,9 +6,10 @@ export const useLandingStore = defineStore("landingStore", () => {
 
   const categories = ref([]);
 
-  const getCategoriesFromAPI = () => {
-    const results = landingApi.getCatgories();
-    categories.value.push(value);
+  const getCategoriesFromAPI = async () => {
+    const results = await landingApi.getCategories();
+    if (results)
+      categories.value.unshift(results);
   };
 
   return { categories, getCategoriesFromAPI };
