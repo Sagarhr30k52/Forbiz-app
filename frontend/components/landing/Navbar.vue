@@ -13,23 +13,75 @@
           />
           <q-drawer
             show-if-above
-            :width="200"
             v-model="drawer"
             :breakpoint="10000"
+            :width="600"
             elevated
             mini
-            class="bg-primary text-white"
+            style="background-color: #0d0c54; width: 100%"
+            class="text-white"
           >
-            <q-list>
-              <q-item
-                v-for="option in options"
-                :key="option.value"
-                clickable
-                v-ripple
-              >
-                <q-item-section>{{ option.label }}</q-item-section>
-              </q-item>
-            </q-list>
+            <div
+              style="
+                display: flex;
+                justify-content: end;
+                align-items: center;
+                padding: 10px;
+              "
+            >
+              <q-card class="q-card-icon" flat bordered>
+                <q-card-section class="q-pa-none">
+                  <q-btn
+                    @click="toggleDrawer"
+                    class="q-mr-sm"
+                    flat
+                    round
+                    dense
+                    icon="close"
+                    style="font-size: 1.5rem"
+                  />
+                </q-card-section>
+              </q-card>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column
+              "
+            >
+              <q-btn-dropdown stretch flat label="All Category" style="display: flex; justify-content: center;font-size: 20px;font-weight: bold;">
+                <q-list>
+                  <q-item
+                    v-for="(productDropDownItem, index) in productDropDownItems"
+                    :key="`x.${index}`"
+                    clickable
+                    v-close-popup
+                    tabindex="0"
+                  >
+                    <q-item-section>
+                      <q-item-label  style="font-weight: bold; font-size: 18px">{{
+                        productDropDownItem?.description
+                      }}</q-item-label>
+                    </q-item-section>
+                  </q-item>
+                </q-list>
+              </q-btn-dropdown>
+              <q-list>
+                <q-item
+                  v-for="option in navLinks"
+                  :key="option.value"
+                  clickable
+                  v-ripple
+                  style="font-weight: bold; font-size: 23px"
+                >
+                  <q-item-section style="color: white">{{
+                    option.label
+                  }}</q-item-section>
+                </q-item>
+              </q-list>
+            </div>
           </q-drawer>
         </div>
         <div><q-btn flat round dense icon="assignment_ind" /></div>
@@ -131,19 +183,20 @@ const toggleDrawer = () => {
   background-size: "cover";
   width: "100%";
 }
-.sidebar {
-  width: 200px;
-  background-color: #fff;
-  height: 100%;
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 1000;
-  transform: translateX(-200px);
-  transition: transform 0.3s ease;
+.q-card-icon {
+  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  background-color: #7545ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-.sidebar-open {
-  transform: translateX(0);
+.q-card-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 </style>
