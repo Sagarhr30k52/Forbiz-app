@@ -11,12 +11,12 @@ from .views import (
 )
 
 router = DefaultRouter()
-router.register(r"category", CategoryViewSet)
-router.register(r"type", TypeViewSet)
-router.register(r"application", ApplicationViewSet)
-router.register(r"application-images", ApplicationImagesViewSet)
-router.register(r"store", StoreViewSet)
-router.register(r"similar-application", SimilarApplicationViewSet)
+router.register("category", CategoryViewSet)
+router.register("type", TypeViewSet)
+router.register("application", ApplicationViewSet)
+router.register("application-images", ApplicationImagesViewSet)
+router.register("store", StoreViewSet)
+router.register("similar-application", SimilarApplicationViewSet)
 
 urlpatterns = [
     path("", include(router.urls)),

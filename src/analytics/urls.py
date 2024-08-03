@@ -8,9 +8,9 @@ from .views import (
 )
 
 router = DefaultRouter()
-router.register(r"application-analytics", ApplicationAnalyticsViewSet)
-router.register(r"store-analytics", StoreAnalyticsViewSet)
-router.register(r"application-view", ApplicationViewViewSet)
+router.register("application-analytics", ApplicationAnalyticsViewSet)
+router.register("store-analytics", StoreAnalyticsViewSet)
+router.register("application-view", ApplicationViewViewSet)
 
 urlpatterns = [
     path("", include(router.urls)),
