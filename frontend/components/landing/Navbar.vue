@@ -15,43 +15,31 @@
             show-if-above
             v-model="drawer"
             :breakpoint="10000"
-            :width="600"
             elevated
+            overlay
             mini
-            style="background-color: #0d0c54; width: 100%"
-            class="text-white"
+            class="text-white bg-dark"
           >
-            <div
-              style="
-                display: flex;
-                justify-content: end;
-                align-items: center;
-                padding: 10px;
-              "
-            >
-              <q-card class="q-card-icon" flat bordered>
-                <q-card-section class="q-pa-none">
-                  <q-btn
-                    @click="toggleDrawer"
-                    class="q-mr-sm"
-                    flat
-                    round
-                    dense
-                    icon="close"
-                    style="font-size: 1.5rem"
-                  />
-                </q-card-section>
-              </q-card>
+            <div class="flex items-center justify-end q-pa-sm">
+              <q-btn
+                @click="toggleDrawer"
+                class="q-mr-sm"
+                flat
+                round
+                dense
+                outline
+                icon="close"
+                size="md"
+              />
             </div>
-            <div
-              style="
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                flex-direction: column
-              "
-            >
-              <q-btn-dropdown stretch flat label="All Category" style="display: flex; justify-content: center;font-size: 20px;font-weight: bold;">
+            <div class="flex flex-center column">
+              <q-btn-dropdown
+                stretch
+                flat
+                label="All Category"
+                class="flex text-bold"
+                style="font-size: 20px"
+              >
                 <q-list>
                   <q-item
                     v-for="(productDropDownItem, index) in productDropDownItems"
@@ -61,26 +49,24 @@
                     tabindex="0"
                   >
                     <q-item-section>
-                      <q-item-label  style="font-weight: bold; font-size: 18px">{{
-                        productDropDownItem?.description
-                      }}</q-item-label>
+                      <q-item-label
+                        style="font-weight: bold; font-size: 18px"
+                        >{{ productDropDownItem?.description }}</q-item-label
+                      >
                     </q-item-section>
                   </q-item>
                 </q-list>
               </q-btn-dropdown>
-              <q-list>
-                <q-item
-                  v-for="option in navLinks"
-                  :key="option.value"
-                  clickable
-                  v-ripple
-                  style="font-weight: bold; font-size: 23px"
-                >
-                  <q-item-section style="color: white">{{
-                    option.label
-                  }}</q-item-section>
-                </q-item>
-              </q-list>
+
+              <q-btn
+                v-for="option in navLinks"
+                :key="option.value"
+                flat
+                stretch
+                :label="option.label"
+                class="text-bold"
+                style="font-size: 20px"
+              />
             </div>
           </q-drawer>
         </div>
@@ -113,15 +99,6 @@
         </q-btn>
       </q-container>
     </q-toolbar>
-    <!-- <div class="lt-md sidebar" :class="{ 'sidebar-open': sidebarOpen }">
-      <q-list>
-        <q-item v-for="(nav, index) in navLinks" :key="index" clickable @click="navigate(nav.link)">
-          <q-item-section>
-            <q-item-label>{{ nav.label }}</q-item-label>
-          </q-item-section>
-        </q-item>
-      </q-list>
-    </div> -->
   </div>
 </template>
 
@@ -182,16 +159,6 @@ const toggleDrawer = () => {
   background-position: "center";
   background-size: "cover";
   width: "100%";
-}
-.q-card-icon {
-  border-radius: 10px;
-  width: 40px;
-  height: 40px;
-  background-color: #7545ff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .q-card-section {
