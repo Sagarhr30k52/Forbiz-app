@@ -19,7 +19,7 @@
           padding
           arrows
           class="bg-grey-2"
-          style="border-radius: 1.5rem"
+          style="border-radius: 1.5rem;"
         >
           <q-carousel-slide
             v-for="row in featuredStore"
@@ -63,8 +63,8 @@
           animated
           control-color="primary"
           arrows
-          class="rounded-borders q-pa-none"
-          style="border-radius: 1.5rem"
+          class="q-pa-none bg-gray-2"
+          style="border-radius: 1.5rem; height: auto;"
         >
           <q-carousel-slide
             v-for="row in mobileFeaturedStore"
