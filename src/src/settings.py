@@ -15,6 +15,7 @@ env = environ.Env(
     ENV_NAME=(str, DEV_ENV_NAME),
     MEDIA_ROOT=(str, "media"),
     STATIC_ROOT=(str, BASE_DIR / "collectedstatic"),
+    CORS_ALLOWED_ORIGINS=(str, "http://localhost:3000"),
 )
 
 SECRET_KEY = env("SECRET_KEY")
@@ -22,6 +23,10 @@ SECRET_KEY = env("SECRET_KEY")
 DEBUG = env("DEBUG")
 
 ALLOWED_HOSTS = ["*"] if DEBUG else []
+
+CORS_ALLOWED_ORIGINS = env("CORS_ALLOWED_ORIGINS").split(",")
+CORS_ALLOW_ALL_ORIGINS = DEBUG
+CORS_ALLOW_CREDENTIALS = DEBUG
 
 
 INSTALLED_APPS = [
@@ -41,6 +46,7 @@ INSTALLED_APPS = [
     "accounts",
     "rest_framework_simplejwt",
     "django_filters",
+    "corsheaders",
 ]
 
 REST_FRAMEWORK = {
@@ -57,6 +63,7 @@ AUTH_USER_MODEL = "accounts.CustomUser"
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
