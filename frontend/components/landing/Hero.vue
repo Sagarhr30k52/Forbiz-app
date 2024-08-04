@@ -81,9 +81,14 @@
           <p style="font-size: 17px; font-weight: 600; width: 24rem">
             {{ texts[currentTextIndex].description }}
           </p>
+          <input type="search" placeholder="Search Market here" />
         </div>
+        <div class="container search-container">
+      <input type="search" placeholder="Search Market here" />
+    </div>
       </q-carousel-slide>
     </q-carousel>
+    
   </div>
 </template>
 
@@ -134,7 +139,8 @@ export default {
 
 <style lang="css">
 .container {
-  padding: 1px 40px;
+  padding: 1px 130px;
+  margin-left: 20px;
   color: white;
 }
 

@@ -51,7 +51,7 @@
                     <q-item-section>
                       <q-item-label
                         style="font-weight: bold; font-size: 18px"
-                        >{{ productDropDownItem?.description }}</q-item-label
+                        >{{ productDropDownItem?.name }}</q-item-label
                       >
                     </q-item-section>
                   </q-item>
@@ -84,7 +84,7 @@
             >
               <q-item-section>
                 <q-item-label>{{
-                  productDropDownItem?.description
+                  productDropDownItem.name
                 }}</q-item-label>
               </q-item-section>
             </q-item>
@@ -92,29 +92,49 @@
         </q-btn-dropdown>
         <q-btn v-for="nav in navLinks" :key="nav.link">{{ nav.label }}</q-btn>
       </div>
-      <q-container>
-        <q-icon name="account_circle" class="q-mr-md" />
-        <q-btn color="teal">
+      <div class="search-container">
+        <q-input  dark dense standout bg-color="white" color="black"label="search here"rounded v-model="text" input-class="text-right" class="q-ml-md text-black">
+          <template v-slot:append>
+            <q-icon name="search" style="color: black;"/>
+            <!-- <q-icon v-else name="clear" class="cursor-pointer" style="color: black;" @click="text = ''" /> -->
+          </template>
+        </q-input>
+        <q-btn color="teal" class="get-started-button">
           <div style="font-weight: 600; padding: 4px">Get started</div>
         </q-btn>
-      </q-container>
+        
+      </div>
     </q-toolbar>
   </div>
 </template>
 
 <script setup>
-const productDropDownItems = ref([
-  { name: "1", description: "Shop By Category" },
-  { name: "2", description: "Animal & pet supplies" },
-  { name: "3", description: "Baby & Child" },
-  { name: "4", description: "Beauty" },
-  { name: "5", description: "Conscious brands" },
-  { name: "6", description: "Electronics" },
-  { name: "7", description: "Fashion and apparel" },
-  { name: "8", description: "Home" },
-  { name: "9", description: "Sports and outdoor" },
-  { name: "10", description: "Luxuary" },
-]);
+import {constants} from "../../constants/AppConstants"
+const productDropDownItems=ref([])
+const searchQuery = ref("");
+ const {data:productDropDown,pending,error,refresh}=await useFetch(`${constants.navService.navDropDown}/?is_active=true`,{
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+    })
+    if (productDropDown.value) {
+  productDropDownItems.value = productDropDown.value.map((item) => ({
+    name: item.name,
+  }));
+}
+
+
+// const productDropDownItems = ref([
+//   { name: "1", description: "Shop By Category" },
+//   { name: "2", description: "Animal & pet supplies" },
+//   { name: "3", description: "Baby & Child" },
+//   { name: "4", description: "Beauty" },
+//   { name: "5", description: "Conscious brands" },
+//   { name: "6", description: "Electronics" },
+//   { name: "7", description: "Fashion and apparel" },
+//   { name: "8", description: "Home" },
+//   { name: "9", description: "Sports and outdoor" },
+//   { name: "10", description: "Luxuary" },
+// ]);
 
 const navLinks = [
   {
@@ -144,6 +164,7 @@ function toggleSidebar() {
 const toggleDrawer = () => {
   drawer.value = !drawer.value;
 };
+
 </script>
 
 <style scoped>
@@ -165,5 +186,24 @@ const toggleDrawer = () => {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.search-container {
+  display: flex;
+  align-items: center;
+}
+
+.search-box {
+  max-width: 300px;
+  margin-right: 10px;
+}
+
+.search-button {
+  color: rgb(29, 26, 26);
+}
+
+.get-started-button {
+  background-color: teal;
+  color: white;
+  margin-left: 10px;
 }
 </style>
