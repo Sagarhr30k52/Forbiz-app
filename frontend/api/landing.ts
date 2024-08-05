@@ -1,19 +1,11 @@
-
-
-export default () => {
-    const baseUrl = 'baseUrl';
-    return {
-        getCategories: async () => {
-            return await $fetch(`${baseUrl}landing/catgories/`, {
-                method: 'GET',
-              });
-        }
-    }
-}
-
-
-// top down
-// frontend/pages/index.vue : code to call the store function
-// Store will have a function
-
-// api
+export const useLandingApi = () => {
+  const baseUrl = "http://localhost:8000/";
+  return {
+    getCategories: async () => {
+      return await $fetch(`${baseUrl}application/category/`, {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+      });
+    },
+  };
+};
