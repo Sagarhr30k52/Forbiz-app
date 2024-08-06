@@ -1,5 +1,4 @@
 <template>
-  <!-- https://images.kiwi.com/illustrations/0x90/Login-Q85.png -->
   <div class="q-pa-lg q-px-lg row justify-center">
     <q-card dark bordered class="my-card">
       <q-card-section>
@@ -34,10 +33,6 @@
               border-color="white"
               style="margin-top: 10px"
             />
-            <!-- v-model="form.username"
-              :error="errors.username"
-              @blur="validateUsername" -->
-
             <q-input
               outlined
               label-color="white"
@@ -94,12 +89,22 @@
           <a class="privacy">Terms of Service</a> and
           <a class="privacy">Privacy Policy</a> Policy.</span
         >
+        {{ apiUrl }}
       </q-card-section>
     </q-card>
   </div>
 </template>
 
-<script></script>
+<script setup>
+import { ref, onMounted } from 'vue'
+
+
+const apiUrl = ref(process.env.SECRET_KEY)
+
+onMounted(() => {
+  console.log("apiUrl:", apiUrl.value)
+})
+</script>
 
 <style scoped>
 .my-card {
@@ -143,10 +148,10 @@
 }
 
 .button-icon {
-  margin-right: 10px; /* Adjust space between icon and text */
+  margin-right: 10px;
 }
 
 .button-text {
-  margin-left: 10px; /* Adjust space between icon and text */
+  margin-left: 10px; 
 }
 </style>

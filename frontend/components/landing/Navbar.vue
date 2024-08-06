@@ -70,7 +70,11 @@
             </div>
           </q-drawer>
         </div>
-        <div><q-btn flat round dense icon="assignment_ind" /></div>
+        <div><q-btn round color="white">
+        <q-avatar size="45px" >
+          <img src="../../assets/navIcon.jpeg" style="object-fit: cover; background-blend-mode: screen; ">
+        </q-avatar>
+      </q-btn></div>
       </div>
       <div class="gt-sm">
         <q-btn-dropdown stretch flat label="All Category">
@@ -111,6 +115,7 @@
         <q-btn color="teal" class="get-started-button">
           <div style="font-weight: 600; padding: 4px">Get started</div>
         </q-btn>
+        <q-toggle v-model="value" color="white" />
       </div>
     </q-toolbar>
   </div>
@@ -120,6 +125,7 @@
 import { useLandingStore } from "~/store/landing";
 
 const landingStore = useLandingStore();
+const  value= ref(true);
 
 onMounted(async () => {
   await landingStore.getCategoriesFromAPI();
