@@ -1,27 +1,9 @@
 <template>
-  <!-- <div
-    :style="{
-      backgroundImage: `url('https://static.tradingview.com/static/bundles/alex-look-768.49e6f0bc631d271f0ec5.webp')`,
-      height: '100vh',
-      backgroundPosition: 'center',
-      backgroundSize: 'cover',
-      width: '100%',
-    }"
-  >
-    <div class="container">
-      <p style="font-size: 60px;font-weight: 900;">{{ texts[currentTextIndex].title1 }}</p>
-      <p style="font-size: 60px;font-weight: 900;">{{ texts[currentTextIndex].title2 }}</p>
-      <p style="font-size: 17px;font-weight: 600; width: 24rem;">{{ texts[currentTextIndex].description }}</p>
-    </div>
-    <div class="container">
-      <input type="search" placeholder="Search Market here" />
-    </div>
-  </div> -->
   <div>
     <q-carousel animated v-model="slide" arrows navigation infinite>
       <q-carousel-slide
         :name="1"
-        img-src="https://cdn.quasar.dev/img/mountains.jpg"
+        img-src="https://static.tradingview.com/static/bundles/leo-look-768.1d2a29fb4592122e55cd.webp"
       >
         <div class="container">
           <p style="font-size: 60px; font-weight: 900">
@@ -33,6 +15,7 @@
           <p style="font-size: 17px; font-weight: 600; width: 24rem">
             {{ texts[currentTextIndex].description }}
           </p>
+          <input type="search" placeholder="Search Market here" />
         </div>
       </q-carousel-slide>
       <q-carousel-slide
@@ -49,6 +32,7 @@
           <p style="font-size: 17px; font-weight: 600; width: 24rem">
             {{ texts[currentTextIndex].description }}
           </p>
+          <input type="search" placeholder="Search Market here" />
         </div>
       </q-carousel-slide>
       <q-carousel-slide
@@ -65,6 +49,7 @@
           <p style="font-size: 17px; font-weight: 600; width: 24rem">
             {{ texts[currentTextIndex].description }}
           </p>
+          <input type="search" placeholder="Search Market here" />
         </div>
       </q-carousel-slide>
       <q-carousel-slide
@@ -84,7 +69,6 @@
           <input type="search" placeholder="Search Market here" />
         </div>
         <div class="container search-container">
-      <input type="search" placeholder="Search Market here" />
     </div>
       </q-carousel-slide>
     </q-carousel>

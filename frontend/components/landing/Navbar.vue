@@ -95,27 +95,16 @@
         <q-btn v-for="nav in navLinks" :key="nav.link">{{ nav.label }}</q-btn>
       </div>
       <div class="search-container">
-        <q-input
-          dark
-          dense
-          standout
-          bg-color="white"
-          color="black"
-          label="search here"
-          rounded
-          v-model="text"
-          input-class="text-right"
-          class="q-ml-md text-black"
-        >
-          <template v-slot:append>
-            <q-icon name="search" style="color: black" />
-            <!-- <q-icon v-else name="clear" class="cursor-pointer" style="color: black;" @click="text = ''" /> -->
-          </template>
-        </q-input>
-        <q-btn color="teal" class="get-started-button">
+        <!-- <q-btn color="teal" class="get-started-button">
           <div style="font-weight: 600; padding: 4px">Get started</div>
-        </q-btn>
-        <q-toggle v-model="value" color="white" />
+        </q-btn> -->
+        <button class="btn btn-gradient btn-glow btn-shape">Get started</button>
+        <q-toggle
+      v-model="darkMode"
+      label="Toggle Dark Mode"
+      color="primary"
+      @input="toggleDarkMode"
+    />
       </div>
     </q-toolbar>
   </div>
@@ -203,4 +192,39 @@ const toggleDrawer = () => {
   color: white;
   margin-left: 10px;
 }
+.btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 18px;
+  padding: 6px 20px;
+  margin: 7px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  border-radius: 7px;
+}
+
+.btn:hover {
+  transition: all 0.3s ease;
+}
+
+.btn-glow:hover {
+  box-shadow: rgba(var(--primary-color), 0.5) 0px 0px 20px 0px;
+}
+
+
+/* .btn-shape::after{
+bottom:0;
+contain: strict;
+content: "";
+flex:0 0 auto;
+left:0;
+position:absolute;
+right:1px;
+top:0;
+z-index: -1;
+border-bottom-right-radius:10px ;
+border-top-right-radius: 20px;
+transform: translate(30px);
+} */
+
 </style>

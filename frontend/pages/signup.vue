@@ -1,6 +1,6 @@
 <template>
     <q-page-container>
-      <q-page style="background-color:#1d1d1d">
+      <q-page>
         <common-container>
           <div>
             <signup></signup>
