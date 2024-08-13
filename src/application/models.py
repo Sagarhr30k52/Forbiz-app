@@ -7,7 +7,7 @@ from base.models import CreateUpdateModel
 
 class Category(CreateUpdateModel):
     """
-    This model will be used for storing goals
+    This model will be used for storing category
     """
 
     logo = models.ImageField(upload_to="category/", blank=True, null=True)
@@ -17,6 +17,10 @@ class Category(CreateUpdateModel):
 
 
 class Type(CreateUpdateModel):
+    """
+    This model will be used for goals
+    """
+
     logo = models.ImageField(upload_to="type/", blank=True, null=True)
     name = models.CharField(max_length=20, unique=True)
     description = models.CharField(max_length=500, blank=True, null=True)

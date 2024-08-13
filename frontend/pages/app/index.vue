@@ -4,7 +4,7 @@
       <common-container>
         <div class="q-mt-md">
           <div>
-              <filterDialog  v-model:isOpenDialog="isOpenDialog"/>
+            <common-filter-dialog />
             <div class="card-container">
               <q-label class="row q-mb-md">
                 <span
@@ -21,12 +21,12 @@
                     color: #ffb86b;
                   "
                 >
-                  "test"
+                  {{ categoryName }}
                 </span>
               </q-label>
             </div>
             <div class="card-container">
-              <FilterCard v-for="app in appData" :key="app.id" :app="app" />
+              <app-list-card v-for="app in appData" :key="app.id" :app="app" />
             </div>
           </div>
         </div> </common-container
@@ -35,13 +35,9 @@
 </template>
 
 <script setup>
-import FilterCard from "~/components/filter/filterCard.vue";
-import filterDialog from "~/components/common/filterDialog.vue";
-import { ref } from "vue";
-const isOpen=ref(false);
-const open = (pos) => {
-    isOpen.value = true;
-};
+const route = useRoute();
+const categoryName = route.params.category;
+// TODO: Show the list of all the products
 
 const appData = [
   {
@@ -136,8 +132,7 @@ const appData = [
   },
 ];
 </script>
-
-<style>
+<style scoped>
 .card-container {
   display: flex;
   flex-wrap: wrap;

@@ -3,7 +3,7 @@
       <q-page>
         <common-container>
           <div>
-            <signup></signup>
+            <authentication-register></authentication-register>
           </div></common-container
         ></q-page
       >

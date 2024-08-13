@@ -1,30 +1,45 @@
 <template>
   <q-page-container>
-    <q-page style="background-color: #222">
+    <q-page>
       <common-container>
         <div class="q-mt-md">
           <div>
+            <common-filter-dialog />
             <div class="card-container">
               <q-label class="row q-mb-md">
-                <span style="font-size: 2.25rem; font-weight: 900">
-                  243 gamification apps to
+                <span
+                  style="font-size: 2.25rem; font-weight: 900"
+                  class="text-black"
+                >
+                  20 apps for
                 </span>
-                <span style="margin-left:10px;font-size: 2.25rem; font-weight: 900; color: #ffb86b">
-                  expand your knowledge
+                <span
+                  style="
+                    margin-left: 10px;
+                    font-size: 2.25rem;
+                    font-weight: 900;
+                    color: #ffb86b;
+                  "
+                >
+                  "test"
                 </span>
               </q-label>
             </div>
             <div class="card-container">
-              <CategoryCard v-for="app in appData" :key="app.id" :app="app" />
+              <app-list-card v-for="app in appData" :key="app.id" :app="app" />
             </div>
           </div>
-        </div>
-         </common-container
+        </div> </common-container
     ></q-page>
   </q-page-container>
 </template>
 
 <script setup>
+import { ref } from "vue";
+
+// TODO: Add router queryparam and get this query terms
+// eg. /search?query=test
+
 const appData = [
   {
     id: 1,
@@ -128,9 +143,9 @@ const appData = [
 }
 
 @media only screen and (max-width: 985px) {
-  .card-container{
-     justify-content: center;
-     align-items: center;
+  .card-container {
+    justify-content: center;
+    align-items: center;
   }
 }
 </style>

@@ -1,12 +1,19 @@
 <template>
   <div class="q-mb-md">
-    <q-btn color="secondary" icon-right="tune" label="Filter" @click="isOpenDialog = true" />
+    <q-btn
+      color="secondary"
+      icon-right="tune"
+      label="Filter"
+      @click="isOpenDialog = true"
+    />
     <q-dialog v-model="isOpenDialog">
       <q-card style="width: 700px; max-width: 80vw">
         <q-card-section class="row items-center q-pb-none">
           <q-btn icon="close" flat round dense v-close-popup />
           <q-space />
-          <div class="text-h6" style="font-size: 20px;font-weight: 600;">Filter({{0}})</div>
+          <div class="text-h6" style="font-size: 20px; font-weight: 600">
+            Filter({{ 0 }})
+          </div>
           <q-space />
         </q-card-section>
         <q-separator />
@@ -100,11 +107,11 @@
             label="Clear All"
             color="btn btn-nonBg  btn-round"
             class="left-btn"
-            @click="isOpenDialog=false"
+            @click="isOpenDialog = false"
           />
           <q-btn
             flat
-            label="Show 1 App"
+            label="Apply Filter"
             color="btn btn-primary btn-round"
             class="right-btn"
             @click="showApp"
@@ -119,7 +126,9 @@
 import { ref } from "vue";
 
 const isOpenDialog = ref(false);
-
+// TODO: 0. Add props to show category filter & Type Filter
+// TODO: 1. Add Category API via Store and show categories
+// TODO: 2. Add Type API via Store & show types
 const cardsData = ref([
   { text: "Any", visible: true, canHide: false },
   {
