@@ -1,5 +1,28 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   devtools: { enabled: true },
-  modules: ["@pinia/nuxt", "nuxt-quasar-ui"],
+  modules: ["@pinia/nuxt", "nuxt-quasar-ui", "@vee-validate/nuxt"],
+  veeValidate: {
+    // disable or enable auto imports
+    autoImports: true,
+    // Use different names for components
+    componentNames: {
+      Form: "VeeForm",
+      Field: "VeeField",
+      FieldArray: "VeeFieldArray",
+      ErrorMessage: "VeeErrorMessage",
+    },
+  },
+  quasar: {
+    sassVariables: true,
+    config: {
+      brand: {
+        primary: '#0062e3',
+      },
+    },
+  },
+  css: [
+    "@/assets/style/custom-styles.css",
+  ],
+  
 });

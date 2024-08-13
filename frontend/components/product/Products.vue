@@ -489,9 +489,12 @@
       </q-card>
     </div>
   </div>
+  <Footer1/>
 </template>
 
-<script setup></script>
+<script setup>
+import Footer1 from '../landing/Footer1.vue';
+</script>
 
 <style scoped>
 .review-container {
