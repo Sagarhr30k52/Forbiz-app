@@ -1,9 +1,15 @@
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import viewsets
+from rest_framework.decorators import action
+from rest_framework.response import Response
 
 from .filters import FeaturedApplicationFilter, SliderFilter
 from .models import FeaturedApplication, Slider
-from .serializers import FeaturedApplicationSerializer, SliderSerializer
+from .serializers import (
+    DetailedFeaturedApplicationSerializer,
+    FeaturedApplicationSerializer,
+    SliderSerializer,
+)
 
 
 class SliderViewSet(viewsets.ModelViewSet):
@@ -14,7 +20,17 @@ class SliderViewSet(viewsets.ModelViewSet):
 
 
 class FeaturedApplicationViewSet(viewsets.ModelViewSet):
-    queryset = FeaturedApplication.objects.all()
+    queryset = FeaturedApplication.objects.all().order_by("order")
     serializer_class = FeaturedApplicationSerializer
     filter_backends = [DjangoFilterBackend]
     filterset_class = FeaturedApplicationFilter
+
+    @action(
+        detail=False,
+        methods=["GET"],
+        serializer_class=DetailedFeaturedApplicationSerializer,
+    )
+    def get_detailed_view(self, request, *args, **kwargs):
+        queryset = self.filter_queryset(self.get_queryset())
+        serializer = self.get_serializer(queryset, many=True)
+        return Response(serializer.data)
