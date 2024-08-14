@@ -2,9 +2,9 @@
   <q-page-container>
     <q-page>
       <landing-hero></landing-hero>
-      <landing-product-carousel></landing-product-carousel>
-      <landing-product-carousel></landing-product-carousel>
-      <landing-product-carousel></landing-product-carousel>
+      <landing-app-carousel></landing-app-carousel>
+      <landing-app-carousel></landing-app-carousel>
+      <landing-app-carousel></landing-app-carousel>
     </q-page>
   </q-page-container>
 </template>

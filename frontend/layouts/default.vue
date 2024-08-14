@@ -1,9 +1,10 @@
 <template>
   <q-layout>
-    <LandingNavbar></LandingNavbar>
+    <common-navbar></common-navbar>
 
     <slot> </slot>
 
-    <LandingFooter></LandingFooter>
+    <common-footer1></common-footer1>
+    <common-footer></common-footer>
   </q-layout>
 </template>
