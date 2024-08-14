@@ -11,3 +11,22 @@ class Slider(CreateUpdateModel):
 
     def __str__(self):
         return self.title
+
+
+class FeaturedApplication(CreateUpdateModel):
+    order = models.PositiveIntegerField()
+    is_active = models.BooleanField(default=True)
+    data = models.JSONField()
+    # {
+    #     title: "",
+    #     sub_title: "",
+    #     footer: "",
+    #     link: "",
+    #     applications: [
+    #         {
+    #             id: 1,
+    #             order: 1,
+    #             is_active: true,
+    #         }
+    #     ]
+    # }

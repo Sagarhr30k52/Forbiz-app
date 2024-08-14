@@ -1,6 +1,6 @@
 import django_filters
 
-from .models import Slider
+from .models import FeaturedApplication, Slider
 
 
 class SliderFilter(django_filters.FilterSet):
@@ -17,3 +17,9 @@ class SliderFilter(django_filters.FilterSet):
     class Meta:
         model = Slider
         fields = ["title", "text", "created_at"]
+
+
+class FeaturedApplicationFilter(django_filters.FilterSet):
+    class Meta:
+        model = FeaturedApplication
+        exclude = "data"
