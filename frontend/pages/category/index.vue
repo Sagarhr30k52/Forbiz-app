@@ -22,13 +22,11 @@
               </q-label>
             </div>
             <div class="card-container">
-              SHow all categories here
-              <!-- <category-card v-for="app in appData" :key="app.id" :app="app" /> -->
+              <category-card v-for="app in appData" :key="app.id" :app="app" />
             </div>
           </div>
-        </div>
-      </common-container></q-page
-    >
+        </div> </common-container
+    ></q-page>
   </q-page-container>
 </template>
 
