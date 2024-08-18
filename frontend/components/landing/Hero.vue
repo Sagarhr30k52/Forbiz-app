@@ -77,6 +77,10 @@
 </template>
 
 <script>
+// TODO:
+// Integrate the following API via store:
+// /landing/slider/
+// show the content here
 export default {
   name: "NavBar",
   data() {
