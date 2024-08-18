@@ -9,6 +9,12 @@
   </q-page-container>
 </template>
 
-<script setup></script>
+<script setup>
+// TODO:
+// pass everything as props to landing-app-carousel
+// Integrate the following API via store:
+// /landing/featured-applications/get_detailed_view/
+// show the content here
+</script>
 
 <style lang="scss" scoped></style>
