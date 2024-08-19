@@ -15,6 +15,15 @@
 // Integrate the following API via store:
 // /landing/featured-applications/get_detailed_view/
 // show the content here
+
+import { useCarouselStore } from '~/store/carouselStore';
+const carouselStore = useCarouselStore();
+
+onMounted(() => {
+  carouselStore.getCategoriesFromAPI();
+});
+
+const carouselData = carouselStore.categories;
 </script>
 
 <style lang="scss" scoped></style>
