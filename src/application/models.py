@@ -15,6 +15,9 @@ class Category(CreateUpdateModel):
     description = models.CharField(max_length=500, blank=True, null=True)
     is_active = models.BooleanField(default=False)
 
+    def __str__(self) -> str:
+        return self.name
+
 
 class Type(CreateUpdateModel):
     """
@@ -25,6 +28,9 @@ class Type(CreateUpdateModel):
     name = models.CharField(max_length=20, unique=True)
     description = models.CharField(max_length=500, blank=True, null=True)
     is_active = models.BooleanField(default=False)
+
+    def __str__(self) -> str:
+        return self.name
 
 
 class Application(CreateUpdateModel):
@@ -58,6 +64,9 @@ class Application(CreateUpdateModel):
         default=ApplicationStatus.DRAFT,
     )
 
+    def __str__(self) -> str:
+        return self.name
+
 
 class ApplicationImages(CreateUpdateModel):
     feature_image = models.ImageField(
@@ -66,12 +75,18 @@ class ApplicationImages(CreateUpdateModel):
     order = models.PositiveIntegerField()
     application = models.ForeignKey(Application, on_delete=models.CASCADE)
 
+    def __str__(self) -> str:
+        return self.application.name
+
 
 class Store(CreateUpdateModel):
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE
     )
     application = models.ForeignKey(Application, on_delete=models.CASCADE)
+
+    def __str__(self) -> str:
+        return f"{self.owner} - {self.application.name}"
 
 
 class SimilarApplication(CreateUpdateModel):

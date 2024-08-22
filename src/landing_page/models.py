@@ -17,7 +17,7 @@ class FeaturedApplication(CreateUpdateModel):
     order = models.PositiveIntegerField()
     is_active = models.BooleanField(default=True)
     data = models.JSONField()
-    # {
+    # data = {
     #     title: "",
     #     sub_title: "",
     #     footer: "",
