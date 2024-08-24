@@ -70,21 +70,27 @@
             </div>
           </q-drawer>
         </div>
-        <div><q-btn round color="white">
-        <q-avatar size="45px" >
-          <img src="../../assets/navIcon.jpeg" style="object-fit: cover; background-blend-mode: screen; ">
-        </q-avatar>
-      </q-btn></div>
+        <div>
+          <q-btn round color="white" @click="navigateTo('/')">
+            <q-avatar size="45px">
+              <img
+                src="@/assets/navIcon.jpeg"
+                style="object-fit: cover; background-blend-mode: screen"
+              />
+            </q-avatar>
+          </q-btn>
+        </div>
       </div>
       <div class="gt-sm">
         <q-btn-dropdown stretch flat label="All Category">
           <q-list>
             <q-item
-              v-for="(productDropDownItem, index) in productDropDownItems"
-              :key="`x.${index}`"
+              v-for="productDropDownItem in productDropDownItems"
+              :key="productDropDownItem.id"
               clickable
               v-close-popup
               tabindex="0"
+              @click="redirect(productDropDownItem.id)"
             >
               <q-item-section>
                 <q-item-label>{{ productDropDownItem.name }}</q-item-label>
@@ -100,31 +106,31 @@
         </q-btn> -->
         <button class="btn btn-gradient btn-glow btn-shape">Get started</button>
         <q-toggle
-      v-model="darkMode"
-      label="Toggle Dark Mode"
-      color="primary"
-      @input="toggleDarkMode"
-    />
+          v-model="darkMode"
+          label="Toggle Dark Mode"
+          color="primary"
+          @input="darkMode = !darkMode"
+        />
       </div>
     </q-toolbar>
   </div>
 </template>
 
 <script setup>
-import { useLandingStore } from "~/store/landing";
+import { useAppStore } from "@/store/appStore";
 
-const landingStore = useLandingStore();
-const  value= ref(true);
+const appStore = useAppStore();
+const darkMode = ref(false);
 
 onMounted(async () => {
-  await landingStore.getCategoriesFromAPI();
+  await appStore.getCategoriesFromAPI();
 });
 
-const productDropDownItems = computed(() =>
-  landingStore.categories.map((item) => ({
-    name: item.name,
-  }))
-);
+const productDropDownItems = computed(() => appStore.categories);
+
+const redirect = (categoryId) => {
+  navigateTo(`/category/${categoryId}`);
+};
 
 const navLinks = [
   {
@@ -193,7 +199,7 @@ const toggleDrawer = () => {
   margin-left: 10px;
 }
 .btn {
-  font-family: 'DM Sans', sans-serif;
+  font-family: "DM Sans", sans-serif;
   font-size: 18px;
   padding: 6px 20px;
   margin: 7px;
@@ -211,7 +217,6 @@ const toggleDrawer = () => {
   box-shadow: rgba(var(--primary-color), 0.5) 0px 0px 20px 0px;
 }
 
-
 /* .btn-shape::after{
 bottom:0;
 contain: strict;
@@ -226,5 +231,4 @@ border-bottom-right-radius:10px ;
 border-top-right-radius: 20px;
 transform: translate(30px);
 } */
-
 </style>
