@@ -1,9 +1,9 @@
 <template>
   <q-card
     v-ripple
-    class="card q-pa-sm q-pt-lg text-center cursor-pointer q-hoverable"
+    class="card text-white q-pa-sm q-pt-lg text-center cursor-pointer q-hoverable"
     @click="navigateToApp"
-    style="width: 350px;"
+    style="width: 350px"
   >
     <q-card-section>
       <q-img

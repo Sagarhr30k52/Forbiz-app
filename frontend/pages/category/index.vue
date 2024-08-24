@@ -2,8 +2,10 @@
   <q-page-container style="background-color: #222">
     <q-page>
       <common-container>
-        <div class="q-my-md">
-          <h3 class="text-h3 text-weight-bolder q-mb-sm">What is your Goal?</h3>
+        <div class="q-mb-md q-pt-lg text-white">
+          <h3 class="text-h3 text-weight-bolder q-mt-none q-mb-sm">
+            What is your Goal?
+          </h3>
           <h5 class="text-h5 q-my-sm">
             Find the best gamification apps to achieve it!
           </h5>
