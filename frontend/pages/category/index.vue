@@ -3,12 +3,12 @@
     <q-page>
       <common-container>
         <div class="q-mb-md q-pt-lg text-white">
-          <h3 class="text-h3 text-weight-bolder q-mt-none q-mb-sm">
+          <h4 class="text-h4 text-weight-bolder q-mt-none q-mb-sm">
             What is your Goal?
-          </h3>
-          <h5 class="text-h5 q-my-sm">
+          </h4>
+          <h6 class="text-h6 q-my-sm">
             Find the best gamification apps to achieve it!
-          </h5>
+          </h6>
         </div>
         <div class="flex q-gutter-md">
           <category-card
