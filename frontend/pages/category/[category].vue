@@ -38,7 +38,9 @@
 const route = useRoute();
 const categoryName = route.params.category;
 // TODO: Get category details & Show the list of products in that category here
-
+onMounted(() => {
+  console.log({ categoryName });
+});
 const appData = [
   {
     id: 1,
