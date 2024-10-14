@@ -78,6 +78,12 @@ class ApplicationImages(CreateUpdateModel):
     def __str__(self) -> str:
         return self.application.name
 
+    # def get_upload_path(self, filename):
+    #     application_name = self.application.name.replace(" ", "_").lower()
+    #     return f'application/images/{application_name}/{filename}'
+
+    # feature_image = models.ImageField(upload_to=get_upload_path)
+
 
 class Store(CreateUpdateModel):
     owner = models.ForeignKey(

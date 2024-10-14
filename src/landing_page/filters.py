@@ -1,6 +1,8 @@
 import django_filters
+from django.db.models import JSONField
+from django_filters import CharFilter
 
-from .models import FeaturedApplication, Slider
+from .models import FeaturedApplication, MainApplication, Slider
 
 
 class SliderFilter(django_filters.FilterSet):
@@ -23,3 +25,17 @@ class FeaturedApplicationFilter(django_filters.FilterSet):
     class Meta:
         model = FeaturedApplication
         exclude = "data"
+
+
+class MainApplicationFilter(django_filters.FilterSet):
+    class Meta:
+        model = MainApplication
+        exclude = ["image", "json_data"]
+        filter_overrides = {
+            JSONField: {
+                "filter_class": CharFilter,  # Use CharFilter for JSONField
+                "extra": lambda f: {
+                    "lookup_expr": "icontains",  # Custom filter logic for JSON
+                },
+            },
+        }

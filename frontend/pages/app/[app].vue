@@ -1,17 +1,30 @@
 <template>
   <q-page-container>
     <q-page style="background-color: #222">
-      {{ appName }}
       <common-container>
         <div class="q-pt-md">
-          <app-card></app-card></div></common-container
+          <app-card :data="appData"></app-card></div></common-container
     ></q-page>
   </q-page-container>
 </template>
 
 <script setup>
+import { useAppStore } from "@/store/appStore";
+
 const route = useRoute();
-const appName = route.params.app;
-// TODO: Fetchdata from API via store
-// TODO: Then Pass all data from here to app-app-card
+const appId = route.params.app;
+const appStore = useAppStore();
+const loading = ref(false);
+
+onMounted(async () => {
+  loading.value = true;
+  if (appId) await getAppDetail();
+  loading.value = false;
+});
+
+const getAppDetail = async () => {
+  await appStore.getAppDetailFromAPI(appId);
+};
+
+const appData = computed(() => appStore.appDetail);
 </script>

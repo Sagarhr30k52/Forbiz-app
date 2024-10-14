@@ -76,7 +76,6 @@
 
 <script>
 import { ref } from "vue";
-import { useRegistrationStore } from "~/store/registration";
 import { useQuasar } from 'quasar'
 
 export default {

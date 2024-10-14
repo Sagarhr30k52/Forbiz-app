@@ -16,7 +16,10 @@ env = environ.Env(
     MEDIA_ROOT=(str, "media"),
     STATIC_ROOT=(str, BASE_DIR / "collectedstatic"),
     CORS_ALLOWED_ORIGINS=(str, "http://localhost:3000"),
+    SITE_URL=(str, "http://localhost:8000"),
 )
+
+SITE_URL = env("SITE_URL")
 
 SECRET_KEY = env("SECRET_KEY")
 

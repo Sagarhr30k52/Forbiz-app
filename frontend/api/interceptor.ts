@@ -28,10 +28,6 @@ export const useLandingApi = () => {
     return response;
   };
 
-  const logout = () => {
-    accountStore.clearTokens();
-  };
-
   const apiCall = async (endpoint: string, options: any) => {
     try {
       const response = await $fetch(endpoint, options);

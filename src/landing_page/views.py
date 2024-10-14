@@ -3,11 +3,16 @@ from rest_framework import viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
-from .filters import FeaturedApplicationFilter, SliderFilter
-from .models import FeaturedApplication, Slider
+from .filters import (
+    FeaturedApplicationFilter,
+    MainApplicationFilter,
+    SliderFilter,
+)
+from .models import FeaturedApplication, MainApplication, Slider
 from .serializers import (
     DetailedFeaturedApplicationSerializer,
     FeaturedApplicationSerializer,
+    MainApplicationSerializer,
     SliderSerializer,
 )
 
@@ -34,3 +39,10 @@ class FeaturedApplicationViewSet(viewsets.ModelViewSet):
         queryset = self.filter_queryset(self.get_queryset())
         serializer = self.get_serializer(queryset, many=True)
         return Response(serializer.data)
+
+
+class MainApplicationViewSet(viewsets.ModelViewSet):
+    queryset = MainApplication.objects.all()
+    serializer_class = MainApplicationSerializer
+    filter_backends = [DjangoFilterBackend]
+    filterset_class = MainApplicationFilter

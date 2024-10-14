@@ -1,29 +1,26 @@
 <template>
   <q-page-container>
     <q-page>
-      <landing-hero></landing-hero>
-      <landing-app-carousel></landing-app-carousel>
-      <landing-app-carousel></landing-app-carousel>
-      <landing-app-carousel></landing-app-carousel>
+      <landing-new-hero></landing-new-hero>
+      <!-- <landing-hero></landing-hero> -->
+      <template v-for="data in featuredApps" :key="data.id">
+        <landing-app-carousel :featured-data="data"></landing-app-carousel>
+      </template>
     </q-page>
   </q-page-container>
 </template>
 
 <script setup>
-// TODO:
-// pass everything as props to landing-app-carousel
-// Integrate the following API via store:
-// /landing/featured-applications/get_detailed_view/
-// show the content here
+import { useLandingStore } from "@/store/landing";
 
-import { useCarouselStore } from '~/store/carouselStore';
-const carouselStore = useCarouselStore();
+const landingStore = useLandingStore();
 
-onMounted(() => {
-  carouselStore.getCategoriesFromAPI();
+onMounted(async () => {
+  if (landingStore.featuredApps?.length == 0)
+    await landingStore.getFeaturedAppsFromAPI();
 });
 
-const carouselData = carouselStore.categories;
+const featuredApps = computed(() => landingStore.featuredApps);
 </script>
 
 <style lang="scss" scoped></style>

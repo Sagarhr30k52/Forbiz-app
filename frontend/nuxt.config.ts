@@ -13,16 +13,18 @@ export default defineNuxtConfig({
       ErrorMessage: "VeeErrorMessage",
     },
   },
+  runtimeConfig: {
+    public: {
+      NUXT_API_URL: process.env.NUXT_PUBLIC_API_URL,
+    },
+  },
   quasar: {
     sassVariables: true,
     config: {
       brand: {
-        primary: '#0062e3',
+        primary: "#0062e3",
       },
     },
   },
-  css: [
-    "@/assets/style/custom-styles.css",
-  ],
-  
+  css: ["@/assets/style/custom-styles.css"],
 });

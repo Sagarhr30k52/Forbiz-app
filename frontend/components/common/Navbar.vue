@@ -105,12 +105,12 @@
           <div style="font-weight: 600; padding: 4px">Get started</div>
         </q-btn> -->
         <button class="btn btn-gradient btn-glow btn-shape">Get started</button>
-        <q-toggle
+        <!-- <q-toggle
           v-model="darkMode"
           label="Toggle Dark Mode"
           color="primary"
           @input="darkMode = !darkMode"
-        />
+        /> -->
       </div>
     </q-toolbar>
   </div>

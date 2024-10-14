@@ -1,5 +1,8 @@
+from django.db.models import Prefetch
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import viewsets
+from rest_framework.decorators import action
+from rest_framework.response import Response
 
 from .filters import (
     ApplicationFilter,
@@ -18,6 +21,7 @@ from .models import (
     Type,
 )
 from .serializers import (
+    ApplicationDetailSerializer,
     ApplicationImagesSerializer,
     ApplicationSerializer,
     CategorySerializer,
@@ -44,6 +48,22 @@ class TypeViewSet(viewsets.ModelViewSet):
 class ApplicationViewSet(viewsets.ModelViewSet):
     queryset = Application.objects.all()
     serializer_class = ApplicationSerializer
+    filter_backends = [DjangoFilterBackend]
+    filterset_class = ApplicationFilter
+
+
+class ApplicationDetailViewSet(viewsets.ModelViewSet):
+    queryset = (
+        Application.objects.all()
+        .select_related("application_type", "category", "owner")
+        .prefetch_related(
+            Prefetch(
+                "applicationimages_set",
+                queryset=ApplicationImages.objects.order_by("order"),
+            )
+        )
+    )
+    serializer_class = ApplicationDetailSerializer
     filter_backends = [DjangoFilterBackend]
     filterset_class = ApplicationFilter
 

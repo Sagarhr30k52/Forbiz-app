@@ -8,3 +8,5 @@
     <common-footer></common-footer>
   </q-layout>
 </template>
+
+<script setup></script>

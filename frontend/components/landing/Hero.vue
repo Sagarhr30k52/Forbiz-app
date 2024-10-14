@@ -68,60 +68,52 @@
           </p>
           <input type="search" placeholder="Search Market here" />
         </div>
-        <div class="container search-container">
-    </div>
+        <div class="container search-container"></div>
       </q-carousel-slide>
     </q-carousel>
-    
   </div>
 </template>
 
-<script>
-// TODO:
-// Integrate the following API via store:
-// /landing/slider/
-// show the content here
-export default {
-  name: "NavBar",
-  data() {
-    return {
-      slide: 1,
-      texts: [
-        {
-          title1: "Look first",
-          title2: "Then leap",
-          description:
-            "Explore the world of trading with our comprehensive tools and insights.",
-        },
-        {
-          title1: "Look before",
-          title2: "Leap boldly",
-          description:
-            "Join a community of traders who are changing the way we approach financial markets.",
-        },
-        {
-          title1: "Then text",
-          title2: "Then boldly",
-          description:
-            "Stay informed with real-time market updates and expert analysis.",
-        },
-      ],
-      currentTextIndex: 0,
-    };
+<script setup>
+import { useLandingStore } from "@/store/landing";
+
+const landingStore = useLandingStore();
+
+const slide = ref(1);
+const texts = ref([
+  {
+    title1: "Look first",
+    title2: "Then leap",
+    description:
+      "Explore the world of trading with our comprehensive tools and insights.",
   },
-  computed: {
-    currentText() {
-      return this.texts[this.currentTextIndex];
-    },
+  {
+    title1: "Look before",
+    title2: "Leap boldly",
+    description:
+      "Join a community of traders who are changing the way we approach financial markets.",
   },
-  mounted() {
-    setInterval(this.rotateText, 5000);
+  {
+    title1: "Then text",
+    title2: "Then boldly",
+    description:
+      "Stay informed with real-time market updates and expert analysis.",
   },
-  methods: {
-    rotateText() {
-      this.currentTextIndex = (this.currentTextIndex + 1) % this.texts.length;
-    },
-  },
+]);
+
+const currentTextIndex = ref(0);
+
+const currentText = () => {
+  return texts.value[currentTextIndex.value];
+};
+
+onMounted(async () => {
+  await landingStore.getSliderAPIFromAPI();
+  setInterval(rotateText, 5000);
+});
+
+const rotateText = () => {
+  currentTextIndex.value = (currentTextIndex.value + 1) % texts.value.length;
 };
 </script>
 

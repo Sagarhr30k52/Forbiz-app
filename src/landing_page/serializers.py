@@ -3,12 +3,18 @@ from rest_framework import serializers
 from application.models import Application
 from application.serializers import ApplicationSerializer
 
-from .models import FeaturedApplication, Slider
+from .models import FeaturedApplication, MainApplication, Slider
 
 
 class SliderSerializer(serializers.ModelSerializer):
     class Meta:
         model = Slider
+        fields = "__all__"
+
+
+class MainApplicationSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MainApplication
         fields = "__all__"
 
 
@@ -25,19 +31,6 @@ class DetailedFeaturedApplicationSerializer(FeaturedApplicationSerializer):
         fields = FeaturedApplicationSerializer.Meta.fields
 
     def get_application_details(self, obj):
-        # {
-        #     title: "",
-        #     sub_title: "",
-        #     footer: "",
-        #     link: "",
-        #     applications: [
-        #         {
-        #             id: 1,
-        #             order: 1,
-        #             is_active: true,
-        #         }
-        #     ]
-        # }
         data = obj.data
         applications = data.get("applications", [])
 

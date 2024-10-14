@@ -1,18 +1,14 @@
 <template>
-  <q-page-container>
+  <q-page-container style="background-color: #222">
     <q-page>
       <common-container>
         <div class="q-mt-md">
-          <div>
+          <div v-if="loading">Loading...</div>
+          <div v-else>
             <common-filter-dialog />
-            <div class="card-container">
-              <q-label class="row q-mb-md">
-                <span
-                  style="font-size: 2.25rem; font-weight: 900"
-                  class="text-black"
-                >
-                  20 apps for
-                </span>
+            <div class="q-mb-md q-pt-lg text-white">
+              <h4 class="text-h4 text-weight-bolder q-mt-none q-mb-sm">
+                {{ appData.length }} apps for
                 <span
                   style="
                     margin-left: 10px;
@@ -21,12 +17,22 @@
                     color: #ffb86b;
                   "
                 >
-                  {{ categoryName }}
+                  {{ category?.name }}
                 </span>
-              </q-label>
+              </h4>
+              <h6 class="text-h6 q-my-sm">
+                {{ category?.description }}
+              </h6>
             </div>
-            <div class="card-container">
-              <app-list-card v-for="app in appData" :key="app.id" :app="app" />
+
+            <div class="flex q-gutter-md">
+              <app-list-card
+                v-for="app in appData"
+                :key="app.id"
+                :app="app"
+                @click="appClicked(app.id)"
+                class="list-card"
+              />
             </div>
           </div>
         </div> </common-container
@@ -35,117 +41,47 @@
 </template>
 
 <script setup>
+import { useAppStore } from "@/store/appStore";
+
+const appStore = useAppStore();
 const route = useRoute();
-const categoryName = route.params.category;
-// TODO: Get category details & Show the list of products in that category here
-onMounted(() => {
-  console.log({ categoryName });
+
+const categoryId = route.params.category;
+const filters = ref({});
+const loading = ref(false);
+
+onMounted(async () => {
+  loading.value = true;
+  if (categoryId) {
+    filters.value.category = categoryId;
+  }
+  await getApps();
+  loading.value = false;
 });
-const appData = [
-  {
-    id: 1,
-    name: "Habits Garden",
-    description: "Learn a new language",
-    rating: "4.5 *",
-    imageUrl:
-      "https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fduolingo%2Fscreenshot1.jpeg&w=1920&q=30",
-    logoUrl:
-      "https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Frocksmith%2Flogo.jpeg&w=1920&q=30",
-  },
-  {
-    id: 1,
-    name: "Habits Garden",
-    description: "Learn a new language",
-    rating: "4.5 *",
-    imageUrl:
-      "https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fwedo-2-0%2Fscreenshot1.jpeg&w=1920&q=30",
-    logoUrl:
-      "https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fwedo-2-0%2Flogo.jpeg&w=1920&q=30",
-  },
-  {
-    id: 1,
-    name: "Habits Garden",
-    description: "Learn a new language",
-    rating: "4.5 *",
-    imageUrl:
-      "https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fquizizz%2Fscreenshot1.jpeg&w=1920&q=30",
-    logoUrl:
-      "https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fduolingo%2Flogo.jpeg&w=1920&q=30",
-  },
-  {
-    id: 1,
-    name: "Habits Garden",
-    description: "Learn a new language",
-    rating: "4.5 *",
-    imageUrl:
-      "https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fkhan-academy%2Fscreenshot1.jpeg&w=1920&q=30",
-    logoUrl:
-      "https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fquizizz%2Flogo.jpeg&w=1920&q=30",
-  },
-  {
-    id: 1,
-    name: "Habits Garden",
-    description: "Learn a new language",
-    rating: "4.5 *",
-    imageUrl:
-      "https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Ffrog-fractions%2Fscreenshot1.jpeg&w=1920&q=30",
-    logoUrl:
-      "https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fkahoot%2Flogo.jpeg&w=1920&q=30",
-  },
-  {
-    id: 1,
-    name: "Habits Garden",
-    description: "Learn a new language",
-    rating: "4.5 *",
-    imageUrl:
-      "https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fcodeacademy-go%2Fscreenshot1.jpeg&w=1920&q=30",
-    logoUrl:
-      "https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fhabits-garden%2Flogo.jpeg&w=1920&q=50",
-  },
-  {
-    id: 1,
-    name: "Habits Garden",
-    description: "Learn a new language",
-    rating: "4.5 *",
-    imageUrl:
-      "https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fduolingo%2Fscreenshot1.jpeg&w=1920&q=30",
-    logoUrl:
-      "https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fhabits-garden%2Flogo.jpeg&w=1920&q=50",
-  },
-  {
-    id: 1,
-    name: "Habits Garden",
-    description: "Learn a new language",
-    rating: "4.5 *",
-    imageUrl:
-      "https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Frocksmith%2Fscreenshot1.jpeg&w=1920&q=30",
-    logoUrl:
-      "https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fkhan-academy%2Flogo.jpeg&w=1920&q=30",
-  },
-  {
-    id: 1,
-    name: "Habits Garden",
-    description: "Learn a new language",
-    rating: "4.5 *",
-    imageUrl:
-      "https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fkerbal-space-program%2Fscreenshot1.jpeg&w=1920&q=30",
-    logoUrl:
-      "https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Ffrog-fractions%2Flogo.jpeg&w=1920&q=30",
-  },
-];
+
+const convertFiltersToString = () => {
+  return Object.keys(filters.value)
+    .map((key) => `${key}=${filters.value[key]}`)
+    .join("&");
+};
+
+const getApps = async () => {
+  const filterString = convertFiltersToString();
+  await appStore.getAppsFromAPI(filterString);
+};
+
+const appData = computed(() => appStore.apps);
+
+const category = computed(() =>
+  appStore.categories.find((x) => x.id == categoryId)
+);
+
+const appClicked = (id) => {
+  navigateTo(`/app/${id}`);
+};
 </script>
 <style scoped>
-.card-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  margin-bottom: 40px;
-}
-
-@media only screen and (max-width: 985px) {
-  .card-container {
-    justify-content: center;
-    align-items: center;
-  }
+.list-card :hover {
+  cursor: pointer;
 }
 </style>

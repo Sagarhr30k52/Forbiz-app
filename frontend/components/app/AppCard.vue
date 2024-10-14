@@ -1,6 +1,6 @@
 <template>
   <div class="row">
-    <div class="col col-md-8 col-sm-12 ">
+    <div class="col col-md-8 col-sm-12">
       <q-card
         class="my-card text-white shadow-24 rounded-borders"
         style="background: #21222c; width: 44rem"
@@ -9,7 +9,7 @@
           <div style="display: flex; justify-content: space-between">
             <div style="display: flex; row-gap: 3px">
               <img
-                src="https://gamifylist.com/_next/image?url=%2Fimages%2Fapps%2Fhabits-garden%2Flogo.jpeg&w=1920&q=50"
+                :src="props.data.logo"
                 spinner-color="white"
                 class="rounded-borders"
                 style="height: 80px; max-width: 80px"
@@ -17,12 +17,14 @@
               <div
                 style="display: flex; flex-direction: column; margin-left: 10px"
               >
-                <a style="font-size: 17px; font-weight: 800">Habits Garden</a>
-                <a style="margin: 8px 0px">Build daily habits</a>
+                <a style="font-size: 17px; font-weight: 800">{{
+                  props.data.name
+                }}</a>
+                <a style="margin: 8px 0px">{{ props.data.sub_name }}</a>
                 <q-badge
                   color="orange"
                   text-color="black"
-                  label="Self-Improvement"
+                  :label="props.data.category?.name"
                 />
               </div>
             </div>
@@ -50,20 +52,22 @@
             </div>
             <q-separator color="orange" vertical />
             <div>
-              <span style="font-size: 17px; font-weight: 800">3k+</span>
+              <span style="font-size: 17px; font-weight: 800">{{
+                props.data.users_count
+              }}</span>
             </div>
             <q-separator color="orange" vertical />
             <div>
-              <span style="font-size: 17px; font-weight: 800">MMO</span>
+              <span style="font-size: 17px; font-weight: 800">
+                {{ props.data.application_type?.name }}
+              </span>
             </div>
           </div>
         </q-card-section>
-        <!-- <q-separator color="orange" vertical/> -->
-        <q-card-actions> </q-card-actions>
       </q-card>
       <q-card
         class="my-card text-white shadow-24 rounded-borders"
-       style="background: #21222c; width: 44rem;margin-top: 20px;"
+        style="background: #21222c; width: 44rem; margin-top: 20px"
       >
         <q-card-section class="q-pa-md">
           <div class="row">
@@ -100,11 +104,7 @@
             </div>
             <div>
               <p style="color: #817e80">
-                Complete daily quests to get gems and use them to grow a
-                wonderful garden. As your consistency grows, you unlock unique
-                flowers. Play with your friends on compete against users for the
-                leaderboards. Working out, writing, meditation, learning a
-                language... Habits Garden makes your new habit fun and easy!
+                {{ props.data.about }}
               </p>
             </div>
             <div>
@@ -117,11 +117,11 @@
                   margin-bottom: 5px;
                 "
               >
-                <a style="font-size: 16px; font-weight: 800">Game type</a>
+                <a style="font-size: 16px; font-weight: 800">App type</a>
               </div>
               <div>
                 <p style="color: #817e80">
-                  Habits Garden gamification type is
+                  {{ props.data.name }} gamification type is
                   <a
                     style="
                       font-size: 16px;
@@ -130,7 +130,7 @@
                       border-bottom: 1px dotted yellow;
                       text-decoration: none;
                     "
-                    >MMO</a
+                    >{{ props.data.application_type?.name }}</a
                   >
                   level
                   <a
@@ -141,25 +141,9 @@
                       border-bottom: 1px dotted yellow;
                       text-decoration: none;
                     "
-                    >3</a
+                    >{{ props.data.application_level }}</a
                   >.
                 </p>
-                <!-- <div class="q-pa-md">
-                  <q-badge color="secondary">
-                    Model: {{ value }} (-20 to 20, step 4)
-                  </q-badge>
-
-                  <q-slider
-                    v-model="value"
-                    :min="-20"
-                    :max="20"
-                    :step="4"
-                    label
-                    :label-value="value + 'px'"
-                    label-always
-                    color="purple"
-                  />
-                </div> -->
               </div>
             </div>
           </div>
@@ -492,6 +476,9 @@
 </template>
 
 <script setup>
+const props = defineProps({
+  data: Object,
+});
 </script>
 
 <style scoped>
