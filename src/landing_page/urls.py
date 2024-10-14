@@ -1,11 +1,7 @@
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
-from .views import (
-    FeaturedApplicationViewSet,
-    MainApplicationViewSet,
-    SliderViewSet,
-)
+from .views import FeaturedApplicationViewSet, MainApplicationViewSet, SliderViewSet
 
 router = DefaultRouter()
 router.register("slider", SliderViewSet)

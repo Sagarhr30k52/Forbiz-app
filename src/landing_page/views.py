@@ -3,11 +3,7 @@ from rest_framework import viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
-from .filters import (
-    FeaturedApplicationFilter,
-    MainApplicationFilter,
-    SliderFilter,
-)
+from .filters import FeaturedApplicationFilter, MainApplicationFilter, SliderFilter
 from .models import FeaturedApplication, MainApplication, Slider
 from .serializers import (
     DetailedFeaturedApplicationSerializer,
