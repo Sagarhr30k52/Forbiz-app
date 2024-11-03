@@ -18,6 +18,16 @@ class CategorySerializer(serializers.ModelSerializer):
         fields = "__all__"
 
 
+class CategoryMainApplicationSerializer(serializers.ModelSerializer):
+    from landing_page.serializers import MainApplicationSerializer
+
+    mainapplication_set = MainApplicationSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = Category
+        fields = ("id", "name", "logo", "mainapplication_set")
+
+
 class TypeSerializer(serializers.ModelSerializer):
     class Meta:
         model = Type

@@ -1,5 +1,6 @@
 export const useAppStore = defineStore("appStore", () => {
   const categories = ref([]);
+  const category_main_application = ref([]);
   const apps = ref([]);
   const appDetail = ref([]);
   const store = ref([]);
@@ -10,6 +11,14 @@ export const useAppStore = defineStore("appStore", () => {
     console.log({ results });
     if (results) {
       categories.value = results;
+    }
+  };
+
+  const getCategoryMainApplicationFromAPI = async () => {
+    const results = await getCategoryMainApplicationAPI();
+    console.log({ results });
+    if (results) {
+      category_main_application.value = results;
     }
   };
 
@@ -52,5 +61,7 @@ export const useAppStore = defineStore("appStore", () => {
     getStoreFromAPI,
     similarApp,
     getSimilarAppFromAPI,
+    getCategoryMainApplicationFromAPI,
+    category_main_application,
   };
 });

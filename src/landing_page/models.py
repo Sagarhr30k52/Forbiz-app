@@ -45,7 +45,7 @@ class MainApplication(CreateUpdateModel):
     channel = models.CharField(max_length=50, blank=True, null=True)
     distribution = models.CharField(max_length=50, blank=True, null=True)
     type = models.CharField(max_length=50, blank=True, null=True)
-    title = models.CharField(max_length=50, blank=True, null=True)
+    title = models.TextField(null=True, blank=True)
     posting_time = models.DateTimeField(blank=True, null=True)
     category = models.ForeignKey(
         Category, on_delete=models.SET_NULL, null=True, blank=True

@@ -5,6 +5,13 @@ export const getCategoriesAPI = async () => {
   return results;
 };
 
+export const getCategoryMainApplicationAPI = async () => {
+  const results = await $fetch(
+    `${useSpecificURL(appName)}category/main_application_details/`
+  );
+  return results;
+};
+
 export const getAppsAPI = async (filters: string) => {
   return await $fetch(
     `${useSpecificURL(appName)}application-details/?${filters}`

@@ -4,6 +4,8 @@ from rest_framework import viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
+from landing_page.models import MainApplication
+
 from .filters import (
     ApplicationFilter,
     ApplicationImagesFilter,
@@ -24,6 +26,7 @@ from .serializers import (
     ApplicationDetailSerializer,
     ApplicationImagesSerializer,
     ApplicationSerializer,
+    CategoryMainApplicationSerializer,
     CategorySerializer,
     SimilarApplicationSerializer,
     StoreSerializer,
@@ -36,6 +39,22 @@ class CategoryViewSet(viewsets.ModelViewSet):
     serializer_class = CategorySerializer
     filter_backends = [DjangoFilterBackend]
     filterset_class = CategoryFilter
+
+    @action(
+        detail=False,
+        methods=["GET"],
+        serializer_class=CategoryMainApplicationSerializer,
+    )
+    def main_application_details(self, request, *args, **kwargs):
+        queryset = (
+            self.filter_queryset(self.get_queryset())
+            .filter(
+                mainapplication__status=MainApplication.ApplicationStatus.APPROVED
+            )
+            .distinct()
+        )
+        serializer = self.get_serializer(queryset, many=True)
+        return Response(serializer.data)
 
 
 class TypeViewSet(viewsets.ModelViewSet):
