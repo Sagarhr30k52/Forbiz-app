@@ -23,17 +23,27 @@
             >
               <div class="q-pa-md row items-start q-gutter-md">
                 <q-card
-                  v-for="app in category.mainapplication_set"
+                  v-for="app in category.mainapplications"
                   :key="app.id"
                   flat
-                  class="q-pa-none"
+                  class="q-pa-none full-height"
                   bordered
-                  style="border-radius: 15px; cursor: pointer"
-                  @click="openNewTab(app.link)"
+                  style="
+                    border-radius: 15px;
+                    cursor: pointer;
+                    max-width: 640px;
+                    height: 100%;
+                  "
+                  @click="openNewTab(app)"
                 >
                   <img
-                    :src="app.image"
-                    style="max-height: 300px; object-fit: cover"
+                    :src="
+                      app.image ||
+                      app.json_data.image ||
+                      app.json_data.imageSecureUrl
+                    "
+                    class="q-mx-auto"
+                    style="height: 300px; object-fit: cover; width: auto"
                   />
                   <q-card-section>
                     <div class="text-subtitle2 font-bold">
@@ -58,6 +68,41 @@
         </q-card>
       </q-layout-grid>
     </div>
+
+    <q-dialog v-model="showUrlDetails">
+      <q-card style="width: 1000px; max-width: 80vw" class="border-radius">
+        <q-card-section class="row items-center q-pb-none">
+          <div class="text-h6">Details</div>
+          <q-space />
+          <q-btn icon="close" flat round dense v-close-popup />
+        </q-card-section>
+
+        <q-card-section>
+          <template v-if="selectedApp.link.includes('instagram')">
+            Sorry, can't preview here
+          </template>
+          <iframe
+            v-else-if="selectedApp.link.includes('youtube')"
+            width="100%"
+            height="515"
+            :src="selectedApp.json_data.video"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+
+          <iframe
+            v-else
+            :src="selectedApp.link"
+            width="100%"
+            height="500px"
+            style="border: none"
+          ></iframe>
+        </q-card-section>
+      </q-card>
+    </q-dialog>
   </div>
 </template>
 
@@ -72,6 +117,7 @@ const appStore = useAppStore();
 const tab = ref("");
 const landingStore = useLandingStore();
 const showUrlDetails = ref(false);
+const selectedApp = ref("");
 const loading = ref(false);
 const metadata = ref({
   categories: [null],
@@ -92,7 +138,8 @@ watchEffect(() => {
 });
 
 function openNewTab(url) {
-  window.open(url, "_blank");
+  showUrlDetails.value = true;
+  selectedApp.value = url;
 }
 </script>
 

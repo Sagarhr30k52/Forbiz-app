@@ -45,7 +45,7 @@
             <!-- <div class="inline-block"> -->
             <q-select
               filled
-              v-model="metadata.categories"
+              v-model="metadata.category"
               :options="categoriesOptions"
               option-label="name"
               option-value="id"
@@ -59,6 +59,7 @@
               text-color="black"
               label="Submit"
               class="search-btn"
+              :disable="!metadata.category"
               @click="saveApp"
           /></q-card-actions>
         </q-card-section>
@@ -76,13 +77,26 @@ const landingStore = useLandingStore();
 const showUrlDetails = ref(false);
 const loading = ref(false);
 const metadata = ref({});
+const $q = useQuasar();
 
 const categoriesOptions = computed(() => appStore.categories);
 
 const saveApp = async () => {
   if (metadata.value.link == "") return;
+  metadata.value.category = metadata.value.category.id;
   const response = await landingStore.saveMainApplication(metadata.value);
   console.log({ response });
+  if (response.id) {
+    showUrlDetails.value = false;
+    metadata.value = {};
+
+    $q.notify({
+      message: "Successfully submitted the data",
+      color: "positive",
+      position: "top-right",
+      icon: "check",
+    });
+  }
   if (response.id) {
   } else {
   }
@@ -110,10 +124,10 @@ const submitAppUrl = async () => {
       type: data.hybridGraph.type || "-",
       title: data.hybridGraph.title || "-",
       posting_time: data.hybridGraph?.articlePublishedTime || null,
-      categories: [] || "-",
       owner: "shared" || "-",
       description: data.hybridGraph.description || "-",
       json_data: data.hybridGraph || "-",
+      image: data.hybridGraph.imageSecureUrl,
     };
   } catch (error) {
     console.error("Error fetching metadata:", error);

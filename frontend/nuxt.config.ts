@@ -19,6 +19,16 @@ export default defineNuxtConfig({
     },
   },
   quasar: {
+    cssAddon: true,
+    plugins: ["AppFullscreen", "Dialog", "Loading", "LoadingBar", "Notify"],
+    extras: {
+      fontIcons: [
+        "material-symbols-outlined",
+        "material-symbols-rounded",
+        "material-symbols-sharp",
+      ],
+      animations: "all",
+    },
     sassVariables: true,
     config: {
       brand: {

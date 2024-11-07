@@ -46,13 +46,24 @@ class CategoryViewSet(viewsets.ModelViewSet):
         serializer_class=CategoryMainApplicationSerializer,
     )
     def main_application_details(self, request, *args, **kwargs):
-        queryset = (
-            self.filter_queryset(self.get_queryset())
+        from django.db.models import Prefetch
+
+        queryset = self.filter_queryset(
+            self.get_queryset()
+            .prefetch_related(
+                Prefetch(
+                    "mainapplication_set",
+                    queryset=MainApplication.objects.filter(
+                        status=MainApplication.ApplicationStatus.APPROVED
+                    ),
+                    to_attr="mainapplications",
+                )
+            )
             .filter(
                 mainapplication__status=MainApplication.ApplicationStatus.APPROVED
             )
-            .distinct()
-        )
+        ).distinct()
+
         serializer = self.get_serializer(queryset, many=True)
         return Response(serializer.data)
 

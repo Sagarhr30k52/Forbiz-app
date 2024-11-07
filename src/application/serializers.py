@@ -21,11 +21,11 @@ class CategorySerializer(serializers.ModelSerializer):
 class CategoryMainApplicationSerializer(serializers.ModelSerializer):
     from landing_page.serializers import MainApplicationSerializer
 
-    mainapplication_set = MainApplicationSerializer(many=True, read_only=True)
+    mainapplications = MainApplicationSerializer(many=True, read_only=True)
 
     class Meta:
         model = Category
-        fields = ("id", "name", "logo", "mainapplication_set")
+        fields = ("id", "name", "logo", "mainapplications")
 
 
 class TypeSerializer(serializers.ModelSerializer):
