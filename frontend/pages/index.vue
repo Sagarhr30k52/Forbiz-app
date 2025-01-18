@@ -2,8 +2,8 @@
   <q-page-container>
     <q-page>
       <landing-new-hero></landing-new-hero>
-      <!-- <landing-hero></landing-hero> -->
       <landing-category-app></landing-category-app>
+      <landing-app-submit></landing-app-submit>
       <!-- <template v-for="data in featuredApps" :key="data.id">
         <landing-app-carousel :featured-data="data"></landing-app-carousel>
       </template> -->

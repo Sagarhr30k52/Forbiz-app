@@ -37,4 +37,16 @@ export default defineNuxtConfig({
     },
   },
   css: ["@/assets/style/custom-styles.css"],
+
+  app: {
+    head: {
+      script: [
+        {
+          src: "https://platform.twitter.com/widgets.js",
+          async: true,
+          charset: "utf-8",
+        },
+      ],
+    },
+  },
 });

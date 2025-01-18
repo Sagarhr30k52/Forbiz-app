@@ -1,13 +1,14 @@
 <template>
-  <div>
-    <div>
+  <div class="row q-mt-xl">
+    <div class="col-0 col-md-1"></div>
+    <div class="col-12 col-md-10">
       <!-- Main Title -->
-      <p class="text-h5 font-bolder q-mt-md q-ml-md q-mb-none">Categories</p>
+      <div class="text-h5" style="font-weight: 600">Categories</div>
 
       <q-layout-grid cols="3" class="q-gutter-md" style="width: 100%">
         <q-card flat class="q-pa-none q-mt-none">
           <!-- Tabs -->
-          <q-tabs v-model="tab" dense class="text-grey" align="left">
+          <q-tabs v-model="tab" dense active-bg-color="grey-13" align="left">
             <q-tab
               v-for="category in categoriesOptions"
               :key="category.id"
@@ -36,24 +37,36 @@
                   "
                   @click="openNewTab(app)"
                 >
-                  <img
-                    :src="
-                      app.image ||
-                      app.json_data.image ||
-                      app.json_data.imageSecureUrl
+                  <template
+                    v-if="
+                      ['t.co', 'twitter.com', 'x.com'].some((keyword) =>
+                        app.link.includes(keyword)
+                      )
                     "
-                    class="q-mx-auto"
-                    style="height: 300px; object-fit: cover; width: auto"
-                  />
-                  <q-card-section>
-                    <div class="text-subtitle2 font-bold">
-                      {{ app.title }}
-                    </div>
-                    <div class="text-caption text-grey">
-                      {{ app.type }}
-                    </div>
-                  </q-card-section>
-                  <!-- <q-card-actions>
+                  >
+                    <common-twitter-embed
+                      :tweet-url="app.link"
+                    ></common-twitter-embed>
+                  </template>
+                  <template v-else>
+                    <img
+                      :src="
+                        app.image ||
+                        app.json_data.image ||
+                        app.json_data.imageSecureUrl
+                      "
+                      class="q-mx-auto bnw-image"
+                      style="height: 300px; object-fit: cover; width: auto"
+                    />
+                    <q-card-section>
+                      <div class="text-subtitle2 font-bold">
+                        {{ app.title }}
+                      </div>
+                      <div class="text-caption text-grey">
+                        {{ app.type }}
+                      </div>
+                    </q-card-section>
+                    <!-- <q-card-actions>
                     <q-btn
                       flat
                       color="primary"
@@ -61,6 +74,7 @@
                       @click="openNewTab(app.link)"
                     />
                   </q-card-actions> -->
+                  </template>
                 </q-card>
               </div>
             </q-tab-panel>
@@ -78,7 +92,7 @@
         </q-card-section>
 
         <q-card-section>
-          <template v-if="selectedApp.link.includes('instagram')">
+          <template v-if="selectedApp.link in ['instagram', 'fb', 'meta']">
             Sorry, can't preview here
           </template>
           <iframe
@@ -108,20 +122,11 @@
 
 <script setup>
 import { useAppStore } from "@/store/appStore";
-import { useLandingStore } from "@/store/landing";
-import displayImage from "/assets/images/business.png";
-import TechImage from "/assets/images/business.png";
-import EconomyImage from "/assets/images/business.png";
 
 const appStore = useAppStore();
 const tab = ref("");
-const landingStore = useLandingStore();
 const showUrlDetails = ref(false);
 const selectedApp = ref("");
-const loading = ref(false);
-const metadata = ref({
-  categories: [null],
-});
 
 onMounted(async () => {
   await appStore.getCategoryMainApplicationFromAPI();
@@ -138,9 +143,24 @@ watchEffect(() => {
 });
 
 function openNewTab(url) {
-  showUrlDetails.value = true;
-  selectedApp.value = url;
+  if (
+    ["instagram", "fb", "meta"].some((keyword) => url.link.includes(keyword))
+  ) {
+    window.open(url.link, "_blank");
+  } else {
+    showUrlDetails.value = true;
+    selectedApp.value = url;
+  }
 }
 </script>
 
-<style scoped></style>
+<style scoped>
+.bnw-image {
+  filter: grayscale(100%);
+  transition: filter 0.3s ease;
+}
+
+.bnw-image:hover {
+  filter: grayscale(0%);
+}
+</style>

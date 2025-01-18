@@ -6,19 +6,13 @@
         no-native-menu
       >
         <div class="container-new">
-          <input
-            v-model="metadata.link"
-            type="search"
-            placeholder="Your APP URL"
-          />
-          &nbsp;
-          <q-btn
-            color="white"
-            text-color="black"
-            label="Submit Your App"
-            class="search-btn"
-            @click="submitAppUrl"
-          />
+          <p style="font-size: 60px; font-weight: 900">
+            Start now;<br />Grow limitless
+          </p>
+          <p style="font-size: 17px; font-weight: 600">
+            News, Content, Data & Tools for Biz Fanatic #BizFanatic
+          </p>
+          <input type="search" placeholder="Search For Biz" />
         </div>
       </q-img>
     </div>
@@ -51,7 +45,6 @@
               option-value="id"
               label="Filled"
             />
-            <!-- <div class="inline-block"> add</div></div> -->
           </p>
           <q-card-actions class="justify-end">
             <q-btn
@@ -139,10 +132,8 @@ const submitAppUrl = async () => {
 </script>
 <style scoped>
 .container-new {
-  padding: 1px 130px;
-  left: 20px;
-  top: 70%;
-  color: white;
+  left: 10%;
+  top: 30%;
   background: transparent;
 }
 
@@ -152,8 +143,8 @@ input[type="search"] {
   border: none;
   outline: none;
   font-size: 1rem;
-  width: auto;
 }
+
 .search-btn {
   font-size: 1rem;
   border-radius: 2rem;

@@ -71,10 +71,10 @@
           </q-drawer>
         </div>
         <div>
-          <q-btn round color="white" @click="navigateTo('/')">
-            <q-avatar size="45px">
+          <q-btn flat @click="navigateTo('/')">
+            <q-avatar size="100px" square>
               <img
-                src="@/assets/navIcon.jpeg"
+                src="@/assets/images/logo.jpeg"
                 style="object-fit: cover; background-blend-mode: screen"
               />
             </q-avatar>
@@ -98,12 +98,12 @@
             </q-item>
           </q-list>
         </q-btn-dropdown>
-        <q-btn v-for="nav in navLinks" :key="nav.link">{{ nav.label }}</q-btn>
+        <!-- <q-btn v-for="nav in navLinks" :key="nav.link">{{ nav.label }}</q-btn> -->
       </div>
       <div class="search-container">
-        <!-- <q-btn color="teal" class="get-started-button">
-          <div style="font-weight: 600; padding: 4px">Get started</div>
-        </q-btn> -->
+        <q-btn rounded outline>
+          <q-icon name="person" />
+        </q-btn>
         <button class="btn btn-gradient btn-glow btn-shape">Get started</button>
         <!-- <q-toggle
           v-model="darkMode"
@@ -143,11 +143,11 @@ const navLinks = [
     label: "Services",
     icon: "",
   },
-  {
-    link: "#partner",
-    label: "Be Partner",
-    icon: "",
-  },
+  // {
+  //   link: "#partner",
+  //   label: "Be Partner",
+  //   icon: "",
+  // },
 ];
 
 let sidebarOpen = ref(false);
