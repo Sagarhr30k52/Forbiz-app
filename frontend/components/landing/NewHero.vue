@@ -6,10 +6,10 @@
         no-native-menu
       >
         <div class="container-new">
-          <p style="font-size: 60px; font-weight: 900">
+          <p class="large-medium-text">
             Start now;<br />Grow limitless
           </p>
-          <p style="font-size: 17px; font-weight: 600">
+          <p style="font-size: 18px; font-weight: 400">
             News, Content, Data & Tools for Biz Fanatic #BizFanatic
           </p>
           <input type="search" placeholder="Search For Biz" />
@@ -64,6 +64,7 @@
 <script setup>
 import { useAppStore } from "@/store/appStore";
 import { useLandingStore } from "@/store/landing";
+import '@/assets/style/custom-styles.css'
 
 const appStore = useAppStore();
 const landingStore = useLandingStore();
@@ -150,4 +151,11 @@ input[type="search"] {
   border-radius: 2rem;
   padding: 0.9rem 1.5rem;
 }
+
+.large-medium-text {
+  font-weight: bold; 
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 80px;
+}
+
 </style>

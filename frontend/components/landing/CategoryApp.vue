@@ -3,90 +3,87 @@
     <div class="col-0 col-md-1"></div>
     <div class="col-12 col-md-10">
       <!-- Main Title -->
-      <div class="text-h5" style="font-weight: 600">Categories</div>
+      <div class="text-h5 text-left category-hover" >Categories</div>
 
-      <q-layout-grid cols="3" class="q-gutter-md" style="width: 100%">
-        <q-card flat class="q-pa-none q-mt-none">
-          <!-- Tabs -->
-          <q-tabs v-model="tab" dense active-bg-color="grey-13" align="left">
-            <q-tab
-              v-for="category in categoriesOptions"
-              :key="category.id"
-              :name="category.name"
-              :label="category.name"
-            />
-          </q-tabs>
 
-          <q-tab-panels v-model="tab" animated>
-            <q-tab-panel
-              v-for="category in categoriesOptions"
-              :name="category.name"
+      <q-card flat class="q-pa-none q-mt-none">
+        <!-- Tabs -->
+        <q-tabs
+            v-model="tab"
+            dense
+            active-bg-color="transparent"
+            align="left"
+            class="custom-tabs"
+          >
+          <q-tab
+            v-for="category in categoriesOptions"
+            :key="category.id"
+            :name="category.name"
+            :label="category.name"
+            class="custom-tab"
+          />
+        </q-tabs>
+
+        <!-- Panels -->
+        <q-tab-panels v-model="tab" animated class="q-pa-none">
+          <q-tab-panel
+            v-for="category in categoriesOptions"
+            :name="category.name"
+            class="category-tab-panel"
+          >
+            <div
+              class="row items-start q-gutter-md justify-start"
+              style="text-align: left; flex-wrap: wrap;"
             >
-              <div class="q-pa-md row items-start q-gutter-md">
-                <q-card
-                  v-for="app in category.mainapplications"
-                  :key="app.id"
-                  flat
-                  class="q-pa-none full-height"
-                  bordered
-                  style="
-                    border-radius: 15px;
-                    cursor: pointer;
-                    max-width: 640px;
-                    height: 100%;
-                  "
-                  @click="openNewTab(app)"
+              <q-card
+                v-for="app in category.mainapplications"
+                :key="app.id"
+                flat
+                bordered
+                class="card-left-align"
+                style="
+                  border-radius: 15px;
+                  cursor: pointer;
+                  width: 300px;
+                  height: 450px;
+                  display: flex;
+                  flex-direction: column;
+                  justify-content: space-between;
+                  margin: 10px;
+                "
+                @click="openNewTab(app)"
+              >
+                <template
+                  v-if="['t.co', 'twitter.com', 'x.com'].some((keyword) => app.link.includes(keyword))"
                 >
-                  <template
-                    v-if="
-                      ['t.co', 'twitter.com', 'x.com'].some((keyword) =>
-                        app.link.includes(keyword)
-                      )
-                    "
-                  >
-                    <common-twitter-embed
-                      :tweet-url="app.link"
-                    ></common-twitter-embed>
-                  </template>
-                  <template v-else>
-                    <img
-                      :src="
-                        app.image ||
-                        app.json_data.image ||
-                        app.json_data.imageSecureUrl
-                      "
-                      class="q-mx-auto bnw-image"
-                      style="height: 300px; object-fit: cover; width: auto"
-                    />
-                    <q-card-section>
-                      <div class="text-subtitle2 font-bold">
-                        {{ app.title }}
-                      </div>
-                      <div class="text-caption text-grey">
-                        {{ app.type }}
-                      </div>
-                    </q-card-section>
-                    <!-- <q-card-actions>
-                    <q-btn
-                      flat
-                      color="primary"
-                      label="Visit"
-                      @click="openNewTab(app.link)"
-                    />
-                  </q-card-actions> -->
-                  </template>
-                </q-card>
-              </div>
-            </q-tab-panel>
-          </q-tab-panels>
-        </q-card>
-      </q-layout-grid>
+                  <common-twitter-embed :tweet-url="app.link"></common-twitter-embed>
+                </template>
+                <template v-else>
+                  <img
+                    :src="app.image || app.json_data.image || app.json_data.imageSecureUrl"
+                    class="bnw-image"
+                    style="height: 300px; object-fit: contain; width: auto"
+                  />
+                  <q-card-section>
+                    <div class="text-subtitle2 font-bold text-left">
+                      {{ app.title }}
+                    </div>
+                    <div class="text-caption text-grey text-left">
+                      {{ app.type }}
+                    </div>
+                  </q-card-section>
+                </template>
+              </q-card>
+            </div>
+          </q-tab-panel>
+        </q-tab-panels>
+      </q-card>
     </div>
 
     <q-dialog v-model="showUrlDetails">
       <q-card style="width: 1000px; max-width: 80vw" class="border-radius">
         <q-card-section class="row items-center q-pb-none">
-          <div class="text-h6">Details</div>
+          <div class="text-h6 text-left">Details</div>
           <q-space />
           <q-btn icon="close" flat round dense v-close-popup />
         </q-card-section>
@@ -120,8 +117,12 @@
   </div>
 </template>
 
+
+
+
 <script setup>
 import { useAppStore } from "@/store/appStore";
+import '@/assets/style/custom-styles.css'
 
 const appStore = useAppStore();
 const tab = ref("");
@@ -155,6 +156,54 @@ function openNewTab(url) {
 </script>
 
 <style scoped>
+
+.category-hover {
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+
+  .category-hover:hover {
+    color: blue;
+  }
+.custom-tabs {
+  background-color: transparent;
+  box-shadow: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  text-align: left;
+}
+
+.custom-tab {
+  font-weight: 600;
+  font-size: 16px;
+  color: #000;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.custom-tab.q-tab--active {
+  background-color: #fff !important;
+  color: #000 !important;
+  box-shadow: none;
+}
+
+.q-tab-panels {
+  padding: 0;
+}
+
+.category-tab-panel {
+  padding: 16px;
+  text-align: left; 
+}
+
+.card-left-align {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; 
+  justify-content: space-between;
+}
+
 .bnw-image {
   filter: grayscale(100%);
   transition: filter 0.3s ease;
@@ -164,3 +213,4 @@ function openNewTab(url) {
   filter: grayscale(0%);
 }
 </style>
+

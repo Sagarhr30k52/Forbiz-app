@@ -81,7 +81,12 @@
           </q-btn>
         </div>
       </div>
-      <div class="gt-sm">
+      <div class="gt-sm" style="
+          font-weight: 600;
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+            Helvetica, Arial, sans-serif;
+          font-size: 16px;
+        ">
         <q-btn-dropdown stretch flat label="All Category">
           <q-list>
             <q-item
