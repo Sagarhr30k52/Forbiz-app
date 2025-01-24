@@ -8,13 +8,16 @@
             alt="Sign Up Image"
           />
         </div>
-        <p class="text-black" style="font-size: 28px; font-weight: 800;">
+        <p class="text-white" style="font-size: 2vw; font-weight: 800">
           Continue to your account
         </p>
       </q-card-section>
 
       <q-card-section class="q-pt-none">
-        <p class="text-black" style="font-size: 1rem; font-weight: 400; line-height: 1.4rem;">
+        <p
+          class="text-white"
+          style="font-size: 1.5vw; font-weight: 400; line-height: 2vw"
+        >
           Get better deals, save your details for easy booking, and see all your
           trips in one place.
         </p>
@@ -22,41 +25,51 @@
 
       <q-card-section class="q-pt-none">
         <div class="column justify-center">
-          <p class="text-black" style="font-weight: 700; font-size: 20px; line-height: 24px;">
+          <p
+            class="text-white"
+            style="font-weight: 700; font-size: 20px; line-height: 2.5vw"
+          >
             Continue with one of these:
           </p>
 
           <q-form @submit.prevent="handleLogin">
             <q-input
               outlined
-              label="Enter Mobile Number or Email"
+              label="Enter Username"
               v-model="email"
-              style="margin-top: 10px; background: white; border-color: black;"
               class="custom-input"
+              input-style="color: gray; font-size: 1.5rem; font-weight: 400;"
+              filled
+              dark
             />
+
             <q-input
               outlined
               label="Password"
               type="password"
               v-model="password"
-              style="margin-top: 10px; background: white; border-color: black;"
               class="custom-input"
+              input-style="color: gray; font-size: 1.5rem; font-weight: 400;"
+              filled
+              dark
             />
+
             <q-btn
               type="submit"
               label="Login"
-              color="primary"
-              style="margin-top: 10px; width: 100%;"
+              color="black"
+              flat
+              class="login-btn"
             />
           </q-form>
-          
+
           <div class="separator">
             <hr class="line" />
-            <span class="text text-black">or use a social account</span>
+            <span class="text text-white">or use a social account</span>
             <hr class="line" />
           </div>
 
-          <div class="row justify-evenly" style="margin-top: 20px;">
+          <div class="row justify-evenly">
             <a href="#" class="custom-button">
               <img src="../../assets/search.png" alt="Google Icon" />
               <span class="text-black">Sign in with Google</span>
@@ -68,23 +81,6 @@
           </div>
         </div>
       </q-card-section>
-
-      <q-card-section class="q-pt-none">
-        <!-- <q-checkbox
-          indeterminate-value="maybe"
-          v-model="theModel2"
-          label="Remember me"
-          color="primary"
-        /> -->
-      </q-card-section>
-
-      <!-- <q-card-section class="q-pt-none">
-        <span class="text-black">
-          By continuing you agree to our
-          <a class="privacy">Terms of Service</a> and
-          <a class="privacy">Privacy Policy</a>.
-        </span>
-      </q-card-section> -->
     </q-card>
   </div>
 </template>
@@ -111,14 +107,26 @@ const handleLogin = async () => {
 
 <style scoped>
 .my-card {
-  width: 100%;
-  max-width: 55rem;
-  background: white;
-  padding: 20px 30px;
+  width: 95%;
+  max-width: 700px;
+  background: black;
+  padding: 4% 6%;
+  border-radius: 20px;
 }
 
-.text-black {
+.login-btn {
+  background-color: #f2f3f5;
   color: black;
+  width: 100%;
+  border-radius: 50px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  padding: 1% 0;
+  margin-top: 3%;
+}
+
+.text-white {
+  color: white;
 }
 
 .privacy {
@@ -127,9 +135,18 @@ const handleLogin = async () => {
 }
 
 .custom-input .q-field__control {
-  border-color: black;
+  border-color: white;
   background: white;
-  color: black;
+  color: white;
+}
+
+.custom-input {
+  margin-top: 2%;
+  background: transparent;
+  border: none;
+  font-size: 1rem;
+  font-weight: 200;
+  color: gray;
 }
 
 .custom-button {
@@ -137,21 +154,26 @@ const handleLogin = async () => {
   align-items: center;
   justify-content: center;
   width: 100%;
-  color: black;
   font-weight: bold;
-  padding: 10px 20px;
-  text-decoration: none;
+  padding: 1% 0;
+
   cursor: pointer;
-  border: 1px solid rgb(148, 144, 144);
-  border-radius: 10px;
-  transition: background-color 0.3s ease;
-  margin-top: 10px;
+  border: 1px solid #ccc;
+  border-radius: 50px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  background-color: white;
+  color: black;
+  margin-top: 3%;
+}
+
+.custom-button:hover {
+  background-color: #f0f0f0; /* Slight hover effect */
 }
 
 .custom-button img {
-  height: 25px;
-  width: 25px;
-  margin-right: 10px;
+  height: 3vw;
+  width: 3vw;
+  margin-right: 5%;
 }
 
 .separator {
@@ -159,19 +181,19 @@ const handleLogin = async () => {
   align-items: center;
   text-align: center;
   width: 100%;
-  margin: 20px 0;
+  margin: 7% 0;
 }
 
 .line {
   flex-grow: 1;
   border: none;
   border-top: 1px solid #ccc;
-  margin: 0 10px;
+  margin: 0 2%;
 }
 
 .text {
   white-space: nowrap;
-  font-size: 14px;
-  color: #666;
+  font-size: 1vw;
+  color: white;
 }
 </style>
