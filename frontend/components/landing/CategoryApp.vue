@@ -3,18 +3,17 @@
     <div class="col-0 col-md-1"></div>
     <div class="col-12 col-md-10">
       <!-- Main Title -->
-      <div class="text-h5 text-left category-hover" >Categories</div>
-
+      <div class="text-h5 text-left category-hover">Categories</div>
 
       <q-card flat class="q-pa-none q-mt-none">
         <!-- Tabs -->
         <q-tabs
-            v-model="tab"
-            dense
-            active-bg-color="transparent"
-            align="left"
-            class="custom-tabs"
-          >
+          v-model="tab"
+          dense
+          active-bg-color="transparent"
+          align="left"
+          class="custom-tabs"
+        >
           <q-tab
             v-for="category in categoriesOptions"
             :key="category.id"
@@ -33,7 +32,7 @@
           >
             <div
               class="row items-start q-gutter-md justify-start"
-              style="text-align: left; flex-wrap: wrap;"
+              style="text-align: left; flex-wrap: wrap"
             >
               <q-card
                 v-for="app in category.mainapplications"
@@ -53,26 +52,23 @@
                 "
                 @click="openNewTab(app)"
               >
-                <template
-                  v-if="['t.co', 'twitter.com', 'x.com'].some((keyword) => app.link.includes(keyword))"
-                >
-                  <common-twitter-embed :tweet-url="app.link"></common-twitter-embed>
-                </template>
-                <template v-else>
-                  <img
-                    :src="app.image || app.json_data.image || app.json_data.imageSecureUrl"
-                    class="bnw-image"
-                    style="height: 300px; object-fit: contain; width: auto"
-                  />
-                  <q-card-section>
-                    <div class="text-subtitle2 font-bold text-left">
-                      {{ app.title }}
-                    </div>
-                    <div class="text-caption text-grey text-left">
-                      {{ app.type }}
-                    </div>
-                  </q-card-section>
-                </template>
+                <img
+                  :src="
+                    app.image ||
+                    app.json_data.image ||
+                    app.json_data.imageSecureUrl
+                  "
+                  class="bnw-image q-mx-auto"
+                  style="height: 300px; object-fit: contain; width: auto"
+                />
+                <q-card-section>
+                  <div class="text-subtitle2 font-bold text-left">
+                    {{ app.title }}
+                  </div>
+                  <div class="text-caption text-grey text-left">
+                    {{ app.type }}
+                  </div>
+                </q-card-section>
               </q-card>
             </div>
           </q-tab-panel>
@@ -117,12 +113,9 @@
   </div>
 </template>
 
-
-
-
 <script setup>
 import { useAppStore } from "@/store/appStore";
-import '@/assets/style/custom-styles.css'
+import "@/assets/style/custom-styles.css";
 
 const appStore = useAppStore();
 const tab = ref("");
@@ -156,19 +149,19 @@ function openNewTab(url) {
 </script>
 
 <style scoped>
-
 .category-hover {
-    cursor: pointer;
-    transition: color 0.3s;
-  }
+  cursor: pointer;
+  transition: color 0.3s;
+}
 
-  .category-hover:hover {
-    color: blue;
-  }
+.category-hover:hover {
+  color: blue;
+}
 .custom-tabs {
   background-color: transparent;
   box-shadow: none;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
   text-align: left;
 }
 
@@ -193,14 +186,14 @@ function openNewTab(url) {
 }
 
 .category-tab-panel {
-  padding: 16px;
-  text-align: left; 
+  /* padding: 16px; */
+  text-align: left;
 }
 
 .card-left-align {
   display: flex;
   flex-direction: column;
-  align-items: flex-start; 
+  align-items: flex-start;
   justify-content: space-between;
 }
 
@@ -213,4 +206,3 @@ function openNewTab(url) {
   filter: grayscale(0%);
 }
 </style>
-

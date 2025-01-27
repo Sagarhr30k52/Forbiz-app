@@ -2,10 +2,11 @@
   <div class="q-pa-lg q-px-lg row justify-center">
     <q-card bordered class="my-card">
       <q-card-section>
-        <div>
+        <div class="q-mx-auto">
           <img
             src="https://images.kiwi.com/illustrations/0x90/Login-Q85.png"
             alt="Sign Up Image"
+            class="q-mx-auto"
           />
         </div>
         <p class="text-white" style="font-size: 2vw; font-weight: 800">
@@ -63,7 +64,7 @@
             />
           </q-form>
 
-          <div class="separator">
+          <!-- <div class="separator">
             <hr class="line" />
             <span class="text text-white">or use a social account</span>
             <hr class="line" />
@@ -78,7 +79,7 @@
               <img src="../../assets/apple.png" alt="Apple Icon" />
               <span class="text-black">Sign in with Apple</span>
             </a>
-          </div>
+          </div> -->
         </div>
       </q-card-section>
     </q-card>
@@ -119,7 +120,7 @@ const handleLogin = async () => {
   color: black;
   width: 100%;
   border-radius: 50px;
-  font-size: 1.2rem;
+  font-size: 16px;
   font-weight: 600;
   padding: 1% 0;
   margin-top: 3%;

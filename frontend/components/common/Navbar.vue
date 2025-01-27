@@ -81,12 +81,15 @@
           </q-btn>
         </div>
       </div>
-      <div class="gt-sm" style="
+      <div
+        class="gt-sm"
+        style="
           font-weight: 600;
           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
             Helvetica, Arial, sans-serif;
           font-size: 16px;
-        ">
+        "
+      >
         <q-btn-dropdown stretch flat label="All Category">
           <q-list>
             <q-item
@@ -106,7 +109,7 @@
         <!-- <q-btn v-for="nav in navLinks" :key="nav.link">{{ nav.label }}</q-btn> -->
       </div>
       <div class="search-container">
-        <q-btn rounded outline>
+        <q-btn rounded outline @click="authenticate">
           <q-icon name="person" />
         </q-btn>
         <button class="btn btn-gradient btn-glow btn-shape">Get started</button>
@@ -161,6 +164,10 @@ const drawer = ref(false);
 
 const toggleDrawer = () => {
   drawer.value = !drawer.value;
+};
+
+const authenticate = () => {
+  navigateTo("/login");
 };
 </script>
 
