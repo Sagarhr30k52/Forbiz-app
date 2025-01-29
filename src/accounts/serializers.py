@@ -15,6 +15,7 @@ class SignupSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = (
+            "username",
             "email",
             "first_name",
             "last_name",
@@ -22,9 +23,6 @@ class SignupSerializer(serializers.ModelSerializer):
             "password",
             "password2",
         )
-
-    # def get_username(self, validated_data):
-    #     return validated_data["first_name"] + validated_data["last_name"]
 
     def validate(self, attrs):
         if attrs["password"] != attrs["password2"]:
@@ -35,9 +33,8 @@ class SignupSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         validated_data.pop("password2")
-        # username = self.get_username(validated_data)
         user = User.objects.create_user(
-            # username=username,2
+            username=validated_data["username"],
             email=validated_data["email"],
             first_name=validated_data["first_name"],
             last_name=validated_data["last_name"],
@@ -48,40 +45,17 @@ class SignupSerializer(serializers.ModelSerializer):
 
 
 class LoginSerializer(serializers.Serializer):
-    email = serializers.EmailField(required=False)
-    mobile_number = serializers.CharField(required=False)
+    username = serializers.CharField(required=True)
     password = serializers.CharField(write_only=True, required=True)
 
     def validate(self, attrs):
-        email = attrs.get("email")
-        mobile_number = attrs.get("mobile_number")
+        username = attrs.get("username")
         password = attrs.get("password")
 
-        if not email and not mobile_number:
-            raise serializers.ValidationError(
-                'Must include either "email" or "mobile_number".'
-            )
-
         user = None
-        # if email:
-        #     print('========================')
-        #     data = User.objects.get(email=email)
-        #     print(data.username, data.email)
-        #     print(password)
-        #     user = authenticate(
-        #         request=self.context.get("request"),
-        #         email=email,
-        #         password=password,
-        #     )
-        if email:
-            user = User.objects.filter(email=email).first()
-            if user and not user.check_password(password):
-                user = None
-        elif mobile_number:
-            user = User.objects.filter(mobile_number=mobile_number).first()
-            if user and not user.check_password(password):
-                user = None
-
+        user = User.objects.filter(username=username).first()
+        if user and not user.check_password(password):
+            user = None
         if not user:
             raise serializers.ValidationError("Invalid login credentials")
 

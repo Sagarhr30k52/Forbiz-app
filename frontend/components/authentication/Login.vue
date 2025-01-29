@@ -15,20 +15,17 @@
       </p>
     </q-card-section>
 
-    <q-card-section class="q-pt-none">
+    <q-card-section class="q-pt-none q-pb-xl">
       <div class="column justify-center">
         <q-form @submit.prevent="handleLogin" ref="loginForm">
           <q-input
             outlined
-            label="Email"
-            v-model="email"
+            label="Username"
+            v-model="username"
             class="q-mb-md"
             filled
             dark
-            :rules="[
-              (val) => !!val || 'Email is required',
-              (val) => isValidEmail(val) || 'Please enter a valid email',
-            ]"
+            :rules="[(val) => !!val || 'Username is required']"
             lazy-rules
           />
 
@@ -43,7 +40,7 @@
             :rules="[
               (val) => !!val || 'Password is required',
               (val) =>
-                val.length >= 6 || 'Password must be at least 6 characters',
+                val.length >= 4 || 'Password must be at least 4 characters',
             ]"
             lazy-rules
           />
@@ -56,6 +53,21 @@
           />
         </q-form>
 
+        <br />
+        <br />
+        <br />
+
+        <div>
+          Don't have an account?
+          <br />
+          <q-btn
+            label="Sign Up"
+            outline
+            rounded
+            class="q-mt-md"
+            @click="navigateTo(`/signup`)"
+          />
+        </div>
         <!-- <div class="separator">
             <hr class="line" />
             <span class="text text-white">or use a social account</span>
@@ -84,15 +96,15 @@ import { useQuasar } from "quasar";
 
 const $q = useQuasar();
 const { login } = useLandingApi();
-const email = ref("");
+const username = ref("");
 const password = ref("");
 const loading = ref(false);
 const loginForm = ref(null);
 
-const isValidEmail = (val) => {
-  const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
-  return emailPattern.test(val);
-};
+// const isValidEmail = (val) => {
+//   const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
+//   return emailPattern.test(val);
+// };
 
 const handleLogin = async () => {
   const isValid = await loginForm.value.validate();
@@ -104,7 +116,7 @@ const handleLogin = async () => {
   loading.value = true;
 
   try {
-    const credentials = { email: email.value, password: password.value };
+    const credentials = { username: username.value, password: password.value };
     const response = await login(credentials);
     await navigateTo("/");
     $q.notify({

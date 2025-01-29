@@ -25,15 +25,30 @@
         />
         <q-btn type="submit" label="Sign Up" class="submit-btn" />
       </q-form>
+      <br />
+      <br />
+      <br />
+
+      <div>
+        Already have an account?
+        <br />
+        <q-btn
+          label="Login"
+          outline
+          rounded
+          class="q-mt-md"
+          @click="navigateTo(`/login`)"
+        />
+      </div>
     </q-card-section>
   </q-card>
 </template>
 
 <script setup>
-import { ref } from "vue";
 import { useQuasar } from "quasar";
 
 const form = ref({
+  username: "",
   email: "",
   first_name: "",
   last_name: "",
@@ -43,6 +58,14 @@ const form = ref({
 });
 
 const formFields = [
+  {
+    label: "Username",
+    model: "username",
+    rules: [
+      (val) => !!val || "Username is required",
+      (val) => val.length >= 4 || "Username name must be at least 4 characters",
+    ],
+  },
   {
     label: "Email",
     model: "email",
@@ -130,8 +153,9 @@ const handleSubmit = async () => {
       return;
     }
 
-    const response = await registrationStore.submitRegistrationForm(form.value);
+    const response = await useRegisterUser(form.value);
     console.log("Registration successful:", response);
+    showNotify("Registration Successful", "positive");
     navigateTo("/login");
   } catch (error) {
     showNotify(error.message || "Registration failed", "negative");

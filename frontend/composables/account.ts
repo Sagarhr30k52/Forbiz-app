@@ -1,10 +1,10 @@
-
-const appName = "account";
+const appName = "accounts";
 export const login = async (credentials) => {
   const response = await $fetch(`${useSpecificURL(appName)}login/`, {
     method: "POST",
     body: JSON.stringify(credentials),
   });
+  // Save the data here
   // console.log(response,"response")
   // if (response && response?.tokens &&  response?.tokens?.access) {
   //   accountStore.setTokens(response?.tokens?.access, response?.tokens?.refresh);
