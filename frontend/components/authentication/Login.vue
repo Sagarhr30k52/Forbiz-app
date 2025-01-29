@@ -1,201 +1,123 @@
 <template>
-  <div class="q-pa-lg q-px-lg row justify-center">
-    <q-card bordered class="my-card">
-      <q-card-section>
-        <div class="q-mx-auto">
-          <img
-            src="/assets/images/logo.jpeg"
-            alt="Logo"
-            class="q-mx-auto"
-            style="max-width: 100%; max-height: 10vw; object-fit: contain"
+  <q-card bordered flat class="q-my-md" dark style="border-radius: 16px">
+    <q-card-section>
+      <img
+        src="/assets/images/logo.jpeg"
+        alt="Logo"
+        class="q-mx-auto"
+        style="max-width: 100%; max-height: 100px; object-fit: contain"
+      />
+      <h4 class="q-mb-none">Continue to your account</h4>
+    </q-card-section>
+
+    <q-card-section class="q-pt-none">
+      <p class="q-my-none">
+        Get better deals, save your details for easy booking, and see all your
+        trips in one place.
+      </p>
+    </q-card-section>
+
+    <q-card-section class="q-pt-none q-pb-xl">
+      <div class="column justify-center">
+        <q-form @submit.prevent="handleLogin" ref="loginForm">
+          <q-input
+            outlined
+            label="Username"
+            v-model="username"
+            class="q-mb-md"
+            filled
+            dark
+            :rules="[(val) => !!val || 'Username is required']"
+            lazy-rules
+          />
+
+          <q-input
+            outlined
+            label="Password"
+            type="password"
+            v-model="password"
+            class="q-mb-md"
+            filled
+            dark
+            :rules="[
+              (val) => !!val || 'Password is required',
+              (val) =>
+                val.length >= 4 || 'Password must be at least 4 characters',
+            ]"
+            lazy-rules
+          />
+
+          <q-btn
+            type="submit"
+            label="Login"
+            class="submit-btn"
+            :loading="loading"
+          />
+        </q-form>
+
+        <br />
+        <br />
+        <br />
+
+        <div>
+          Don't have an account?
+          <br />
+          <q-btn
+            label="Sign Up"
+            outline
+            rounded
+            class="q-mt-md"
+            @click="navigateTo(`/signup`)"
           />
         </div>
-        <p class="text-white" style="font-size: 2vw; font-weight: 800">
-          Continue to your account
-        </p>
-      </q-card-section>
-
-      <q-card-section class="q-pt-none">
-        <p
-          class="text-white"
-          style="font-size: 1.5vw; font-weight: 400; line-height: 2vw"
-        >
-          Get better deals, save your details for easy booking, and see all your
-          trips in one place.
-        </p>
-      </q-card-section>
-
-      <q-card-section class="q-pt-none">
-        <div class="column justify-center">
-          <p
-            class="text-white"
-            style="font-weight: 700; font-size: 20px; line-height: 2.5vw"
-          >
-            Continue with one of these:
-          </p>
-
-          <q-form @submit.prevent="handleLogin">
-            <q-input
-              outlined
-              label="Enter Username"
-              v-model="email"
-              class="custom-input"
-              input-style="color: gray; font-size: 1.5rem; font-weight: 400;"
-              filled
-              dark
-            />
-
-            <q-input
-              outlined
-              label="Password"
-              type="password"
-              v-model="password"
-              class="custom-input"
-              input-style="color: gray; font-size: 1.5rem; font-weight: 400;"
-              filled
-              dark
-            />
-
-            <q-btn
-              type="submit"
-              label="Login"
-              color="black"
-              flat
-              class="login-btn"
-            />
-          </q-form>
-
-          <!-- <div class="separator">
-            <hr class="line" />
-            <span class="text text-white">or use a social account</span>
-            <hr class="line" />
-          </div>
-
-          <div class="row justify-evenly">
-            <a href="#" class="custom-button">
-              <img src="../../assets/search.png" alt="Google Icon" />
-              <span class="text-black">Sign in with Google</span>
-            </a>
-            <a href="#" class="custom-button">
-              <img src="../../assets/apple.png" alt="Apple Icon" />
-              <span class="text-black">Sign in with Apple</span>
-            </a>
-          </div> -->
-        </div>
-      </q-card-section>
-    </q-card>
-  </div>
+      </div>
+    </q-card-section>
+  </q-card>
 </template>
 
 <script setup>
 import { ref } from "vue";
-import { useLandingApi } from "~/api/interceptor";
+import { useQuasar } from "quasar";
 
-const { login } = useLandingApi();
-const email = ref("");
+const $q = useQuasar();
+const username = ref("");
 const password = ref("");
+const loading = ref(false);
+const loginForm = ref(null);
 
 const handleLogin = async () => {
+  const isValid = await loginForm.value.validate();
+
+  if (!isValid) {
+    return;
+  }
+
+  loading.value = true;
+
   try {
-    const credentials = { email: email.value, password: password.value };
+    const credentials = { username: username.value, password: password.value };
     const response = await login(credentials);
-    navigateTo("/");
-    console.log("Login successful:", response);
+    await navigateTo("/");
+    $q.notify({
+      type: "positive",
+      message: "Login successful",
+    });
   } catch (error) {
-    console.error("Login failed:", error);
+    $q.notify({
+      type: "negative",
+      message: error.message || "Login failed. Please try again.",
+    });
+  } finally {
+    loading.value = false;
   }
 };
 </script>
 
 <style scoped>
-.my-card {
-  width: 95%;
-  max-width: 700px;
-  background: black;
-  padding: 4% 6%;
-  border-radius: 20px;
-}
-
-.login-btn {
-  background-color: #f2f3f5;
-  color: black;
-  width: 100%;
+.submit-btn {
+  background-color: var(--text-White);
+  color: var(--text-Black);
   border-radius: 50px;
-  font-size: 16px;
   font-weight: 600;
-  padding: 1% 0;
-  margin-top: 3%;
-}
-
-.text-white {
-  color: white;
-}
-
-.privacy {
-  color: blue;
-  text-decoration: underline;
-}
-
-.custom-input .q-field__control {
-  border-color: white;
-  background: white;
-  color: white;
-}
-
-.custom-input {
-  margin-top: 2%;
-  background: transparent;
-  border: none;
-  font-size: 1rem;
-  font-weight: 200;
-  color: gray;
-}
-
-.custom-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  font-weight: bold;
-  padding: 1% 0;
-
-  cursor: pointer;
-  border: 1px solid #ccc;
-  border-radius: 50px;
-  transition: background-color 0.3s ease, color 0.3s ease;
-  background-color: white;
-  color: black;
-  margin-top: 3%;
-}
-
-.custom-button:hover {
-  background-color: #f0f0f0; /* Slight hover effect */
-}
-
-.custom-button img {
-  height: 3vw;
-  width: 3vw;
-  margin-right: 5%;
-}
-
-.separator {
-  display: flex;
-  align-items: center;
-  text-align: center;
-  width: 100%;
-  margin: 7% 0;
-}
-
-.line {
-  flex-grow: 1;
-  border: none;
-  border-top: 1px solid #ccc;
-  margin: 0 2%;
-}
-
-.text {
-  white-space: nowrap;
-  font-size: 1vw;
-  color: white;
 }
 </style>

@@ -10,7 +10,7 @@ class CustomUserManager(BaseUserManager):
         last_name=None,
         password=None,
         mobile_number=None,
-        **extra_fields
+        **extra_fields,
     ):
         """
         Create and return a regular user with an email, first name, last name, mobile number, and password.
@@ -31,7 +31,7 @@ class CustomUserManager(BaseUserManager):
             first_name=first_name,
             last_name=last_name,
             mobile_number=mobile_number,
-            **extra_fields
+            **extra_fields,
         )
         user.set_password(password)
         user.save(using=self._db)
@@ -58,7 +58,7 @@ class CustomUserManager(BaseUserManager):
             first_name=None,  # Optional for superuser
             last_name=None,  # Optional for superuser
             mobile_number=mobile_number,
-            **extra_fields
+            **extra_fields,
         )
 
 
@@ -76,13 +76,7 @@ class CustomUser(AbstractUser):
     )
 
     objects = CustomUserManager()
-    USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
 
-    def save(self, *args, **kwargs):
-        if not self.username:
-            self.username = self.email
-        super(CustomUser, self).save(*args, **kwargs)
-
     def __str__(self):
-        return self.username
+        return f"{self.username} - {self.email}"

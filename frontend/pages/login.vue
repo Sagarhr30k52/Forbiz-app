@@ -2,11 +2,11 @@
   <q-page-container>
     <q-page>
       <common-container>
-        <div>
-          <authentication-login></authentication-login>
-        </div></common-container
-      ></q-page
-    >
+        <div class="row justify-center">
+          <div class="col-12 col-md-6 text-center">
+            <authentication-login></authentication-login>
+          </div></div></common-container
+    ></q-page>
   </q-page-container>
 </template>
 
