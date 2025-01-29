@@ -3,8 +3,10 @@
     <q-card-section>
       <div>
         <img
-          src="https://images.kiwi.com/illustrations/0x90/Login-Q85.png"
-          alt="Sign Up Image"
+          src="/assets/images/logo.jpeg"
+          alt="Logo"
+          class="q-mx-auto"
+          style="max-width: 100%; max-height: 10vw; object-fit: contain"
         />
       </div>
       <h4>Sign Up to Forbiz</h4>

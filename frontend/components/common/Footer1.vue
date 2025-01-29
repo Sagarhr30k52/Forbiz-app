@@ -38,7 +38,7 @@
         </ul>
       </section>
       <section class="footer-section">
-        <p class="header">Top categories</p>
+        <p class="header">Top Industries</p>
         <ul>
           <li>Food & Restaurants</li>
           <li>Transportation</li>

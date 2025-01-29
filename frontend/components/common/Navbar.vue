@@ -90,7 +90,7 @@
           font-size: 16px;
         "
       >
-        <q-btn-dropdown stretch flat label="All Category">
+        <q-btn-dropdown stretch flat label="All Industries">
           <q-list>
             <q-item
               v-for="productDropDownItem in productDropDownItems"
