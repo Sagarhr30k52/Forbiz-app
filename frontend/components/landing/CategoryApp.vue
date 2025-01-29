@@ -3,7 +3,7 @@
     <div class="col-0 col-md-1"></div>
     <div class="col-12 col-md-10">
       <!-- Main Title -->
-      <div class="text-h5 text-left category-hover">Categories</div>
+      <div class="text-h5 text-left category-hover">Industries</div>
 
       <q-card flat class="q-pa-none q-mt-none">
         <!-- Tabs -->
