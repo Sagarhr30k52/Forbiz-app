@@ -1,65 +1,27 @@
 <template>
   <q-card bordered flat class="q-my-md" dark style="border-radius: 16px">
     <q-card-section>
-      <div>
-        <img
-          src="https://images.kiwi.com/illustrations/0x90/Login-Q85.png"
-          alt="Sign Up Image"
-        />
-      </div>
+      <img
+        src="https://images.kiwi.com/illustrations/0x90/Login-Q85.png"
+        alt="Sign Up Image"
+      />
       <h4>Sign Up to Forbiz</h4>
     </q-card-section>
+
     <q-card-section class="q-pt-none q-pb-xl">
-      <q-form @submit.prevent="handleSubmit">
+      <q-form @submit.prevent="handleSubmit" ref="formRef">
         <q-input
+          v-for="field in formFields"
+          :key="field.label"
+          v-model="form[field.model]"
+          :label="field.label"
+          :type="field.type || 'text'"
+          :rules="field.rules"
           outlined
-          label="Email"
-          v-model="form.email"
+          filled
+          dark
           class="q-mb-md"
-          filled
-          dark
-        />
-        <q-input
-          outlined
-          label="First Name"
-          v-model="form.first_name"
-          class="q-mb-md"
-          filled
-          dark
-        />
-        <q-input
-          outlined
-          label="Last Name"
-          v-model="form.last_name"
-          class="q-mb-md"
-          filled
-          dark
-        />
-        <q-input
-          outlined
-          label="Mobile Number"
-          v-model="form.mobile_number"
-          class="q-mb-md"
-          filled
-          dark
-        />
-        <q-input
-          outlined
-          label="Password"
-          type="password"
-          v-model="form.password"
-          class="q-mb-md"
-          filled
-          dark
-        />
-        <q-input
-          outlined
-          label="Confirm Password"
-          type="password"
-          v-model="form.password2"
-          class="q-mb-xl"
-          filled
-          dark
+          lazy-rules
         />
         <q-btn type="submit" label="Sign Up" class="submit-btn" />
       </q-form>
@@ -67,54 +29,114 @@
   </q-card>
 </template>
 
-<script>
+<script setup>
 import { ref } from "vue";
 import { useQuasar } from "quasar";
-export default {
-  setup() {
-    const form = ref({
-      email: "",
-      first_name: "",
-      last_name: "",
-      mobile_number: "",
-      password: "",
-      password2: "",
-    });
-    const $q = useQuasar();
-    const showNotif = (message, color) => {
-      $q.notify({
-        message: message,
-        color: color,
-        avatar: "https://cdn.quasar.dev/img/boy-avatar.png",
-        actions: [
-          {
-            label: "Dismiss",
-            color: "white",
-            handler: () => {
-              /* ... */
-            },
-          },
-        ],
-      });
-    };
-    const handleSubmit = async () => {
-      try {
-        const response = await registrationStore.submitRegistrationForm(
-          form.value
-        );
-        console.log("Registration successful:", response);
-        navigateTo("/login");
-      } catch (error) {
-        showNotif(error.message || "Registration failed", "negative");
-        console.error("Registration failed:", error);
-      }
-    };
 
-    return {
-      form,
-      handleSubmit,
-    };
+const form = ref({
+  email: "",
+  first_name: "",
+  last_name: "",
+  mobile_number: "",
+  password: "",
+  password2: "",
+});
+
+const formFields = [
+  {
+    label: "Email",
+    model: "email",
+    rules: [
+      (val) => !!val || "Email is required",
+      (val) =>
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) || "Please enter a valid email",
+    ],
   },
+  {
+    label: "First Name",
+    model: "first_name",
+    rules: [
+      (val) => !!val || "First name is required",
+      (val) => val.length >= 2 || "First name must be at least 2 characters",
+    ],
+  },
+  {
+    label: "Last Name",
+    model: "last_name",
+    rules: [
+      (val) => !!val || "Last name is required",
+      (val) => val.length >= 2 || "Last name must be at least 2 characters",
+    ],
+  },
+  {
+    label: "Mobile Number",
+    model: "mobile_number",
+    rules: [
+      (val) => !!val || "Mobile number is required",
+      (val) =>
+        /^\d{10}$/.test(val) || "Please enter a valid 10-digit mobile number",
+    ],
+  },
+  {
+    label: "Password",
+    model: "password",
+    type: "password",
+    rules: [
+      (val) => !!val || "Password is required",
+      (val) => val.length >= 8 || "Password must be at least 8 characters",
+      (val) =>
+        /[A-Z]/.test(val) ||
+        "Password must contain at least one uppercase letter",
+      (val) =>
+        /[a-z]/.test(val) ||
+        "Password must contain at least one lowercase letter",
+      (val) => /[0-9]/.test(val) || "Password must contain at least one number",
+      (val) =>
+        /[!@#$%^&*]/.test(val) ||
+        "Password must contain at least one special character",
+    ],
+  },
+  {
+    label: "Confirm Password",
+    model: "password2",
+    type: "password",
+    rules: [
+      (val) => !!val || "Please confirm your password",
+      (val) => val === form.value.password || "Passwords do not match",
+    ],
+  },
+];
+
+const $q = useQuasar();
+
+const formRef = ref(null);
+
+const showNotify = (message, color) => {
+  $q.notify({
+    message,
+    color,
+    avatar: "https://cdn.quasar.dev/img/boy-avatar.png",
+    actions: [{ label: "Dismiss", color: "white" }],
+  });
+};
+
+const handleSubmit = async () => {
+  try {
+    // Validate form
+    const isValid = await formRef.value.validate();
+
+    if (!isValid) {
+      showNotify("Please fix the form errors", "warning");
+      return;
+    }
+
+    const response = await registrationStore.submitRegistrationForm(form.value);
+    console.log("Registration successful:", response);
+    navigateTo("/login");
+  } catch (error) {
+    showNotify(error.message || "Registration failed", "negative");
+    console.error("Registration failed:", error);
+  }
 };
 </script>
 
@@ -122,7 +144,6 @@ export default {
 .submit-btn {
   background-color: var(--text-White);
   color: var(--text-Black);
-  /* width: 100%; */
   border-radius: 50px;
   font-weight: 600;
 }
