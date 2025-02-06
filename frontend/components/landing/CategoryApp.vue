@@ -27,46 +27,43 @@
         <q-tab-panels v-model="tab" animated class="q-pa-none">
           <q-tab-panel
             v-for="category in categoriesOptions"
+            :key="category.id"
             :name="category.name"
             class="category-tab-panel"
           >
-            <div
-              class="row items-start q-gutter-md justify-start"
-              style="text-align: left; flex-wrap: wrap"
-            >
+            <div class="card-container">
               <q-card
                 v-for="app in category.mainapplications"
                 :key="app.id"
                 flat
                 bordered
-                class="card-left-align"
-                style="
-                  border-radius: 15px;
-                  cursor: pointer;
-                  width: 300px;
-                  height: 450px;
-                  display: flex;
-                  flex-direction: column;
-                  justify-content: space-between;
-                  margin: 10px;
-                "
+                class="card-item"
+                :style="getCardStyle(app)"
                 @click="openNewTab(app)"
               >
-                <img
-                  :src="
-                    app.image ||
-                    app.json_data.image ||
-                    app.json_data.imageSecureUrl
-                  "
-                  class="bnw-image q-mx-auto"
-                  style="height: 300px; object-fit: contain; width: auto"
-                />
-                <q-card-section>
-                  <div class="text-subtitle2 font-bold text-left">
+                <div class="image-wrapper">
+                  <img
+                    :src="
+                      app.image ||
+                      app.json_data.image ||
+                      app.json_data.imageSecureUrl
+                    "
+                    class="bnw-image"
+                    :style="getImageStyle(app)"
+                  />
+                  <div class="category-label-overlay">
                     {{ app.title }}
                   </div>
-                  <div class="text-caption text-grey text-left">
+                </div>
+                <q-card-section class="card-content" style="background-color: lightgray;">
+                  <div class="text-h6 font-bold text-truncate">
+                    {{ app.title }}
+                  </div>
+                  <div class="text-caption text-grey text-truncate">
                     {{ app.type }}
+                  </div>
+                  <div class="text-caption text-grey text-truncate">
+                    {{ app.lorem }}
                   </div>
                 </q-card-section>
               </q-card>
@@ -114,6 +111,7 @@
 </template>
 
 <script setup>
+import { ref, computed, onMounted, watchEffect } from "vue";
 import { useAppStore } from "@/store/appStore";
 import "@/assets/style/custom-styles.css";
 
@@ -131,70 +129,56 @@ const categoriesOptions = computed(() =>
 );
 
 watchEffect(() => {
-  if (tab.value == "" && appStore.categories.length > 0) {
+  if (tab.value === "" && appStore.categories.length > 0) {
     tab.value = appStore.categories[0].name;
   }
 });
 
-function openNewTab(url) {
-  if (
-    ["instagram", "fb", "meta"].some((keyword) => url.link.includes(keyword))
-  ) {
-    window.open(url.link, "_blank");
-  } else {
-    showUrlDetails.value = true;
-    selectedApp.value = url;
-  }
+function openNewTab(app) {
+  showUrlDetails.value = true;
+  selectedApp.value = app;
 }
+
+const getCardStyle = (app) => {
+  const aspectRatio = app.json_data.aspectRatio || 1;
+  const width = aspectRatio > 1 ? "70%" : "50%";
+  return `
+    width: ${width};
+    height: auto;
+    border-radius: 15px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: row;
+    margin: 10px;
+    
+  `;
+};
+
+const getImageStyle = (app) => {
+  return `
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  `;
+};
 </script>
 
 <style scoped>
-.category-hover {
-  cursor: pointer;
-  transition: color 0.3s;
-}
-
-.category-hover:hover {
-  color: blue;
-}
-.custom-tabs {
-  background-color: transparent;
-  box-shadow: none;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
-    Arial, sans-serif;
-  text-align: left;
-}
-
-.custom-tab {
-  font-weight: 600;
-  font-size: 16px;
-  color: #000;
-  text-transform: uppercase;
-  padding: 8px 16px;
-  text-align: left;
-  cursor: pointer;
-}
-
-.custom-tab.q-tab--active {
-  background-color: #fff !important;
-  color: #000 !important;
-  box-shadow: none;
-}
-
-.q-tab-panels {
-  padding: 0;
-}
-
-.category-tab-panel {
-  /* padding: 16px; */
-  text-align: left;
-}
-
-.card-left-align {
+.card-container {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 10px;
+}
+
+.card-item {
+  overflow: hidden;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .bnw-image {
@@ -204,5 +188,23 @@ function openNewTab(url) {
 
 .bnw-image:hover {
   filter: grayscale(0%);
+}
+
+.category-label-overlay {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.text-truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 </style>
