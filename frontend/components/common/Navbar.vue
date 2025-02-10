@@ -30,7 +30,14 @@
           label="Get Started"
         />
 
-        <q-btn rounded outline @click="logout" label="Logout" color="primary" />
+        <q-btn
+          v-if="isLoggedIn"
+          rounded
+          outline
+          @click="logout"
+          label="Logout"
+          color="primary"
+        />
 
         <q-btn
           @click="toggleRightDrawer"
