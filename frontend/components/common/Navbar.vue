@@ -17,15 +17,29 @@
 
       <!-- Right-side Drawer (For Desktop & Mobile) -->
       <div class="search-container">
-        <q-btn rounded outline @click="authenticate">
-          <q-icon name="person" />
-        </q-btn>
+        <q-btn
+          v-if="!isLoggedIn"
+          rounded
+          outline
+          @click="authenticate"
+          icon="person"
+        />
 
+        <q-btn
+          class="btn btn-gradient btn-glow btn-shape"
+          label="Get Started"
+        />
 
-        <button class="btn btn-gradient btn-glow btn-shape">Get Started</button>
-        <q-btn @click="logout" label="Logout" color="negative" />
+        <q-btn rounded outline @click="logout" label="Logout" color="primary" />
 
-        <q-btn @click="toggleRightDrawer" class="q-mr-sm" flat round dense icon="menu" />
+        <q-btn
+          @click="toggleRightDrawer"
+          class="q-mr-sm"
+          flat
+          round
+          dense
+          icon="menu"
+        />
 
         <q-drawer
           side="right"
@@ -36,30 +50,48 @@
           class="text-white bg-dark"
         >
           <div class="flex items-center justify-end q-pa-sm">
-            <q-btn @click="toggleRightDrawer" class="q-mr-sm" flat round dense outline icon="close" size="md" />
+            <q-btn
+              @click="toggleRightDrawer"
+              class="q-mr-sm"
+              flat
+              round
+              dense
+              outline
+              icon="close"
+              size="md"
+            />
           </div>
 
           <div class="flex flex-center column">
-            <p :style="{ fontSize: '20px' }"> All Industries </p>
+            <p :style="{ fontSize: '20px' }">All Industries</p>
             <q-list>
-              <q-item v-for="industry in productDropDownItems" :key="industry.id" clickable v-close-popup tabindex="0" @click="redirect(industry.id)">
+              <q-item
+                v-for="industry in productDropDownItems"
+                :key="industry.id"
+                clickable
+                v-close-popup
+                tabindex="0"
+                @click="redirect(industry.id)"
+              >
                 <q-item-section>
-                  <q-item-label style="font-weight: bold; font-size: 18px">
+                  <q-item-label style="font-size: 18px">
                     {{ industry.name }}
                   </q-item-label>
                 </q-item-section>
               </q-item>
             </q-list>
 
-            <!-- Show button only if user is logged in -->
+            <br />
+
             <q-btn
               v-if="isLoggedIn"
               unelevated
               rounded
-              color="deep-orange"
+              color="primary"
               label="Add Category"
+              icon="add"
+              outline
               @click="showAddCategoryPopup = true"
-              style="padding-bottom: 20%;"
             />
           </div>
         </q-drawer>
@@ -67,16 +99,22 @@
     </q-toolbar>
 
     <q-dialog v-model="showAddCategoryPopup">
-      <q-card>
+      <q-card style="width: 500px">
         <q-card-section>
           <div class="text-h6">Add New Category</div>
         </q-card-section>
         <q-card-section>
           <q-input v-model="newCategory" label="Category Name" filled />
         </q-card-section>
-        <q-card-actions align="right">
+        <q-card-actions align="right" class="q-pb-md">
           <q-btn flat label="Cancel" v-close-popup />
-          <q-btn flat label="Add" color="primary" @click="addCategory" />
+          <q-btn
+            outline
+            rounded
+            label="Create"
+            color="positive"
+            @click="addCategory"
+          />
         </q-card-actions>
       </q-card>
     </q-dialog>
@@ -85,17 +123,16 @@
 
 <script setup>
 import { useAppStore } from "@/store/appStore";
-import { useAccountStore } from "@/store/accounts"; 
+import { useAccountStore } from "@/store/accounts";
 import { ref, computed, onMounted } from "vue";
 
 const appStore = useAppStore();
-const accountStore = useAccountStore(); 
+const accountStore = useAccountStore();
 
 const drawer = ref(false);
 const rightDrawer = ref(false);
 const showAddCategoryPopup = ref(false);
 const newCategory = ref("");
-
 
 const isLoggedIn = computed(() => !!accountStore.accessToken);
 
@@ -123,7 +160,7 @@ const authenticate = () => {
 
 const logout = () => {
   accountStore.clearTokens();
-}
+};
 
 const addCategory = () => {
   if (newCategory.value.trim()) {
