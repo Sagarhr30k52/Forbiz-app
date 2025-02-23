@@ -1,14 +1,24 @@
 const appName = "accounts";
+import { setUserCookies } from "@/utils/config";
+import { useAccountStore } from "@/store/accounts";
+
 export const login = async (credentials) => {
   const response = await $fetch(`${useSpecificURL(appName)}login/`, {
     method: "POST",
     body: JSON.stringify(credentials),
   });
-  // Save the data here
-  // console.log(response,"response")
-  // if (response && response?.tokens &&  response?.tokens?.access) {
-  //   accountStore.setTokens(response?.tokens?.access, response?.tokens?.refresh);
-  // }
+
+  console.log(response, "response");
+
+  if (response?.tokens?.access) {
+    // Store tokens in cookies
+    setUserCookies(response.tokens);
+
+    // Store tokens in Pinia state
+    const accountStore = useAccountStore();
+    accountStore.setTokens(response.tokens.access, response.tokens.refresh);
+  }
+
   return response;
 };
 
