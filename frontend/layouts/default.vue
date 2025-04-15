@@ -1,34 +1,19 @@
 <template>
-  <q-layout>
-    <common-navbar></common-navbar>
+  <q-layout view="hHh lpR lFf" class="bg-color-1">
+    <q-page-container>
+      <q-page>
+        <common-header-bar></common-header-bar>
+        <div class="row">
+          <div class="col-12 col-md q-pb-md">
+            <NuxtLoadingIndicator />
+            <slot />
+          </div>
+        </div>
 
-    <slot> </slot>
-
-    <common-footer></common-footer>
+        <common-footer></common-footer>
+      </q-page>
+    </q-page-container>
   </q-layout>
 </template>
 
-<script setup>
-import { onMounted } from "vue";
-import { useAccountStore } from "@/store/accounts";
-
-const accountStore = useAccountStore();
-
-onMounted(() => {
-  const accessToken = localStorage.getItem("accessToken");
-  if (accessToken) {
-    const refreshToken = localStorage.getItem("refreshToken");
-
-    if (refreshToken) {
-      accountStore.setTokens(accessToken, refreshToken);
-    }
-  }
-});
-</script>
-
-<style>
-:root {
-  --q-primary: var(--text-White);
-  --q-secondary: var(--text-Black);
-}
-</style>
+<script setup></script>
