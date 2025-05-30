@@ -5,6 +5,7 @@ export default defineNuxtConfig({
   modules: ["@pinia/nuxt", "nuxt-quasar-ui", "@nuxt/eslint"],
   plugins: [
     // "@/plugins/fetch.js",
+    "@/plugins/theme.client.js",
   ],
   css: ["@/assets/style/custom-styles.css"],
 
@@ -16,12 +17,6 @@ export default defineNuxtConfig({
 
   quasar: {
     cssAddon: true,
-    // brand: {
-    //   primary: "#f5f5f5",
-    //   primary2: "#fafafa",
-    //   secondary: "#1d1d1d",
-    //   secondary2: "#212121",
-    // },
     config: {
       brand: {
         primary: "#f5f5f5",

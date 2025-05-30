@@ -1,31 +1,26 @@
-import { ref, watch } from "vue";
+import { ref, watch, onMounted } from "vue";
 import { useQuasar } from "quasar";
 
 const STORAGE_KEY = "theme-colors";
 
 const getStoredColors = () => {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      const parsed = JSON.parse(stored);
-      if (parsed.primary && parsed.secondary) return parsed;
-    } else {
-      return {
-        primary: "#f5f5f5",
-        secondary: "#1d1d1d",
-        // primary2: "#fafafa",
-        // secondary2: "#212121",
-      };
+  // Only access localStorage on client side
+  if (process.client) {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (parsed.primary && parsed.secondary) return parsed;
+      }
+    } catch (e) {
+      console.error("Failed to load theme colors from localStorage:", e);
     }
-  } catch (e) {
-    console.error("Failed to load theme colors from localStorage:", e);
   }
 
+  // Default theme colors
   return {
     primary: "#f5f5f5",
     secondary: "#1d1d1d",
-    // primary2: "#fafafa",
-    // secondary2: "#212121",
   };
 };
 
@@ -36,20 +31,34 @@ export const useTheme = () => {
 
   const primaryColor = ref(primary);
   const secondaryColor = ref(secondary);
+  const isInitialized = ref(false);
 
   const applyTheme = () => {
-    $q.config.brand.primary = primaryColor.value;
-    $q.config.brand.secondary = secondaryColor.value;
+    // Only apply theme on client side and when Quasar is properly initialized
+    if (process.client && $q && $q.config && $q.config.brand) {
+      $q.config.brand.primary = primaryColor.value;
+      $q.config.brand.secondary = secondaryColor.value;
+      
+      // Also update CSS custom properties for more reliable theming
+      document.documentElement.style.setProperty('--q-primary', primaryColor.value);
+      document.documentElement.style.setProperty('--q-secondary', secondaryColor.value);
+    }
   };
 
   const saveToStorage = () => {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({
-        primary: primaryColor.value,
-        secondary: secondaryColor.value,
-      })
-    );
+    if (process.client) {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            primary: primaryColor.value,
+            secondary: secondaryColor.value,
+          })
+        );
+      } catch (e) {
+        console.error("Failed to save theme colors to localStorage:", e);
+      }
+    }
   };
 
   const toggleTheme = () => {
@@ -61,23 +70,34 @@ export const useTheme = () => {
     saveToStorage();
   };
 
-  // Watchers for manual updates (optional but good for reactivity)
+  // Initialize theme on client side
+  onMounted(() => {
+    // Ensure Quasar is ready
+    if ($q && $q.config && $q.config.brand) {
+      isInitialized.value = true;
+      applyTheme();
+    }
+  });
+
+  // Watchers for manual updates (only after initialization)
   watch(primaryColor, () => {
-    applyTheme();
-    saveToStorage();
+    if (isInitialized.value) {
+      applyTheme();
+      saveToStorage();
+    }
   });
 
   watch(secondaryColor, () => {
-    applyTheme();
-    saveToStorage();
+    if (isInitialized.value) {
+      applyTheme();
+      saveToStorage();
+    }
   });
-
-  // Apply on first load
-  applyTheme();
 
   return {
     primaryColor,
     secondaryColor,
     toggleTheme,
+    isInitialized,
   };
 };

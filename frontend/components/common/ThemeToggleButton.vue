@@ -1,15 +1,40 @@
 <template>
-  <q-btn
-    label="Change Theme"
-    @click="toggleTheme"
+  <q-toggle
+    v-model="isDarkMode"
+    @update:model-value="handleThemeToggle"
+    :icon="isDarkMode ? 'dark_mode' : 'light_mode'"
     color="primary"
-    text-color="secondary"
-    glossy
-  />
+    keep-color
+    size="md"
+  >
+    <q-tooltip>
+      {{ isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode' }}
+    </q-tooltip>
+  </q-toggle>
 </template>
 
 <script setup>
-// import { useTheme } from "~/composables/useTheme";
+import { computed } from 'vue'
 
-const { toggleTheme } = useTheme();
+const { primaryColor, toggleTheme } = useTheme()
+
+const isDarkMode = computed({
+  get: () => primaryColor.value === '#1d1d1d',
+  set: () => {}
+})
+
+// Handle theme toggle
+const handleThemeToggle = (newValue) => {
+  // Only toggle if the new value is different from current state
+  if (newValue !== isDarkMode.value) {
+    toggleTheme()
+  }
+}
 </script>
+
+<style scoped>
+/* Optional: Custom styling for the toggle */
+.q-toggle {
+  transition: all 0.3s ease;
+}
+</style>
