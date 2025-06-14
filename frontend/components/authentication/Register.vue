@@ -2,12 +2,12 @@
   <q-card bordered flat class="q-my-md" dark style="border-radius: 16px">
     <q-card-section>
       <div>
-        <img
+        <!-- <img
           src="/assets/images/logo.jpeg"
           alt="Logo"
           class="q-mx-auto"
           style="max-width: 100%; max-height: 100px; object-fit: contain"
-        />
+        /> -->
       </div>
       <h4>Sign Up to Forbiz</h4>
     </q-card-section>

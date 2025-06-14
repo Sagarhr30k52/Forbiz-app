@@ -18,6 +18,7 @@ export default defineNuxtConfig({
   quasar: {
     cssAddon: true,
     config: {
+    dark: 'auto',
       brand: {
         primary: "#f5f5f5",
         primary2: "#fafafa",
