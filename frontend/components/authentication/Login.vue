@@ -1,44 +1,50 @@
 <template>
-  <q-card bordered flat class="q-my-md" dark style="border-radius: 16px">
-    <q-card-section>
-      <img
-        src="/assets/images/logo.jpeg"
-        alt="Logo"
-        class="q-mx-auto"
-        style="max-width: 100%; max-height: 100px; object-fit: contain"
-      />
-      <h4 class="q-mb-none">Continue to your account</h4>
+  <q-card
+    bordered
+    flat
+    class="q-my-md rounded-borders"
+    :class="isDark ? 'bg-grey-9 text-white' : 'bg-white text-black'"
+    
+  >
+    <q-card-section class="flex flex-center" style="padding-top: 3rem;">
+      <div class="text-h6 q-mb-none text-center" :class="isDark ? 'text-white' : 'text-grey-9'">
+        Continue to your account
+      </div>
     </q-card-section>
 
     <q-card-section class="q-pt-none">
-      <p class="q-my-none">
+      <p class="q-my-none text-center" :class="isDark ? 'text-grey-4' : 'text-grey-8'">
         Get better deals, save your details for easy booking, and see all your
         trips in one place.
       </p>
     </q-card-section>
 
     <q-card-section class="q-pt-none q-pb-xl">
-      <div class="column justify-center">
-        <q-form @submit.prevent="handleLogin" ref="loginForm">
+      <div class="column items-center">
+        <q-form @submit.prevent="handleLogin" ref="loginForm" style="width: 300px; max-width: 100%">
+          <!-- First input field - properly closed -->
           <q-input
             outlined
             label="Username"
             v-model="username"
-            class="q-mb-md"
+            class="q-mb-sm"
             filled
-            dark
+            :dark="isDark"
+            dense
             :rules="[(val) => !!val || 'Username is required']"
             lazy-rules
           />
 
+          <!-- Second input field - fixed syntax -->
           <q-input
             outlined
             label="Password"
             type="password"
             v-model="password"
-            class="q-mb-md"
+            class="q-mb-sm"
             filled
-            dark
+            :dark="isDark"
+            dense
             :rules="[
               (val) => !!val || 'Password is required',
               (val) =>
@@ -47,28 +53,21 @@
             lazy-rules
           />
 
-          <q-btn
-            type="submit"
-            label="Login"
-            class="submit-btn"
-            :loading="loading"
-          />
+          <div class="flex justify-center q-mt-md">
+            <q-btn
+              outline
+              rounded
+              type="submit"
+              label="Login"
+              class="q-mt-md"
+              :loading="loading"
+            />
+          </div>
         </q-form>
 
-        <br />
-        <br />
-        <br />
-
-        <div>
+        <div class="text-center q-mt-lg">
           Don't have an account?
-          <br />
-          <q-btn
-            label="Sign Up"
-            outline
-            rounded
-            class="q-mt-md"
-            @click="navigateTo(`/signup`)"
-          />
+          <a href="/signup" class="q-mt-md">Sign Up</a>
         </div>
       </div>
     </q-card-section>
@@ -80,6 +79,13 @@ import { ref } from "vue";
 import { useQuasar } from "quasar";
 
 const $q = useQuasar();
+// theme handle
+const isDark = computed(() => $q.dark.isActive);
+const toggleTheme = () => {
+  $q.dark.set(!$q.dark.isActive);
+  localStorage.setItem("dark-mode", $q.dark.isActive ? "true" : "false");
+};
+
 const username = ref("");
 const password = ref("");
 const loading = ref(false);

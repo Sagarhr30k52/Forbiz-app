@@ -1,48 +1,54 @@
 <template>
-  <q-card bordered flat class="q-my-md" dark style="border-radius: 16px">
-    <q-card-section>
-      <div>
-        <!-- <img
-          src="/assets/images/logo.jpeg"
-          alt="Logo"
-          class="q-mx-auto"
-          style="max-width: 100%; max-height: 100px; object-fit: contain"
-        /> -->
+  <q-card
+    bordered
+    flat
+    class="q-my-md rounded-borders"
+    :class="isDark ? 'bg-grey-9 text-white' : 'bg-white text-black'"
+    
+  >
+    <q-card-section class="text-center" style="padding-top: 3rem;">
+      <div :class="isDark ? 'text-h6 text-white' : 'text-h6 text-grey-9'">
+        Sign Up to Forbiz
       </div>
-      <h4>Sign Up to Forbiz</h4>
     </q-card-section>
 
     <q-card-section class="q-pt-none q-pb-xl">
-      <q-form @submit.prevent="handleSubmit" ref="formRef">
-        <q-input
-          v-for="field in formFields"
-          :key="field.label"
-          v-model="form[field.model]"
-          :label="field.label"
-          :type="field.type || 'text'"
-          :rules="field.rules"
-          outlined
-          filled
-          dark
-          class="q-mb-md"
-          lazy-rules
-        />
-        <q-btn type="submit" label="Sign Up" class="submit-btn" />
-      </q-form>
-      <br />
-      <br />
-      <br />
+      <div class="column items-center">
+        <q-form 
+          @submit.prevent="handleSubmit" 
+          ref="formRef"
+          style="width: 300px; max-width: 100%"
+        >
+          <!-- Corrected q-input syntax - single tag with proper closing -->
+          <q-input
+            v-for="field in formFields"
+            :key="field.label"
+            v-model="form[field.model]"
+            :label="field.label"
+            :type="field.type || 'text'"
+            :rules="field.rules"
+            outlined
+            dense
+            :dark="isDark"
+            class="q-mb-sm"
+            lazy-rules
+          />
 
-      <div>
-        Already have an account?
-        <br />
-        <q-btn
-          label="Login"
-          outline
-          rounded
-          class="q-mt-md"
-          @click="navigateTo(`/login`)"
-        />
+          <div class="flex justify-center q-mt-md">
+            <q-btn
+              outline
+              rounded
+              type="submit"
+              label="Sign up"
+              class="q-mt-md"
+            />
+          </div>
+        </q-form>
+
+        <div class="text-center q-mt-lg">
+          Already have an account?
+          <a href="" class="q-mt-md">Login</a>
+        </div>
       </div>
     </q-card-section>
   </q-card>
@@ -50,6 +56,15 @@
 
 <script setup>
 import { useQuasar } from "quasar";
+import { ref, computed } from "vue";
+
+// Theme handling
+const $q = useQuasar();
+const isDark = computed(() => $q.dark.isActive);
+const toggleTheme = () => {
+  $q.dark.set(!$q.dark.isActive);
+  localStorage.setItem("dark-mode", $q.dark.isActive ? "true" : "false");
+};
 
 const form = ref({
   username: "",
@@ -67,7 +82,7 @@ const formFields = [
     model: "username",
     rules: [
       (val) => !!val || "Username is required",
-      (val) => val.length >= 4 || "Username name must be at least 4 characters",
+      (val) => val.length >= 4 || "Username must be at least 4 characters",
     ],
   },
   {
@@ -134,8 +149,6 @@ const formFields = [
   },
 ];
 
-const $q = useQuasar();
-
 const formRef = ref(null);
 
 const showNotify = (message, color) => {
@@ -149,7 +162,6 @@ const showNotify = (message, color) => {
 
 const handleSubmit = async () => {
   try {
-    // Validate form
     const isValid = await formRef.value.validate();
 
     if (!isValid) {

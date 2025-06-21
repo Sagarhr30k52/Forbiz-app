@@ -80,6 +80,7 @@
           rounded
           class="full-width q-py-sm"
           style="font-weight: 500;"
+          @click="mainStore.toggleSignupPopup"
         />
         <q-btn
           flat
@@ -88,6 +89,7 @@
           :class="isDark ? 'text-grey-4' : 'text-grey-7'"
           class="full-width q-py-sm"
           style="font-weight: 500;"
+          @click="mainStore.toggleLoginPopup"
         />
       </div>
     </div>
@@ -165,6 +167,7 @@
           rounded
           class="full-width q-py-sm"
           style="font-weight: 500;"
+          @click="mainStore.toggleSignupPopup"
         />
         <q-btn
           flat
@@ -173,6 +176,7 @@
           :class="isDark ? 'text-grey-4' : 'text-grey-7'"
           class="full-width q-py-sm"
           style="font-weight: 500;"
+          @click="mainStore.toggleLoginPopup"
         />
       </div>
     </div>
@@ -181,8 +185,10 @@
 
 <script setup>
 import { useQuasar } from 'quasar';
+import { useMainStore } from '@/store/main';
 
 const $q = useQuasar();
+const mainStore = useMainStore();
 
 const props = defineProps({
   modelValue: {

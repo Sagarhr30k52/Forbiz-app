@@ -49,6 +49,19 @@
           </div>
         </div>
       </q-page>
+      <!-- popup open at click of sign up -->
+       <q-dialog v-model="mainStore.openSignupPopup">
+        <div style="width: 500px; max-width: 90vw">
+          <Register />
+        </div>
+      </q-dialog>
+
+      <!-- Login Popup Modal -->
+        <q-dialog v-model="mainStore.openLoginPopup">
+          <div style="width: 500px; max-width: 90vw;">
+            <Login />
+          </div>
+        </q-dialog>
     </q-page-container>
   </q-layout>
 </template>
@@ -58,8 +71,13 @@ import { ref, computed } from 'vue';
 import { useQuasar } from 'quasar';
 import LeftDrawer from '~/components/LeftDrawer.vue';
 import RightDrawer from '~/components/RightDrawer.vue';
+import { useMainStore } from '../store/main';
+import Register from '~/components/authentication/Register.vue';
+import Login from '~/components/authentication/Login.vue';
 
 const $q = useQuasar();
+
+const mainStore = useMainStore();
 
 // Mobile drawer state
 const leftDrawerOpen = ref(false);
