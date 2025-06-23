@@ -12,7 +12,7 @@
           @click="leftDrawerOpen = !leftDrawerOpen"
         />
         <q-toolbar-title :class="isDark ? 'text-white' : 'text-grey-8'" class="text-center">
-          <span style="font-weight: bold; letter-spacing: 2px;">tumblr</span>
+          <span style="font-weight: bold; letter-spacing: 2px;">Forbiz</span>
         </q-toolbar-title>
         <q-btn flat dense round icon="search" :color="isDark ? 'white' : 'grey-8'" />
       </q-toolbar>
