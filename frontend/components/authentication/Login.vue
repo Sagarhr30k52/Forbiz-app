@@ -27,7 +27,7 @@
             outlined
             label="Username"
             v-model="username"
-            class="q-mb-sm"
+            class=""
             filled
             :dark="isDark"
             dense
@@ -41,7 +41,7 @@
             label="Password"
             type="password"
             v-model="password"
-            class="q-mb-sm"
+            class=""
             filled
             :dark="isDark"
             dense
@@ -53,21 +53,21 @@
             lazy-rules
           />
 
-          <div class="flex justify-center q-mt-md">
+          <div class="flex justify-center">
             <q-btn
               outline
               rounded
               type="submit"
               label="Login"
-              class="q-mt-md"
+              class=""
               :loading="loading"
             />
           </div>
         </q-form>
 
-        <div class="text-center q-mt-lg">
+        <div class="text-center q-mt-md">
           Don't have an account?
-          <a href="/signup" class="q-mt-md">Sign Up</a>
+          <a href="#" @click.prevent="showSignup" class="q-mt-md">Sign Up</a>
         </div>
       </div>
     </q-card-section>
@@ -77,8 +77,11 @@
 <script setup>
 import { ref } from "vue";
 import { useQuasar } from "quasar";
+import { useMainStore } from "../../store/main";
 
 const $q = useQuasar();
+const mainStore = useMainStore();
+
 // theme handle
 const isDark = computed(() => $q.dark.isActive);
 const toggleTheme = () => {
@@ -90,6 +93,11 @@ const username = ref("");
 const password = ref("");
 const loading = ref(false);
 const loginForm = ref(null);
+
+const showSignup = () => {
+  mainStore.toggleLoginPopup();
+  mainStore.toggleSignupPopup();
+};
 
 const handleLogin = async () => {
   const isValid = await loginForm.value.validate();

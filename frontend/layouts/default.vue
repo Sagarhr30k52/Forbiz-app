@@ -18,16 +18,32 @@
       </q-toolbar>
     </q-header>
 
+    <!-- Mobile Left Drawer (overlay style) -->
+    <q-drawer
+      v-if="$q.screen.lt.md"
+      v-model="leftDrawerOpen"
+      side="left"
+      overlay
+      :width="250"
+      :class="isDark ? 'bg-grey-9 text-white' : 'bg-white text-black'"
+    >
+      <LeftDrawer
+        :is-dark="isDark"
+        @toggle-theme="toggleTheme"
+      />
+    </q-drawer>
+
     <q-page-container>
       <q-page class="flex flex-center" :style="$q.screen.lt.md ? 'min-height: 100vh; padding: 0;' : 'min-height: 100vh; padding: 0 40px;'">
         <!-- Desktop Centered Container -->
         <div v-if="$q.screen.gt.sm" class="row no-wrap" style="width: 100%; max-width: 1200px; height: 100vh; overflow: hidden;">
           <!-- Left Sidebar -->
-          <LeftDrawer
-            v-model="leftDrawerOpen"
-            :is-dark="isDark"
-            @toggle-theme="toggleTheme"
-          />
+          <div :class="isDark ? 'bg-grey-9' : 'bg-grey-2'" style="width: 280px; min-height: 100vh;">
+            <LeftDrawer
+              :is-dark="isDark"
+              @toggle-theme="toggleTheme"
+            />
+          </div>
           
           <!-- Main Content Area - Desktop -->
           <div :class="isDark ? 'bg-grey-10' : 'bg-grey-1'" class="col" style="height: 100vh; overflow-y: auto;">

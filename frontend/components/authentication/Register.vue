@@ -30,24 +30,24 @@
             outlined
             dense
             :dark="isDark"
-            class="q-mb-sm"
+            class=""
             lazy-rules
           />
 
-          <div class="flex justify-center q-mt-md">
+          <div class="flex justify-center">
             <q-btn
               outline
               rounded
               type="submit"
               label="Sign up"
-              class="q-mt-md"
+              class=""
             />
           </div>
         </q-form>
 
-        <div class="text-center q-mt-lg">
+        <div class="text-center q-mt-md">
           Already have an account?
-          <a href="" class="q-mt-md">Login</a>
+          <a href="#" @click.prevent="showLogin" class="q-mt-md">Login</a>
         </div>
       </div>
     </q-card-section>
@@ -57,9 +57,12 @@
 <script setup>
 import { useQuasar } from "quasar";
 import { ref, computed } from "vue";
+import { useMainStore } from "../../store/main";
 
 // Theme handling
 const $q = useQuasar();
+const mainStore = useMainStore();
+
 const isDark = computed(() => $q.dark.isActive);
 const toggleTheme = () => {
   $q.dark.set(!$q.dark.isActive);
@@ -150,6 +153,11 @@ const formFields = [
 ];
 
 const formRef = ref(null);
+
+const showLogin = () => {
+  mainStore.toggleSignupPopup();
+  mainStore.toggleLoginPopup();
+};
 
 const showNotify = (message, color) => {
   $q.notify({
