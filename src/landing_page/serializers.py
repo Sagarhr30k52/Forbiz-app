@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from application.models import Application
+from application.models import Post
 
 from .models import FeaturedApplication, MainApplication, Slider
 
@@ -31,7 +31,7 @@ class DetailedFeaturedApplicationSerializer(FeaturedApplicationSerializer):
         fields = FeaturedApplicationSerializer.Meta.fields
 
     def get_application_details(self, obj):
-        from application.serializers import ApplicationSerializer
+        from application.serializers import PostSerializer
 
         data = obj.data
         applications = data.get("applications", [])
@@ -40,16 +40,16 @@ class DetailedFeaturedApplicationSerializer(FeaturedApplicationSerializer):
 
         application_ids = [app["id"] for app in applications]
 
-        fetched_applications = Application.objects.filter(
+        fetched_applications = Post.objects.filter(
             id__in=application_ids
         )
 
-        applications_lookup = {app.id: app for app in fetched_applications}
+        applications_lookup = {app.pk: app for app in fetched_applications}
 
         for app in applications:
             app_id = app["id"]
             if app_id in applications_lookup:
-                app["details"] = ApplicationSerializer(
+                app["details"] = PostSerializer(
                     applications_lookup[app_id]
                 ).data
 

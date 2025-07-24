@@ -110,6 +110,7 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { useQuasar } from 'quasar';
+import { useAppStore } from '~/store/appStore';
 import MainCarousel from '../components/MainCarousel.vue';
 
 const $q = useQuasar();
@@ -119,37 +120,19 @@ const isDark = computed(() => $q.dark.isActive);
 const tabs = ref(["Trending", "Following"]);
 const tab = ref("Trending");
 
-// Trending cards dataset
-const trendingCards = ref([
-  {
-    title: "dc comics",
-    color: "yellow-9",
-    badgeColor: "yellow-8",
-    textColor: "black",
-    image: null
-  },
-  {
-    title: "deltarune chapter 3",
-    color: "brown-7",
-    badgeColor: "brown-6",
-    textColor: "white",
-    image: "https://via.placeholder.com/60x40/grey"
-  },
-  {
-    title: "ateez",
-    color: "red-9",
-    badgeColor: "red-8",
-    textColor: "white",
-    image: null
-  },
-  {
-    title: "aew dynamite",
-    color: "purple-8",
-    badgeColor: "purple-7",
-    textColor: "white",
-    image: null
-  }
-]);
+const AppStore = useAppStore();
+
+
+const colors = ["yellow-9", "brown-7", "red-9", "purple-8", "teal-9", "blue-8"];
+const badgeColors = ["yellow-8", "brown-6", "red-8", "purple-7", "teal-8", "blue-7"];
+
+function pickColor(index) {
+  return colors[index % colors.length];
+}
+
+function pickBadgeColor(index) {
+  return badgeColors[index % badgeColors.length];
+}
 
 // Sample posts dataset
 const samplePosts = ref([
@@ -183,6 +166,25 @@ const samplePosts = ref([
     content: "Finished this book in one sitting. Highly recommend to all readers!"
   }
 ]);
+
+
+// Trending cards dataset
+const trendingCards = ref([]);
+
+onMounted(async () => {
+  await AppStore.getCategoriesFromAPI();
+
+  trendingCards.value = AppStore.categories.slice(0, 4).map((cat, index) => ({
+    title: cat.name,
+    color: pickColor(index),
+    badgeColor: pickBadgeColor(index),
+    textColor: "white",
+    image: cat.logo || null
+  }));
+});
+
+
+
 </script>
 
 <style scoped>

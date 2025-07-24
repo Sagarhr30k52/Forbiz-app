@@ -78,6 +78,13 @@
             <Login />
           </div>
         </q-dialog>
+
+        <!-- stepper modal -->
+         <q-dialog v-model="mainStore.openSteperPopup">
+          <div style="width: 500px; max-width: 90vw;">
+            <StepperPopup />
+          </div>
+        </q-dialog>
     </q-page-container>
   </q-layout>
 </template>
@@ -90,6 +97,7 @@ import RightDrawer from '~/components/RightDrawer.vue';
 import { useMainStore } from '../store/main';
 import Register from '~/components/authentication/Register.vue';
 import Login from '~/components/authentication/Login.vue';
+import StepperPopup from '~/components/StepperPopup.vue';
 
 const $q = useQuasar();
 

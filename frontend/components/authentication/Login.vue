@@ -111,6 +111,7 @@ const handleLogin = async () => {
   try {
     const credentials = { username: username.value, password: password.value };
     const response = await login(credentials);
+    mainStore.toggleLoginPopup();
     await navigateTo("/");
     $q.notify({
       type: "positive",

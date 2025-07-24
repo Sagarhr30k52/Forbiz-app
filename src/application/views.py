@@ -7,28 +7,28 @@ from rest_framework.response import Response
 from landing_page.models import MainApplication
 
 from .filters import (
-    ApplicationFilter,
-    ApplicationImagesFilter,
+    PostFilter,
+    PostImagesFilter,
     CategoryFilter,
     SimilarApplicationFilter,
     StoreFilter,
     TypeFilter,
 )
 from .models import (
-    Application,
-    ApplicationImages,
+    Post,
+    PostImages,
     Category,
-    SimilarApplication,
+    SimilarPost,
     Store,
     Type,
 )
 from .serializers import (
-    ApplicationDetailSerializer,
-    ApplicationImagesSerializer,
-    ApplicationSerializer,
+    PostDetailSerializer,
+    PostImagesSerializer,
+    PostSerializer,
     CategoryMainApplicationSerializer,
     CategorySerializer,
-    SimilarApplicationSerializer,
+    SimilarPostSerializer,
     StoreSerializer,
     TypeSerializer,
 )
@@ -75,34 +75,34 @@ class TypeViewSet(viewsets.ModelViewSet):
     filterset_class = TypeFilter
 
 
-class ApplicationViewSet(viewsets.ModelViewSet):
-    queryset = Application.objects.all()
-    serializer_class = ApplicationSerializer
+class PostViewSet(viewsets.ModelViewSet):
+    queryset = Post.objects.all()
+    serializer_class = PostSerializer
     filter_backends = [DjangoFilterBackend]
-    filterset_class = ApplicationFilter
+    filterset_class = PostFilter
 
 
-class ApplicationDetailViewSet(viewsets.ModelViewSet):
+class PostDetailViewSet(viewsets.ModelViewSet):
     queryset = (
-        Application.objects.all()
-        .select_related("application_type", "category", "owner")
+        Post.objects.all()
+        .select_related("post_type", "category", "owner")
         .prefetch_related(
             Prefetch(
-                "applicationimages_set",
-                queryset=ApplicationImages.objects.order_by("order"),
+                "postimages_set",
+                queryset=PostImages.objects.order_by("order"),
             )
         )
     )
-    serializer_class = ApplicationDetailSerializer
+    serializer_class = PostDetailSerializer
     filter_backends = [DjangoFilterBackend]
-    filterset_class = ApplicationFilter
+    filterset_class = PostFilter
 
 
-class ApplicationImagesViewSet(viewsets.ModelViewSet):
-    queryset = ApplicationImages.objects.all()
-    serializer_class = ApplicationImagesSerializer
+class PostImagesViewSet(viewsets.ModelViewSet):
+    queryset = PostImages.objects.all()
+    serializer_class = PostImagesSerializer
     filter_backends = [DjangoFilterBackend]
-    filterset_class = ApplicationImagesFilter
+    filterset_class = PostImagesFilter
 
 
 class StoreViewSet(viewsets.ModelViewSet):
@@ -112,8 +112,8 @@ class StoreViewSet(viewsets.ModelViewSet):
     filterset_class = StoreFilter
 
 
-class SimilarApplicationViewSet(viewsets.ModelViewSet):
-    queryset = SimilarApplication.objects.all()
-    serializer_class = SimilarApplicationSerializer
+class SimilarPostViewSet(viewsets.ModelViewSet):
+    queryset = SimilarPost.objects.all()
+    serializer_class = SimilarPostSerializer
     filter_backends = [DjangoFilterBackend]
     filterset_class = SimilarApplicationFilter

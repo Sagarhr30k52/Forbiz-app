@@ -1,21 +1,27 @@
 const appName = "application";
 
 export const getCategoriesAPI = async () => {
-  const results = await $fetch(`${useSpecificURL(appName)}category/`);
+  const results = await $fetch(`${useSpecificURL(appName)}Post-category/`);
   return results;
 };
 
+export const getPostTypeAPI = async () => {
+  const results = await $fetch(`${useSpecificURL(appName)}Post-type/`);
+  return results;
+};
+
+
 export const getCategoryMainApplicationAPI = async () => {
-  const results = await $fetch(
-    `${useSpecificURL(appName)}category/main_application_details/`
-  );
+  const results = await $fetch(`
+    ${useSpecificURL(appName)}category/main_application_details/
+  `);
   return results;
 };
 
 export const getAppsAPI = async (filters) => {
-  return await $fetch(
-    `${useSpecificURL(appName)}application-details/?${filters}`
-  );
+  return await $fetch(`
+    ${useSpecificURL(appName)}application-details/?${filters}
+  `);
 };
 
 export const getAppDetailAPI = async (id) => {

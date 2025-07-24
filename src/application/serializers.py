@@ -3,10 +3,10 @@ from rest_framework import serializers
 from base.serializers import FullImageUrlField
 
 from .models import (
-    Application,
-    ApplicationImages,
+    Post,
+    PostImages,
     Category,
-    SimilarApplication,
+    SimilarPost,
     Store,
     Type,
 )
@@ -34,38 +34,38 @@ class TypeSerializer(serializers.ModelSerializer):
         fields = "__all__"
 
 
-class ApplicationSerializer(serializers.ModelSerializer):
+class PostSerializer(serializers.ModelSerializer):
 
     logo = FullImageUrlField()
 
     class Meta:
-        model = Application
+        model = Post
         fields = "__all__"
 
 
-class ApplicationImagesSerializer(serializers.ModelSerializer):
+class PostImagesSerializer(serializers.ModelSerializer):
     feature_image = FullImageUrlField()
 
     class Meta:
-        model = ApplicationImages
+        model = PostImages
         fields = "__all__"
 
 
-class ApplicationDetailSerializer(ApplicationSerializer):
+class PostDetailSerializer(PostSerializer):
 
-    images = ApplicationImagesSerializer(many=True, read_only=True)
+    images = PostImagesSerializer(many=True, read_only=True)
     category = CategorySerializer(read_only=True)
-    application_type = TypeSerializer(read_only=True)
+    post_type = TypeSerializer(read_only=True)
     # owner = (read_only=True)
 
     class Meta:
-        model = Application
+        model = Post
         fields = "__all__"
 
     def to_representation(self, instance):
         representation = super().to_representation(instance)
-        images = ApplicationImages.objects.filter(application=instance)
-        representation["images"] = ApplicationImagesSerializer(
+        images = PostImages.objects.filter(post=instance)
+        representation["images"] = PostImagesSerializer(
             images, many=True
         ).data
         return representation
@@ -77,7 +77,7 @@ class StoreSerializer(serializers.ModelSerializer):
         fields = "__all__"
 
 
-class SimilarApplicationSerializer(serializers.ModelSerializer):
+class SimilarPostSerializer(serializers.ModelSerializer):
     class Meta:
-        model = SimilarApplication
+        model = SimilarPost
         fields = "__all__"

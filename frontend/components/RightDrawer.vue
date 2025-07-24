@@ -6,13 +6,15 @@
         <h6 :class="isDark ? 'text-white' : 'text-grey-8'" class="q-mb-md q-mt-none">Trending Blogs</h6>
         
         <div class="q-gutter-sm">
-          <div class="row items-center q-py-sm">
+          <div v-for="(item, index) in appStore.postTypes" 
+          :key="item.id" 
+          class="row items-center q-py-sm">
             <q-avatar size="32px" class="q-mr-sm">
-              <img src="https://via.placeholder.com/32x32/4CAF50/white?text=B" />
+              <img :src= item.logo />
             </q-avatar>
             <div class="col">
               <div :class="isDark ? 'text-white' : 'text-grey-8'" class="text-weight-medium" style="font-size: 14px;">
-                britneyspears
+                {{ item.name }}
               </div>
               <div :class="isDark ? 'text-grey-5' : 'text-grey-6'" style="font-size: 12px;">
                 Britney Spears |...
@@ -29,75 +31,7 @@
             />
           </div>
 
-          <div class="row items-center q-py-sm">
-            <q-avatar size="32px" class="q-mr-sm">
-              <img src="https://via.placeholder.com/32x32/FF9800/white?text=H" />
-            </q-avatar>
-            <div class="col">
-              <div :class="isDark ? 'text-white' : 'text-grey-8'" class="text-weight-medium" style="font-size: 14px;">
-                haveyoureadthis
-              </div>
-              <div :class="isDark ? 'text-grey-5' : 'text-grey-6'" style="font-size: 12px;">
-                Have You Read Thi...
-              </div>
-            </div>
-            <q-btn
-              flat
-              dense
-              color="light-blue-6"
-              label="Follow"
-              no-caps
-              size="sm"
-              class="q-ml-sm"
-            />
-          </div>
-
-          <div class="row items-center q-py-sm">
-            <q-avatar size="32px" class="q-mr-sm">
-              <img src="https://via.placeholder.com/32x32/9C27B0/white?text=K" />
-            </q-avatar>
-            <div class="col">
-              <div :class="isDark ? 'text-white' : 'text-grey-8'" class="text-weight-medium" style="font-size: 14px;">
-                kidmograph
-              </div>
-              <div :class="isDark ? 'text-grey-5' : 'text-grey-6'" style="font-size: 12px;">
-                KIDMOGRAPH
-              </div>
-            </div>
-            <q-btn
-              flat
-              dense
-              color="light-blue-6"
-              label="Follow"
-              no-caps
-              size="sm"
-              class="q-ml-sm"
-            />
-          </div>
-
-          <div class="row items-center q-py-sm">
-            <q-avatar size="32px" class="q-mr-sm">
-              <img src="https://via.placeholder.com/32x32/F44336/white?text=M" />
-            </q-avatar>
-            <div class="col">
-              <div :class="isDark ? 'text-white' : 'text-grey-8'" class="text-weight-medium" style="font-size: 14px;">
-                muttsandmusteldae
-              </div>
-              <div :class="isDark ? 'text-grey-5' : 'text-grey-6'" style="font-size: 12px;">
-                and Maya!
-              </div>
-            </div>
-            <q-btn
-              flat
-              dense
-              color="light-blue-6"
-              label="Follow"
-              no-caps
-              size="sm"
-              class="q-ml-sm"
-            />
-          </div>
-        </div>
+     </div>
 
         <q-btn
           flat
@@ -111,6 +45,7 @@
 
       <!-- Sponsored Section -->
       <div class="q-mb-lg">
+        
         <div class="row items-center justify-between q-mb-md">
           <h6 :class="isDark ? 'text-white' : 'text-grey-8'" class="q-ma-none">Sponsored</h6>
           <q-btn flat dense round icon="more_horiz" :color="isDark ? 'grey-5' : 'grey-6'" size="sm" />
@@ -127,10 +62,17 @@
 </template>
 
 <script setup>
+import { useAppStore } from '~/store/appStore';
 defineProps({
   isDark: {
     type: Boolean,
     required: true
   }
 });
+
+const appStore = useAppStore();
+
+onMounted(async () =>{
+  await appStore.getPostTypeFromAPI();
+})
 </script>

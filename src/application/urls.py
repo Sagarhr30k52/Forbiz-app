@@ -2,27 +2,27 @@ from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
 from .views import (
-    ApplicationDetailViewSet,
-    ApplicationImagesViewSet,
-    ApplicationViewSet,
+    PostDetailViewSet,
+    PostViewSet,
+    PostImagesViewSet,
     CategoryViewSet,
-    SimilarApplicationViewSet,
+    SimilarPostViewSet,
     StoreViewSet,
     TypeViewSet,
 )
 
 router = DefaultRouter()
-router.register("category", CategoryViewSet)
-router.register("type", TypeViewSet)
-router.register("application", ApplicationViewSet)
+router.register("Post-category", CategoryViewSet)
+router.register("Post-type", TypeViewSet)
+router.register("post", PostViewSet)
 router.register(
-    "application-details",
-    ApplicationDetailViewSet,
-    basename="application-detail",
+    "post-details",
+    PostDetailViewSet,
+    basename="post-detail",
 )
-router.register("application-images", ApplicationImagesViewSet)
+router.register("post-images", PostImagesViewSet)
 router.register("store", StoreViewSet)
-router.register("similar-application", SimilarApplicationViewSet)
+router.register("similar-post", SimilarPostViewSet)
 
 urlpatterns = [
     path("", include(router.urls)),

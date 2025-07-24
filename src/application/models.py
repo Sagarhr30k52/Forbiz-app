@@ -1,6 +1,7 @@
 # from django.contrib.auth.models import User
 from django.conf import settings
 from django.db import models
+import re
 
 from base.models import CreateUpdateModel
 
@@ -33,8 +34,8 @@ class Type(CreateUpdateModel):
         return self.name
 
 
-class Application(CreateUpdateModel):
-    class ApplicationStatus(models.TextChoices):
+class Post(CreateUpdateModel):
+    class PostStatus(models.TextChoices):
         DRAFT = "draft", "Draft"
         ACTIVE = "active", "ACTIVE"
         ARCHIVE = "archive", "ARCHIVE"
@@ -47,7 +48,7 @@ class Application(CreateUpdateModel):
     sub_name = models.CharField(max_length=50, blank=True, null=True)
     affiliate_link = models.URLField()
     about = models.TextField(null=True, blank=True)
-    application_type = models.ForeignKey(
+    post_type = models.ForeignKey(
         Type, on_delete=models.SET_NULL, null=True, blank=True
     )
     category = models.ForeignKey(
@@ -60,27 +61,31 @@ class Application(CreateUpdateModel):
     )
     status = models.CharField(
         max_length=12,
-        choices=ApplicationStatus.choices,
-        default=ApplicationStatus.DRAFT,
+        choices=PostStatus.choices,
+        default=PostStatus.DRAFT,
     )
 
     def __str__(self) -> str:
         return self.name
 
+def post_image_upload_path(instance, filename):
+    try:
+        post_name = instance.post.name
+        # Remove invalid characters for Windows filenames
+        post_name = re.sub(r'[<>:"/\\|?*]', '', post_name)
+        post_name = post_name.replace(" ", "_").lower()
+    except Exception:
+        post_name = "unknown"
+    return f'application/images/{post_name}/{filename}'
 
-class ApplicationImages(CreateUpdateModel):
-    feature_image = models.ImageField(
-        upload_to="application/images/<application_name>"  # TODO: Update this
-    )
+
+class PostImages(CreateUpdateModel):
+    post = models.ForeignKey(Post, on_delete=models.CASCADE, null=True)
+    feature_image = models.ImageField(upload_to=post_image_upload_path)
     order = models.PositiveIntegerField()
-    application = models.ForeignKey(Application, on_delete=models.CASCADE)
 
     def __str__(self) -> str:
-        return self.application.name
-
-    # def get_upload_path(self, filename):
-    #     application_name = self.application.name.replace(" ", "_").lower()
-    #     return f'application/images/{application_name}/{filename}'
+        return self.post.name if self.post else "No Post"
 
     # feature_image = models.ImageField(upload_to=get_upload_path)
 
@@ -89,17 +94,17 @@ class Store(CreateUpdateModel):
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE
     )
-    application = models.ForeignKey(Application, on_delete=models.CASCADE)
+    post = models.ForeignKey(Post, on_delete=models.CASCADE, null=True)
 
     def __str__(self) -> str:
-        return f"{self.owner} - {self.application.name}"
+        return f"{self.owner} - {self.post.name}"
 
 
-class SimilarApplication(CreateUpdateModel):
-    main_app = models.ForeignKey(
-        Application, related_name="similar_apps_for", on_delete=models.CASCADE
+class SimilarPost(CreateUpdateModel):
+    main_post = models.ForeignKey(
+        Post, related_name="similar_posts_for", on_delete=models.CASCADE
     )
-    similar = models.ForeignKey(Application, on_delete=models.CASCADE)
+    similar = models.ForeignKey(Post, on_delete=models.CASCADE)
 
     class Meta:
-        unique_together = ("main_app", "similar")
+        unique_together = ("main_post", "similar")

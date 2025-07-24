@@ -63,8 +63,8 @@ class MainApplication(CreateUpdateModel):
         choices=ApplicationStatus.choices,
         default=ApplicationStatus.New,
     )
-    json_data = models.JSONField(default={}, blank=True, null=True)
-    tags = models.JSONField(default={}, blank=True, null=True)
+    json_data = models.JSONField(default=dict, blank=True, null=True)
+    tags = models.JSONField(default=dict, blank=True, null=True)
 
     def __str__(self) -> str:
         return self.link

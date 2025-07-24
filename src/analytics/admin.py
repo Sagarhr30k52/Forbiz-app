@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 from .models import (
-    AnalyticsModel,
+    # AnalyticsModel,
     ApplicationAnalytics,
     ApplicationView,
     StoreAnalytics,

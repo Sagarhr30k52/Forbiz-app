@@ -17,44 +17,38 @@
         height="300px"
         class="bg-purple text-white shadow-1 rounded-borders"
       >
-        <q-carousel-slide name="style" class="column no-wrap flex-center">
-          <q-icon name="style" size="56px" />
-          <div class="q-mt-md text-center">
-            {{ lorem }}
-          </div>
-        </q-carousel-slide>
-        <q-carousel-slide name="tv" class="column no-wrap flex-center">
-          <q-icon name="live_tv" size="56px" />
-          <div class="q-mt-md text-center">
-            {{ lorem }}
-          </div>
-        </q-carousel-slide>
-        <q-carousel-slide name="layers" class="column no-wrap flex-center">
-          <q-icon name="layers" size="56px" />
-          <div class="q-mt-md text-center">
-            {{ lorem }}
-          </div>
-        </q-carousel-slide>
-        <q-carousel-slide name="map" class="column no-wrap flex-center">
-          <q-icon name="terrain" size="56px" />
-          <div class="q-mt-md text-center">
-            {{ lorem }}
-          </div>
+        <q-carousel-slide
+          v-for="(item, index) in landingStore.slider"
+          :key="item.id"
+          :name="`slide-${index}`"
+          class="column no-wrap flex-center"
+        >
+          <img
+            :src="item.image"
+            alt="Slide image"
+            class="q-mb-md "
+            style="max-height: 200px;max-width: 200px; border-radius: 80px; object-fit: contain;"
+          />
+          <div class="text-h6 q-mt-sm">{{ item.title }}</div>
+          <div class="q-mt-xs text-center q-px-md">{{ item.text }}</div>
         </q-carousel-slide>
       </q-carousel>
     </div>
   </div>
 </template>
 
-<script>
-import { ref } from 'vue'
+<script setup>
+import { ref, onMounted } from 'vue';
+import { useLandingStore } from '~/store/landing';
 
-export default {
-  setup () {
-    return {
-      slide: ref('style'),
-      lorem: 'Lorem ipsum dolor, sit amet consectetur adipisicing elit. Itaque voluptatem totam, architecto cupiditate officia rerum, error dignissimos praesentium libero ab nemo.'
-    }
+const slide = ref(null);
+
+const landingStore = useLandingStore();
+
+onMounted( async () => {
+  await landingStore.getSliderAPIFromAPI();
+  if (landingStore.slider.length > 0) {
+    slide.value = `slide-0`;
   }
-}
+});
 </script>

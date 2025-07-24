@@ -2,7 +2,7 @@
 from django.conf import settings
 from django.db import models
 
-from application.models import Application, Store
+from application.models import Post, Store
 from base.models import CreateUpdateModel
 
 
@@ -36,7 +36,7 @@ class AnalyticsModel(CreateUpdateModel):
 
 class ApplicationAnalytics(AnalyticsModel):
     application = models.ForeignKey(
-        Application, on_delete=models.SET_NULL, null=True, blank=True
+        Post, on_delete=models.SET_NULL, null=True, blank=True
     )
 
 

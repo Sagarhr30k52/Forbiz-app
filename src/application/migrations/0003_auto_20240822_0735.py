@@ -20,7 +20,7 @@ def download_images(urls, timeout=10):
     return images
 
 
-def create_applications(apps, schema_editor):
+# def create_applications(apps, schema_editor):
     Application = apps.get_model("application", "Application")
     ApplicationImages = apps.get_model("application", "ApplicationImages")
     Store = apps.get_model("application", "Store")
@@ -85,5 +85,5 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        migrations.RunPython(create_applications),
+        # migrations.RunPython(create_applications),
     ]

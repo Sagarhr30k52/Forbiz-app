@@ -1,10 +1,10 @@
 import django_filters
 
 from .models import (
-    Application,
-    ApplicationImages,
+    Post,
+    PostImages,
     Category,
-    SimilarApplication,
+    SimilarPost,
     Store,
     Type,
 )
@@ -28,30 +28,30 @@ class TypeFilter(django_filters.FilterSet):
         fields = ["name", "is_active"]
 
 
-class ApplicationFilter(django_filters.FilterSet):
+class PostFilter(django_filters.FilterSet):
     name = django_filters.CharFilter(lookup_expr="icontains")
     status = django_filters.ChoiceFilter(
-        choices=Application.ApplicationStatus.choices
+        choices=Post.PostStatus.choices
     )
-    application_level = django_filters.NumberFilter()
-    min_application_level = django_filters.NumberFilter(
-        field_name="application_level", lookup_expr="gte"
+    post_level = django_filters.NumberFilter()
+    min_post_level = django_filters.NumberFilter(
+        field_name="post_level", lookup_expr="gte"
     )
-    max_application_level = django_filters.NumberFilter(
-        field_name="application_level", lookup_expr="lte"
+    max_post_level = django_filters.NumberFilter(
+        field_name="post_level", lookup_expr="lte"
     )
     owner = django_filters.CharFilter(
         field_name="owner__username", lookup_expr="icontains"
     )
 
     class Meta:
-        model = Application
-        fields = ["name", "status", "application_level", "owner"]
+        model = Post
+        fields = ["name", "status", "post_level", "owner"]
 
 
-class ApplicationImagesFilter(django_filters.FilterSet):
-    application = django_filters.CharFilter(
-        field_name="application__name", lookup_expr="icontains"
+class PostImagesFilter(django_filters.FilterSet):
+    post = django_filters.CharFilter(
+        field_name="post__name", lookup_expr="icontains"
     )
     order = django_filters.NumberFilter()
     min_order = django_filters.NumberFilter(
@@ -62,21 +62,21 @@ class ApplicationImagesFilter(django_filters.FilterSet):
     )
 
     class Meta:
-        model = ApplicationImages
-        fields = ["application", "order"]
+        model = PostImages
+        fields = ["post", "order"]
 
 
 class StoreFilter(django_filters.FilterSet):
     owner = django_filters.CharFilter(
         field_name="owner__username", lookup_expr="icontains"
     )
-    application = django_filters.CharFilter(
-        field_name="application__name", lookup_expr="icontains"
+    Post = django_filters.CharFilter(
+        field_name="post__name", lookup_expr="icontains"
     )
 
     class Meta:
         model = Store
-        fields = ["owner", "application"]
+        fields = ["owner", "Post"]
 
 
 class SimilarApplicationFilter(django_filters.FilterSet):
@@ -88,5 +88,5 @@ class SimilarApplicationFilter(django_filters.FilterSet):
     )
 
     class Meta:
-        model = SimilarApplication
-        fields = ["main_app", "similar"]
+        model = SimilarPost
+        fields = ["main_post", "similar"]
