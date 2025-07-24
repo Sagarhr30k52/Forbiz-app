@@ -1,12 +1,10 @@
 export const useAppStore = defineStore("appStore", () => {
   const categories = ref([]);
-  const category_main_application = ref([]);
-  const apps = ref([]);
-  const appDetail = ref([]);
-  const store = ref([]);
-  const similarApp = ref([]);
+  const posts = ref([]);
   const postTypes = ref([]);
+  const postsByCategory = ref([]);
 
+  // get categories
   const getCategoriesFromAPI = async () => {
     const results = await getCategoriesAPI();
     if (results) {
@@ -14,6 +12,7 @@ export const useAppStore = defineStore("appStore", () => {
     }
   };
 
+  // get post types
   const getPostTypeFromAPI = async () => {
     const results = await getPostTypeAPI();
     if(results) {
@@ -21,40 +20,36 @@ export const useAppStore = defineStore("appStore", () => {
     }
   };
 
-  const getCategoryMainApplicationFromAPI = async () => {
-    const results = await getCategoryMainApplicationAPI();
+  // get posts
+  const getPostsFormAPI = async () => {
+    const results = await getPostsAPI();
     if (results) {
-      category_main_application.value = results;
+      posts.value = results;
     }
   };
 
-  const getAppsFromAPI = async (filters) => {
-    const results = await getAppsAPI(filters);
+  const getPostsByCategoryFromAPI = async (slug) => {
+    const results = await getPostsByCategoryAPI(slug);
     if (results) {
-      apps.value = results;
+      postsByCategory.value = results;
     }
-  };
 
-  const resetStore = () => {
-  categories.value = [];
-  apps.value = [];
-  appDetail.value = [];
-  store.value = [];
-  similarApp.value = [];
-  category_main_application.value = [];
-  };
+  }
 
+  // const resetStore = () => {
+  // categories.value = [];
+  // posts.value = [];
+  // postTypes.value = [];
+  // };
 
   return {
     categories,
     getCategoriesFromAPI,
-    apps,
-    getAppsFromAPI,
-    appDetail,
-    getCategoryMainApplicationFromAPI,
-    category_main_application,
-    resetStore,
     postTypes,
     getPostTypeFromAPI,
+    posts,
+    getPostsFormAPI,
+    postsByCategory,
+    getPostsByCategoryFromAPI,
   };
 });

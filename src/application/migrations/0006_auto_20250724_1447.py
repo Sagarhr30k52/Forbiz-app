@@ -72,7 +72,7 @@ def create_applications(apps, schema_editor):
                             img_content.read(), f"app_{i}_image_{order}.jpg"
                         ),
                         order=order,
-                        Post=app,
+                        post=app,
                     )
             Store.objects.create(owner_id=1, post=app)
 

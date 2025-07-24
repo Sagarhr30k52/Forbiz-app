@@ -18,20 +18,18 @@ export const getCategoryMainApplicationAPI = async () => {
   return results;
 };
 
-export const getAppsAPI = async (filters) => {
+export const getPostsAPI = async () => {
   return await $fetch(`
-    ${useSpecificURL(appName)}application-details/?${filters}
+    ${useSpecificURL(appName)}post/
   `);
 };
 
-export const getAppDetailAPI = async (id) => {
-  return await $fetch(`${useSpecificURL(appName)}application-details/${id}/`);
-};
-
-export const getStoreAPI = async (category, type, search) => {
-  return await $fetch(`${useSpecificURL(appName)}store/`);
-};
-
-export const getSimilarAppAPI = async () => {
-  return await $fetch(`${useSpecificURL(appName)}similar-application/`);
-};
+export const getPostsByCategoryAPI = async (slug) => {
+  console.log(`
+    ${useSpecificURL(appName)}post/?category=${slug}
+  `);
+  return await $fetch(`
+    ${useSpecificURL(appName)}post/?category=${slug}
+  `);
+  
+}

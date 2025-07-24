@@ -1,11 +1,12 @@
 <template>
-  <div class="row q-col-gutter-md q-mb-lg">
+  <div class="row q-col-gutter-md q-mb-lg items-center">
     <div v-for="(card, index) in cards" :key="index" class="col-xs-12 col-sm-6">
       <q-card
+      @click="goToTndustry(card.slug)"
         :class="`bg-${card.color} text-white trending-card`"
-        style="height: 120px; border-radius: 12px; overflow: hidden; position: relative;"
+        style="height: 100px; border-radius: 12px; overflow: hidden; position: relative;"
       >
-        <q-card-section class="q-pa-md">
+        <q-card-section class="q-pa-md h-full">
           <div class="row items-center justify-between">
             <div class="row items-center">
               <div
@@ -22,12 +23,13 @@
               <span
                 class="text-weight-medium"
                 :style="isIndustryPage ? 'font-size: 1.5rem;' : ''"
+                style="font-size: large;"
               >
                 {{ card.title }}
               </span>
             </div>
             <!-- Image Icon aligned to the right -->
-            <div v-if="card.image" style="width: 40px; height: 40px;">
+            <div v-if="card.image" style="width: 60px; height: 60px;">
               <q-img
                 :src="card.image"
                 style="width: 100%; height: 100%; object-fit: contain;"
@@ -41,6 +43,8 @@
 </template>
 
 <script setup>
+import { useRouter } from 'vue-router'; 
+const router = useRouter();
 defineProps({
   cards: {
     type: Array,
@@ -52,6 +56,12 @@ defineProps({
     default: false,
   },
 });
+
+const goToTndustry = (slug) => {
+  if(slug) {
+    router.push(`/industry/${slug}`);
+  }
+};
 </script>
 
 <style scoped>

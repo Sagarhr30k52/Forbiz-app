@@ -12,6 +12,7 @@
           <div class="col">
             <div class="text-weight-medium">{{ post.username }}</div>
           </div>
+
           <q-btn
             flat
             dense
@@ -32,21 +33,22 @@
             </q-menu>
         </q-btn>
         </div>
-
         <div v-if="post.image" class="q-mb-md">
-          <!-- Uncomment if you want to show images -->
-          <!-- <q-img
+          <q-img
             :src="post.image"
-            style="border-radius: 8px; max-height: 300px"
+            style="border-radius: 8px; max-height: 250px;"
             fit="cover"
-          /> -->
+          />
         </div>
 
         <div :class="isDark ? 'text-grey-3' : 'text-grey-7'">
+          {{ post.description || "No content available" }}
           {{ post.content }}
         </div>
 
+        
         <!-- Share button in bottom right corner -->
+         <div class="row justify-start q-mt-lg text-caption text-grey-6">{{ post.timestamp }}</div>
         <div class="row justify-end q-mt-sm">
           <q-btn
             flat
