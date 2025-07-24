@@ -1,7 +1,8 @@
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import generics, status
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from .filters import CustomUserFilter
 from .models import CustomUser
@@ -50,3 +51,11 @@ class UserListView(generics.ListAPIView):
     serializer_class = SignupSerializer
     filter_backends = [DjangoFilterBackend]
     filterset_class = CustomUserFilter
+
+
+class LogoutView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        request.user.auth_token.delete()
+        return Response(status=status.HTTP_200_OK)
