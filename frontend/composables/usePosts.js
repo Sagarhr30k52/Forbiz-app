@@ -10,13 +10,6 @@ export const getPostTypeAPI = async () => {
   return results;
 };
 
-export const getCategoryMainApplicationAPI = async () => {
-  const results = await $fetch(`
-    ${useSpecificURL(appName)}category/main_application_details/
-  `);
-  return results;
-};
-
 export const getPostsAPI = async () => {
   return await $fetch(`
     ${useSpecificURL(appName)}post/

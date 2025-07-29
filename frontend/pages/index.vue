@@ -16,23 +16,38 @@
     </div>
 
     <!-- Trending Cards Grid -->
-    <TrendingCards :cards="cards" />
+    <div v-if="CategoryCardsData.length > 0">
+      <category-cards :cards="CategoryCardsData" />
+    </div>
+    <div v-else class="q-mb-lg">
+      <p class="text-center">No category cards available at the moment.</p>
+    </div>
 
-    
     <!-- Main Carousel -->
-    <MainCarousel></MainCarousel>
+    <home-carousel />
 
-    <!-- Sample Posts using the new dataset -->
-    <SamplePosts :posts="samplePosts" @report="onPostReport" @share="onPostShare" />
+    <!-- PostList Section (Only show if categories exist) -->
+    <div
+      v-if="CategoryCardsData.length > 0 && PostsListData.length > 0"
+      class="q-mt-lg"
+    >
+      <post-list
+        :posts="PostsListData"
+        @report="onPostReport"
+        @share="onPostShare"
+      />
+    </div>
+
+    <div v-else-if="CategoryCardsData.length > 0" class="q-mt-lg">
+      <p class="text-center">No posts available at the moment.</p>
+    </div>
   </div>
 </template>
 
 <script setup>
-import { computed, ref } from 'vue';
-import { useQuasar } from 'quasar';
-import { useAppStore } from '~/store/appStore';
-import MainCarousel from '../components/MainCarousel.vue';
-import TrendingCards from '~/components/TrendingCards.vue';
+import { computed, ref } from "vue";
+import { useQuasar } from "quasar";
+import { useAppStore } from "~/store/appStore";
 
 const $q = useQuasar();
 
@@ -51,9 +66,15 @@ const onPostShare = (post) => {
   console.log("Shared post:", post);
 };
 
-
 const colors = ["yellow-9", "brown-7", "red-9", "purple-8", "teal-9", "blue-8"];
-const badgeColors = ["yellow-8", "brown-6", "red-8", "purple-7", "teal-8", "blue-7"];
+const badgeColors = [
+  "yellow-8",
+  "brown-6",
+  "red-8",
+  "purple-7",
+  "teal-8",
+  "blue-7",
+];
 
 function pickColor(index) {
   return colors[index % colors.length];
@@ -64,35 +85,41 @@ function pickBadgeColor(index) {
 }
 
 // Trending cards dataset
-const cards = ref([]);
-const samplePosts = ref([]);
+const CategoryCardsData = ref([]);
+const PostsListData = ref([]);
 
-onMounted(async () => {
+const getCategory = async () => {
   await AppStore.getCategoriesFromAPI();
-  cards.value = AppStore.categories.slice(0, 4).map((cat, index) => ({
-    title: cat.name,
-    color: pickColor(index),
-    badgeColor: pickBadgeColor(index),
-    textColor: "white",
-    image: cat.logo || null,
-    slug: cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-'),
+  CategoryCardsData.value = AppStore.categories
+    .slice(0, 4)
+    .map((cat, index) => ({
+      title: cat.name,
+      color: pickColor(index),
+      badgeColor: pickBadgeColor(index),
+      textColor: "white",
+      image: cat.logo,
+      slug: cat.slug || cat.name.toLowerCase().replace(/\s+/g, "-"),
+    }));
+};
 
+const getPosts = async () => {
+  await AppStore.getPostsFormAPI();
+  PostsListData.value = AppStore.posts.slice(0, 8).map((post) => ({
+    username: post.name,
+    avatar: post.logo,
+    image: post.logo,
+    content: post.about,
+    description: post.sub_name,
+    timestamp: post.created_at,
   }));
+};
+
+onMounted(() => {
+  getCategory();
+  getPosts();
 });
 
-
 // Sample posts dataset
-onMounted(async () => {
-  await AppStore.getPostsFormAPI();
-  samplePosts.value = AppStore.posts.slice(0,8).map(post => ({
-    username: post.name || "User",
-    avatar: post.logo || "https://via.placeholder.com/32x32/666/white?text=U",
-    image: post.logo || null,
-    content: post.about || "No content available",
-    description : post.sub_name || "No description available",
-    timestamp: post.created_at || "Just now",
-  }));
-}); 
 </script>
 
 <style scoped>

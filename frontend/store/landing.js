@@ -19,19 +19,6 @@ export const useLandingStore = defineStore("landingStore", () => {
     }
   };
 
-  const getMainApplicationFromAPI = async () => {
-    const results = await getMainApplicationAPI();
-    if (results) {
-      mainApplications.value = results;
-    }
-  };
-
-  const saveMainApplication = async (data) => {
-    const result = await saveMainApplicationAPI(data);
-    console.log("saved!", result);
-    return result;
-  };
-  
 
   return {
     slider,
@@ -39,7 +26,5 @@ export const useLandingStore = defineStore("landingStore", () => {
     featuredApps,
     getFeaturedAppsFromAPI,
     mainApplications,
-    getMainApplicationFromAPI,
-    saveMainApplication,
   };
 });

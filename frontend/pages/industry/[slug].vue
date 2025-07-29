@@ -1,6 +1,9 @@
 <template>
-  <div>
-    <PostList :posts="postData" @report="onPostReport" @share="onPostShare" />
+  <div v-if="postListData.length > 0" class="q-gutter-md">
+    <post-list :posts="postListData" @report="onPostReport" @share="onPostShare" />
+  </div>
+  <div v-else class="q-gutter-md">
+    <p class="text-center">No posts available for this category.</p>
   </div>
 </template>
 
@@ -12,7 +15,7 @@ const route = useRoute();
 const slug = route.params.slug;
 
 const AppStore = useAppStore();
-const postData = ref([]);
+const postListData = ref([]);
 
 const onPostReport = (post) => {
   console.log("Reported post:", post);
@@ -21,16 +24,20 @@ const onPostShare = (post) => {
   console.log("Shared post:", post);
 };
 
-onMounted(async () => {
+const getPostBySlug = async () => {
   await AppStore.getPostsByCategoryFromAPI(slug);
-  postData.value = AppStore.postsByCategory.map((post) => ({
-    username: post.name || "User",
-    avatar: post.logo || "https://via.placeholder.com/32x32/666/white?text=U",
-    image: post.logo || null,
-    content: post.about || "No content available",
-    description: post.sub_name || "No description available",
-    timestamp: post.created_at || "Just now",
+  postListData.value = AppStore.postsByCategory.map((post) => ({
+    username: post.name,
+    avatar: post.logo,
+    image: post.logo,
+    content: post.about,
+    description: post.sub_name,
+    timestamp: post.created_at,
   }));
+};
+
+onMounted(() => {
+  getPostBySlug();
 });
 </script>
 

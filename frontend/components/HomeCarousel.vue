@@ -2,6 +2,7 @@
   <div class="q-pa-md">
     <div class="q-gutter-md">
       <q-carousel
+        v-if="landingStore.slider.length > 0"
         v-model="slide"
         transition-prev="jump-right"
         transition-next="jump-left"
@@ -30,7 +31,7 @@
             style="
               max-height: 200px;
               max-width: 200px;
-              border-radius: 80px;
+              /* border-radius: 80px; */
               object-fit: contain;
             "
           />
@@ -49,10 +50,13 @@ const slide = ref(null);
 
 const landingStore = useLandingStore();
 
-onMounted(async () => {
+const getSlider = async () => {
   await landingStore.getSliderAPIFromAPI();
   if (landingStore.slider.length > 0) {
     slide.value = `slide-0`;
   }
+};
+onMounted(() => {
+  getSlider();
 });
 </script>

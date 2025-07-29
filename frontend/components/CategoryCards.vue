@@ -33,7 +33,6 @@
               </div>
               <span
                 class="text-weight-medium"
-                :style="isIndustryPage ? 'font-size: 1.5rem;' : ''"
                 style="font-size: large"
               >
                 {{ card.title }}

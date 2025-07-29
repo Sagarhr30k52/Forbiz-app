@@ -118,6 +118,7 @@ import { useMainStore } from "@/store/main";
 const $q = useQuasar();
 const mainStore = useMainStore();
 
+const isDark = computed(() => $q.dark.isActive);
 const emit = defineEmits(["toggleTheme"]);
 
 const toggleTheme = () => {

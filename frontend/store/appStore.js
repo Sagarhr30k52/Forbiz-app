@@ -39,12 +39,6 @@ export const useAppStore = defineStore("appStore", () => {
 
   }
 
-  // const resetStore = () => {
-  // categories.value = [];
-  // posts.value = [];
-  // postTypes.value = [];
-  // };
-
   return {
     categories,
     getCategoriesFromAPI,

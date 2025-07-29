@@ -12,19 +12,14 @@ export const getFeaturedAppsAPI = async () => {
   );
 };
 
-export const getMainApplicationAPI = async () => {
-  const results = await $fetch(`${useSpecificURL(appName)}main-applications/`);
-  return results;
-};
-
-export const saveMainApplicationAPI = async (data) => {
-  const results = await $fetch(`${useSpecificURL(appName)}main-applications/`, {
-    method: "POST",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(data), // Convert the body to JSON
-  });
-  return results;
-};
+// export const saveMainApplicationAPI = async (data) => {
+//   const results = await $fetch(`${useSpecificURL(appName)}main-applications/`, {
+//     method: "POST",
+//     headers: {
+//       Accept: "application/json",
+//       "Content-Type": "application/json",
+//     },
+//     body: JSON.stringify(data), // Convert the body to JSON
+//   });
+//   return results;
+// };

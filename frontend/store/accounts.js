@@ -29,7 +29,7 @@ export const useAccountStore = defineStore("account", {
 
     // ✅ Register user using composable method
     async submitRegistrationForm(data) {
-      const response = await registerUser(data); // Call the function directly
+      const response = await registerUser(data);
       return response;
     },
   },
