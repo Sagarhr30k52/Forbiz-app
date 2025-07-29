@@ -1,5 +1,5 @@
-import { setUserCookies, clearUserCookies } from "@/utils/config";
 import { useAccountStore } from "@/store/accounts";
+import { setUserCookies, clearCookies } from "@/utils/useUserCookies";
 
 const appName = "accounts";
 
@@ -8,7 +8,6 @@ export const login = async (credentials) => {
     method: "POST",
     body: JSON.stringify(credentials),
   });
-
 
   if (response?.tokens?.access) {
     // Store tokens in cookies
@@ -22,7 +21,6 @@ export const login = async (credentials) => {
   return {};
 };
 
-
 export const registerUser = async (userData) => {
   return await $fetch(`${useSpecificURL(appName)}signup/`, {
     method: "POST",
@@ -30,14 +28,13 @@ export const registerUser = async (userData) => {
   });
 };
 
-
 export const logout = async () => {
   const response = await $fetch(`${useSpecificURL(appName)}logout/`, {
     method: "POST",
   });
 
   // Clear cookies
-  clearUserCookies();
+  clearCookies();
 
   // Reset store
   const accountStore = useAccountStore();

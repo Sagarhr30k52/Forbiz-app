@@ -2,16 +2,27 @@
   <div class="row q-col-gutter-md q-mb-lg items-center">
     <div v-for="(card, index) in cards" :key="index" class="col-xs-12 col-sm-6">
       <q-card
-      @click="goToTndustry(card.slug)"
         :class="`bg-${card.color} text-white trending-card`"
-        style="height: 100px; border-radius: 12px; overflow: hidden; position: relative;"
+        style="
+          height: 100px;
+          border-radius: 12px;
+          overflow: hidden;
+          position: relative;
+        "
+        @click="goToTndustry(card.slug)"
       >
         <q-card-section class="q-pa-md h-full">
           <div class="row items-center justify-between">
             <div class="row items-center">
               <div
                 :class="`bg-${card.badgeColor} rounded-borders q-pa-xs q-mr-sm`"
-                style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;"
+                style="
+                  width: 24px;
+                  height: 24px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                "
               >
                 <span
                   :class="`text-${card.textColor} text-weight-bold`"
@@ -23,16 +34,16 @@
               <span
                 class="text-weight-medium"
                 :style="isIndustryPage ? 'font-size: 1.5rem;' : ''"
-                style="font-size: large;"
+                style="font-size: large"
               >
                 {{ card.title }}
               </span>
             </div>
             <!-- Image Icon aligned to the right -->
-            <div v-if="card.image" style="width: 60px; height: 60px;">
+            <div v-if="card.image" style="width: 60px; height: 60px">
               <q-img
                 :src="card.image"
-                style="width: 100%; height: 100%; object-fit: contain;"
+                style="width: 100%; height: 100%; object-fit: contain"
               />
             </div>
           </div>
@@ -43,7 +54,7 @@
 </template>
 
 <script setup>
-import { useRouter } from 'vue-router'; 
+import { useRouter } from "vue-router";
 const router = useRouter();
 defineProps({
   cards: {
@@ -58,7 +69,7 @@ defineProps({
 });
 
 const goToTndustry = (slug) => {
-  if(slug) {
+  if (slug) {
     router.push(`/industry/${slug}`);
   }
 };

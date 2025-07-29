@@ -4,7 +4,7 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: ["@pinia/nuxt", "nuxt-quasar-ui", "@nuxt/eslint"],
   plugins: [
-    // "@/plugins/fetch.js",
+    "@/plugins/apiFetch.js",
     "@/plugins/theme.client.js",
   ],
   css: ["@/assets/style/custom-styles.css"],

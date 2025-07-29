@@ -2,11 +2,11 @@
 
 import { useAccountStore } from '~/store/accounts';
 
-export const useLandingApi = () => {
+export const useApiInterceptor = () => {
   const baseUrl = 'http://localhost:8000/';
   const accountStore = useAccountStore();
 
-  const login = async (credentials: { username: string; password: string }) => {
+  const login = async (credentials) => {
     const response = await $fetch(`${baseUrl}accounts/login/`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -21,8 +21,8 @@ export const useLandingApi = () => {
   };
 
   const apiCall = async (
-    endpoint: string,
-    options: { method?: string; body?: any; headers?: any } = {}
+    endpoint,
+    options = {}
   ) => {
     const token = accountStore.accessToken;
     const headers = {

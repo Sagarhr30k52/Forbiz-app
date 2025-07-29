@@ -4,9 +4,8 @@
     flat
     class="q-my-md rounded-borders"
     :class="isDark ? 'bg-grey-9 text-white' : 'bg-white text-black'"
-    
   >
-    <q-card-section class="text-center" style="padding-top: 3rem;">
+    <q-card-section class="text-center" style="padding-top: 3rem">
       <div :class="isDark ? 'text-h6 text-white' : 'text-h6 text-grey-9'">
         Sign Up to Forbiz
       </div>
@@ -14,10 +13,10 @@
 
     <q-card-section class="q-pt-none q-pb-xl">
       <div class="column items-center">
-        <q-form 
-          @submit.prevent="handleSubmit" 
+        <q-form
           ref="formRef"
           style="width: 300px; max-width: 100%"
+          @submit.prevent="handleSubmit"
         >
           <!-- Corrected q-input syntax - single tag with proper closing -->
           <q-input
@@ -35,19 +34,13 @@
           />
 
           <div class="flex justify-center">
-            <q-btn
-              outline
-              rounded
-              type="submit"
-              label="Sign up"
-              class=""
-            />
+            <q-btn outline rounded type="submit" label="Sign up" class="" />
           </div>
         </q-form>
 
         <div class="text-center q-mt-md">
           Already have an account?
-          <a href="#" @click.prevent="showLogin" class="q-mt-md">Login</a>
+          <a href="#" class="q-mt-md" @click.prevent="showLogin">Login</a>
         </div>
       </div>
     </q-card-section>
@@ -56,7 +49,6 @@
 
 <script setup>
 import { useQuasar } from "quasar";
-import { ref, computed } from "vue";
 import { useMainStore } from "../../store/main";
 
 // Theme handling
@@ -64,10 +56,6 @@ const $q = useQuasar();
 const mainStore = useMainStore();
 
 const isDark = computed(() => $q.dark.isActive);
-const toggleTheme = () => {
-  $q.dark.set(!$q.dark.isActive);
-  localStorage.setItem("dark-mode", $q.dark.isActive ? "true" : "false");
-};
 
 const form = ref({
   username: "",

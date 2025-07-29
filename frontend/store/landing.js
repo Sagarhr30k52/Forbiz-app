@@ -1,15 +1,10 @@
-import {
-  getMainApplicationAPI,
-  saveMainApplicationAPI,
-  getFeaturedAppsAPI,
-  getSliderAPI,
-} from "@/composables/landing";
+import { defineStore } from "pinia";
+import { ref } from "vue";
 
 export const useLandingStore = defineStore("landingStore", () => {
   const featuredApps = ref([]);
   const slider = ref([]);
   const mainApplications = ref([]);
-  saveMainApplicationAPI;
   const getFeaturedAppsFromAPI = async () => {
     const results = await getFeaturedAppsAPI();
     if (results) {

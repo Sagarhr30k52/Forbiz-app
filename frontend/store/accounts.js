@@ -1,10 +1,9 @@
 import { defineStore } from "pinia";
-import { registerUser } from "@/composables/accounts"; // ✅ Proper import
 
 export const useAccountStore = defineStore("account", {
   state: () => ({
-    accessToken: process.client ? localStorage.getItem("accessToken") || "" : "",
-    refreshToken: process.client ? localStorage.getItem("refreshToken") || "" : "",
+    accessToken: import.meta.client ? localStorage.getItem("accessToken") || "" : "",
+    refreshToken: import.meta.client ? localStorage.getItem("refreshToken") || "" : "",
   }),
 
   actions: {
@@ -12,7 +11,7 @@ export const useAccountStore = defineStore("account", {
     setTokens(accessToken, refreshToken) {
       this.accessToken = accessToken;
       this.refreshToken = refreshToken;
-      if (process.client) {
+      if (import.meta.client) {
         localStorage.setItem("accessToken", accessToken);
         localStorage.setItem("refreshToken", refreshToken);
       }
@@ -22,7 +21,7 @@ export const useAccountStore = defineStore("account", {
     clearTokens() {
       this.accessToken = "";
       this.refreshToken = "";
-      if (process.client) {
+      if (import.meta.client) {
         localStorage.removeItem("accessToken");
         localStorage.removeItem("refreshToken");
       }

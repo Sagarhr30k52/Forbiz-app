@@ -118,13 +118,6 @@ import { useMainStore } from "@/store/main";
 const $q = useQuasar();
 const mainStore = useMainStore();
 
-const props = defineProps({
-  isDark: {
-    type: Boolean,
-    required: true,
-  },
-});
-
 const emit = defineEmits(["toggleTheme"]);
 
 const toggleTheme = () => {
@@ -142,7 +135,7 @@ const loading = ref(false);
 const handleLogout = async () => {
   loading.value = true;
   try {
-    const response = await logout();
+    await logout();
     await navigateTo("/");
     $q.notify({
       type: "positive",

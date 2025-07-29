@@ -4,16 +4,21 @@
     flat
     class="q-my-md rounded-borders"
     :class="isDark ? 'bg-grey-9 text-white' : 'bg-white text-black'"
-    
   >
-    <q-card-section class="flex flex-center" style="padding-top: 3rem;">
-      <div class="text-h6 q-mb-none text-center" :class="isDark ? 'text-white' : 'text-grey-9'">
+    <q-card-section class="flex flex-center" style="padding-top: 3rem">
+      <div
+        class="text-h6 q-mb-none text-center"
+        :class="isDark ? 'text-white' : 'text-grey-9'"
+      >
         Continue to your account
       </div>
     </q-card-section>
 
     <q-card-section class="q-pt-none">
-      <p class="q-my-none text-center" :class="isDark ? 'text-grey-4' : 'text-grey-8'">
+      <p
+        class="q-my-none text-center"
+        :class="isDark ? 'text-grey-4' : 'text-grey-8'"
+      >
         Get better deals, save your details for easy booking, and see all your
         trips in one place.
       </p>
@@ -21,7 +26,11 @@
 
     <q-card-section class="q-pt-none q-pb-xl">
       <div class="column items-center">
-        <q-form @submit.prevent="handleLogin" ref="loginForm" style="width: 300px; max-width: 100%">
+        <q-form
+          @submit.prevent="handleLogin"
+          ref="loginForm"
+          style="width: 300px; max-width: 100%"
+        >
           <!-- First input field - properly closed -->
           <q-input
             outlined
@@ -75,7 +84,6 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
 import { useQuasar } from "quasar";
 import { useMainStore } from "../../store/main";
 
@@ -84,10 +92,6 @@ const mainStore = useMainStore();
 
 // theme handle
 const isDark = computed(() => $q.dark.isActive);
-const toggleTheme = () => {
-  $q.dark.set(!$q.dark.isActive);
-  localStorage.setItem("dark-mode", $q.dark.isActive ? "true" : "false");
-};
 
 const username = ref("");
 const password = ref("");
@@ -110,7 +114,7 @@ const handleLogin = async () => {
 
   try {
     const credentials = { username: username.value, password: password.value };
-    const response = await login(credentials);
+    await login(credentials);
     mainStore.toggleLoginPopup();
     await navigateTo("/");
     $q.notify({

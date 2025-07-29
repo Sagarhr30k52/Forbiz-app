@@ -1,3 +1,5 @@
+import { useSpecificURL } from "@/utils/useApiConfig";
+
 const appName = "landing";
 
 export const getSliderAPI = async () => {

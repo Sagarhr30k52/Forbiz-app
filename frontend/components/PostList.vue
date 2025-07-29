@@ -21,7 +21,7 @@
             :color="isDark ? 'grey-5' : 'grey-6'"
             size="sm"
           >
-        <q-menu>
+            <q-menu>
               <q-list style="min-width: 100px">
                 <q-item clickable v-close-popup @click="handleReport(post)">
                   <q-item-section avatar>
@@ -31,12 +31,12 @@
                 </q-item>
               </q-list>
             </q-menu>
-        </q-btn>
+          </q-btn>
         </div>
         <div v-if="post.image" class="q-mb-md">
           <q-img
             :src="post.image"
-            style="border-radius: 8px; max-height: 250px;"
+            style="border-radius: 8px; max-height: 250px"
             fit="cover"
           />
         </div>
@@ -46,9 +46,10 @@
           {{ post.content }}
         </div>
 
-        
         <!-- Share button in bottom right corner -->
-         <div class="row justify-start q-mt-lg text-caption text-grey-6">{{ post.timestamp }}</div>
+        <div class="row justify-start q-mt-lg text-caption text-grey-6">
+          {{ post.timestamp }}
+        </div>
         <div class="row justify-end q-mt-sm">
           <q-btn
             flat
@@ -59,43 +60,42 @@
             @click="handleShare(post)"
           />
         </div>
-
       </q-card-section>
     </q-card>
   </div>
 </template>
 
 <script setup>
-import { useQuasar } from 'quasar';
-import { computed } from 'vue';
+import { useQuasar } from "quasar";
+import { computed } from "vue";
 
 const $q = useQuasar();
 const isDark = computed(() => $q.dark.isActive);
 
-const emit = defineEmits(['report', 'share']);
+const emit = defineEmits(["report", "share"]);
 
 defineProps({
   posts: {
     type: Array,
     required: true,
-    default: () => []
-  }
+    default: () => [],
+  },
 });
 const handleReport = (post) => {
-  emit('report', post);
+  emit("report", post);
   $q.notify({
     message: `Reported post by ${post.username}`,
-    color: 'negative',
-    icon: 'flag'
+    color: "negative",
+    icon: "flag",
   });
 };
 
 const handleShare = (post) => {
-  emit('share', post);
+  emit("share", post);
   $q.notify({
     message: `Sharing post by ${post.username}`,
-    color: 'positive',
-    icon: 'share'
+    color: "positive",
+    icon: "share",
   });
 };
 </script>

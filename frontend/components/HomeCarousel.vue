@@ -26,8 +26,13 @@
           <img
             :src="item.image"
             alt="Slide image"
-            class="q-mb-md "
-            style="max-height: 200px;max-width: 200px; border-radius: 80px; object-fit: contain;"
+            class="q-mb-md"
+            style="
+              max-height: 200px;
+              max-width: 200px;
+              border-radius: 80px;
+              object-fit: contain;
+            "
           />
           <div class="text-h6 q-mt-sm">{{ item.title }}</div>
           <div class="q-mt-xs text-center q-px-md">{{ item.text }}</div>
@@ -38,14 +43,13 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
-import { useLandingStore } from '~/store/landing';
+import { useLandingStore } from "~/store/landing";
 
 const slide = ref(null);
 
 const landingStore = useLandingStore();
 
-onMounted( async () => {
+onMounted(async () => {
   await landingStore.getSliderAPIFromAPI();
   if (landingStore.slider.length > 0) {
     slide.value = `slide-0`;
